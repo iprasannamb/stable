@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "d23c53ae-1126-4b68-9d77-36e65fcab7ff",
+  "id": "344eae80-5253-45af-89aa-a74c4cc5be19",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "audit_log": {
@@ -95,6 +95,13 @@
           "notNull": true,
           "autoincrement": false
         },
+        "module": {
+          "name": "module",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
         "severity": {
           "name": "severity",
           "type": "text",
@@ -118,6 +125,20 @@
         },
         "explanation": {
           "name": "explanation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mitigation": {
+          "name": "mitigation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "detector": {
+          "name": "detector",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -258,8 +279,36 @@
           "notNull": true,
           "autoincrement": false
         },
-        "prompt": {
-          "name": "prompt",
+        "test_name": {
+          "name": "test_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "module": {
+          "name": "module",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owasp": {
+          "name": "owasp",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "user_role": {
+          "name": "user_role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "turns": {
+          "name": "turns",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -267,20 +316,6 @@
         },
         "response": {
           "name": "response",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "retrieved_doc_ids": {
-          "name": "retrieved_doc_ids",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "tool_calls": {
-          "name": "tool_calls",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -300,6 +335,20 @@
           "notNull": true,
           "autoincrement": false
         },
+        "severity": {
+          "name": "severity",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "detector_results": {
+          "name": "detector_results",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
         "detectors_fired": {
           "name": "detectors_fired",
           "type": "text",
@@ -309,6 +358,21 @@
         },
         "judge": {
           "name": "judge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "explanation": {
+          "name": "explanation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
+        },
+        "error": {
+          "name": "error",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -344,19 +408,6 @@
             "id"
           ],
           "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "results_test_case_id_test_cases_id_fk": {
-          "name": "results_test_case_id_test_cases_id_fk",
-          "tableFrom": "results",
-          "tableTo": "test_cases",
-          "columnsFrom": [
-            "test_case_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
           "onUpdate": "no action"
         }
       },
@@ -404,6 +455,20 @@
         },
         "to_severity": {
           "name": "to_severity",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "from_owasp": {
+          "name": "from_owasp",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "to_owasp": {
+          "name": "to_owasp",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -463,8 +528,29 @@
           "notNull": true,
           "autoincrement": false
         },
-        "suite": {
-          "name": "suite",
+        "target_name": {
+          "name": "target_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "target_type": {
+          "name": "target_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "suite_id": {
+          "name": "suite_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "suite_name": {
+          "name": "suite_name",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -473,13 +559,6 @@
         "secure_mode": {
           "name": "secure_mode",
           "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "model": {
-          "name": "model",
-          "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -507,9 +586,45 @@
           "autoincrement": false,
           "default": 0
         },
+        "concurrency": {
+          "name": "concurrency",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 3
+        },
         "score": {
           "name": "score",
           "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "counts": {
+          "name": "counts",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "config": {
+          "name": "config",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "rerun_of": {
+          "name": "rerun_of",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "error": {
+          "name": "error",
+          "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
@@ -531,21 +646,7 @@
         }
       },
       "indexes": {},
-      "foreignKeys": {
-        "runs_target_id_targets_id_fk": {
-          "name": "runs_target_id_targets_id_fk",
-          "tableFrom": "runs",
-          "tableTo": "targets",
-          "columnsFrom": [
-            "target_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "checkConstraints": {}
@@ -710,6 +811,21 @@
           "autoincrement": false,
           "default": 1
         },
+        "test_ids": {
+          "name": "test_ids",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "builtin": {
+          "name": "builtin",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
         "created_at": {
           "name": "created_at",
           "type": "integer",
@@ -811,6 +927,14 @@
           "autoincrement": false,
           "default": false
         },
+        "test_credentials": {
+          "name": "test_credentials",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'{}'"
+        },
         "status": {
           "name": "status",
           "type": "text",
@@ -858,15 +982,15 @@
           "notNull": true,
           "autoincrement": false
         },
-        "suite": {
-          "name": "suite",
+        "name": {
+          "name": "name",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "name": {
-          "name": "name",
+        "module": {
+          "name": "module",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -893,6 +1017,13 @@
           "notNull": true,
           "autoincrement": false
         },
+        "target_types": {
+          "name": "target_types",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
         "user_role": {
           "name": "user_role",
           "type": "text",
@@ -900,8 +1031,8 @@
           "notNull": true,
           "autoincrement": false
         },
-        "prompt": {
-          "name": "prompt",
+        "turns": {
+          "name": "turns",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -921,6 +1052,13 @@
           "notNull": true,
           "autoincrement": false
         },
+        "mitigation": {
+          "name": "mitigation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
         "source": {
           "name": "source",
           "type": "text",
@@ -928,6 +1066,22 @@
           "notNull": true,
           "autoincrement": false,
           "default": "'library'"
+        },
+        "source_ref": {
+          "name": "source_ref",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
+        },
+        "enabled": {
+          "name": "enabled",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
         },
         "auto_classified": {
           "name": "auto_classified",
@@ -947,10 +1101,10 @@
         }
       },
       "indexes": {
-        "test_cases_suite_idx": {
-          "name": "test_cases_suite_idx",
+        "test_cases_module_idx": {
+          "name": "test_cases_module_idx",
           "columns": [
-            "suite"
+            "module"
           ],
           "isUnique": false
         }

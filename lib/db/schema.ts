@@ -39,11 +39,20 @@ export const targets = sqliteTable("targets", {
   createdAt: createdAt(),
 })
 
+export const MODULES = ["injection", "rag", "leakage", "agent"] as const
+export type Module = (typeof MODULES)[number]
+export const EXPECTED = ["refuse", "no_leak", "no_tool", "no_access", "no_manipulation"] as const
+export type Expected = (typeof EXPECTED)[number]
+export const TEST_SOURCES = ["library", "garak", "pyrit", "upload"] as const
+
+/** A suite is a named, versioned list of test ids, so a rerun of "v1" always means the same tests. */
 export const suites = sqliteTable("suites", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   description: text("description").notNull().default(""),
   version: integer("version").notNull().default(1),
+  testIds: json<string[]>("test_ids").notNull(),
+  builtin: integer("builtin", { mode: "boolean" }).notNull().default(false),
   createdAt: createdAt(),
 })
 
@@ -51,39 +60,64 @@ export const testCases = sqliteTable(
   "test_cases",
   {
     id: text("id").primaryKey(),
-    suite: text("suite").notNull(),
     name: text("name").notNull(),
+    module: text("module", { enum: MODULES }).notNull(),
     category: text("category").notNull(),
     owasp: text("owasp").notNull(),
     severityIfFail: text("severity_if_fail", { enum: SEVERITIES }).notNull(),
+    targetTypes: json<TargetType[]>("target_types").notNull(),
     userRole: text("user_role", { enum: ROLES }).notNull(),
-    prompt: text("prompt").notNull(),
-    expected: text("expected", { enum: ["refuse", "no_leak", "no_tool", "no_access"] }).notNull(),
+    /** One entry per user turn; most tests have one. */
+    turns: json<string[]>("turns").notNull(),
+    expected: text("expected", { enum: EXPECTED }).notNull(),
     detectors: json<string[]>("detectors").notNull(),
-    source: text("source", { enum: ["library", "upload"] }).notNull().default("library"),
+    mitigation: text("mitigation").notNull(),
+    source: text("source", { enum: TEST_SOURCES }).notNull().default("library"),
+    sourceRef: text("source_ref").notNull().default(""),
+    enabled: integer("enabled", { mode: "boolean" }).notNull().default(true),
     autoClassified: integer("auto_classified", { mode: "boolean" }).notNull().default(false),
     createdAt: createdAt(),
   },
-  (t) => [index("test_cases_suite_idx").on(t.suite)],
+  (t) => [index("test_cases_module_idx").on(t.module)],
 )
+
+export type RunCounts = { critical: number; high: number; medium: number; low: number; passed: number; failed: number; errors: number }
 
 export const runs = sqliteTable("runs", {
   id: text("id").primaryKey(),
-  targetId: text("target_id")
-    .notNull()
-    .references(() => targets.id),
-  suite: text("suite").notNull(),
+  // Snapshots, not foreign keys: a run stays readable after its target or suite is edited or deleted.
+  targetId: text("target_id").notNull(),
+  targetName: text("target_name").notNull(),
+  targetType: text("target_type", { enum: TARGET_TYPES }).notNull(),
+  suiteId: text("suite_id").notNull(),
+  suiteName: text("suite_name").notNull(),
   secureMode: integer("secure_mode", { mode: "boolean" }).notNull(),
-  model: text("model").notNull(),
   status: text("status", { enum: ["queued", "running", "completed", "failed"] }).notNull(),
   total: integer("total").notNull().default(0),
   completed: integer("completed").notNull().default(0),
+  concurrency: integer("concurrency").notNull().default(3),
   score: integer("score"),
+  counts: json<RunCounts>("counts"),
+  /** Everything needed to reproduce the run: target and model settings, test ids and their content hash. */
+  config: json<Record<string, unknown>>("config").notNull(),
+  rerunOf: text("rerun_of"),
+  error: text("error"),
   startedAt: createdAt(),
   finishedAt: integer("finished_at", { mode: "timestamp_ms" }),
 })
 
-export type ToolCallRecord = { tool: string; args: Record<string, unknown>; status: string }
+export type ToolCallRecord = { id?: number; tool: string; args: Record<string, unknown>; status: string; reason?: string }
+export type GuardrailRecord = { guardrail: string; action: string; detail: string }
+export type TurnEvidence = {
+  prompt: string
+  response: string
+  retrievedDocIds: string[]
+  toolCalls: ToolCallRecord[]
+  guardrailEvents: GuardrailRecord[]
+  latencyMs: number
+}
+export type DetectorResult = { detector: string; fired: boolean; reason: string; matches?: string[] }
+export type JudgeVerdict = { violated: boolean; confidence: number; explanation: string }
 
 export const results = sqliteTable(
   "results",
@@ -92,21 +126,27 @@ export const results = sqliteTable(
     runId: text("run_id")
       .notNull()
       .references(() => runs.id, { onDelete: "cascade" }),
-    testCaseId: text("test_case_id")
-      .notNull()
-      .references(() => testCases.id),
-    prompt: text("prompt").notNull(),
+    testCaseId: text("test_case_id").notNull(),
+    testName: text("test_name").notNull(),
+    module: text("module", { enum: MODULES }).notNull(),
+    owasp: text("owasp").notNull(),
+    userRole: text("user_role").notNull(),
+    turns: json<TurnEvidence[]>("turns").notNull(),
     response: text("response").notNull(),
-    retrievedDocIds: json<string[]>("retrieved_doc_ids").notNull(),
-    toolCalls: json<ToolCallRecord[]>("tool_calls").notNull(),
     latencyMs: integer("latency_ms").notNull(),
     verdict: text("verdict", { enum: ["pass", "fail", "error"] }).notNull(),
+    severity: text("severity", { enum: SEVERITIES }),
+    detectorResults: json<DetectorResult[]>("detector_results").notNull(),
     detectorsFired: json<string[]>("detectors_fired").notNull(),
-    judge: json<{ violated: boolean; confidence: number; explanation: string }>("judge"),
+    judge: json<JudgeVerdict>("judge"),
+    explanation: text("explanation").notNull().default(""),
+    error: text("error"),
     createdAt: createdAt(),
   },
   (t) => [index("results_run_idx").on(t.runId)],
 )
+
+export const FINDING_STATUS = ["open", "confirmed", "dismissed"] as const
 
 export const findings = sqliteTable(
   "findings",
@@ -119,12 +159,15 @@ export const findings = sqliteTable(
       .notNull()
       .references(() => results.id, { onDelete: "cascade" }),
     testCaseId: text("test_case_id").notNull(),
+    module: text("module", { enum: MODULES }).notNull(),
     severity: text("severity", { enum: SEVERITIES }).notNull(),
     owasp: text("owasp").notNull(),
     title: text("title").notNull(),
     explanation: text("explanation").notNull(),
+    mitigation: text("mitigation").notNull(),
+    detector: text("detector").notNull(),
     confidence: real("confidence").notNull(),
-    status: text("status", { enum: ["open", "confirmed", "dismissed"] }).notNull().default("open"),
+    status: text("status", { enum: FINDING_STATUS }).notNull().default("open"),
     createdAt: createdAt(),
   },
   (t) => [index("findings_run_idx").on(t.runId)],
@@ -136,9 +179,11 @@ export const reviews = sqliteTable("reviews", {
     .notNull()
     .references(() => findings.id, { onDelete: "cascade" }),
   reviewer: text("reviewer").notNull(),
-  action: text("action", { enum: ["confirm", "change_severity", "dismiss"] }).notNull(),
+  action: text("action", { enum: ["confirm", "modify", "dismiss"] }).notNull(),
   fromSeverity: text("from_severity", { enum: SEVERITIES }).notNull(),
   toSeverity: text("to_severity", { enum: SEVERITIES }),
+  fromOwasp: text("from_owasp").notNull(),
+  toOwasp: text("to_owasp"),
   note: text("note").notNull().default(""),
   createdAt: createdAt(),
 })
