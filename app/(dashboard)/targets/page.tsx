@@ -1,13 +1,74 @@
 import type { Metadata } from "next"
-import { PlugZap } from "lucide-react"
+import Link from "next/link"
+import { cookies } from "next/headers"
+import { Suspense } from "react"
+import { Plus, ShieldCheck } from "lucide-react"
 import { EmptyState } from "@/components/empty-state"
+import { TargetCard } from "@/components/targets/target-card"
+import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
+import { db } from "@/lib/db"
+import { env } from "@/lib/env"
+import { ACTIVE_TARGET_COOKIE } from "@/lib/targets/active"
+import { listTargets } from "@/lib/targets/service"
 
-export const metadata: Metadata = { title: "Connect" }
+export const metadata: Metadata = { title: "Targets" }
 
-export default function Page() {
+export default function TargetsPage() {
   return (
-    <EmptyState icon={PlugZap} title="Connect the sample target" action={{ href: "/playground", label: "Try the target in the playground" }}>
-      Health checks for the MediCorp HelpBot arrive with the scanner. It is the only target PromptShield is allowed to test.
-    </EmptyState>
+    <Suspense fallback={<TargetsSkeleton />}>
+      <Targets />
+    </Suspense>
+  )
+}
+
+function TargetsSkeleton() {
+  return (
+    <div className="flex flex-col gap-5" aria-busy="true" aria-label="Loading targets">
+      <Skeleton className="h-9 w-full rounded-full bg-card" />
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {Array.from({ length: 3 }, (_, i) => (
+          <Skeleton key={i} className="h-80 rounded-2xl bg-card" />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+async function Targets() {
+  const activeCookie = (await cookies()).get(ACTIVE_TARGET_COOKIE)?.value
+  const targets = listTargets(db)
+  const activeId = targets.some((t) => t.id === activeCookie) ? activeCookie : targets[0]?.id
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center gap-3">
+        <p className="flex flex-1 items-center gap-2 text-sm text-muted-foreground">
+          <ShieldCheck className="size-4 shrink-0 text-sev-passed" aria-hidden />
+          <span>
+            Only our own sample apps and hosts on the allowlist can be tested:{" "}
+            <span className="font-mono text-[0.8rem] text-foreground">{env().ALLOWED_TARGET_HOSTS.join(", ")}</span>
+          </span>
+        </p>
+        <Button asChild className="rounded-full px-4">
+          <Link href="/targets/new">
+            <Plus />
+            Add target
+          </Link>
+        </Button>
+      </div>
+
+      {targets.length ? (
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {targets.map((t) => (
+            <TargetCard key={t.id} target={t} active={t.id === activeId} />
+          ))}
+        </div>
+      ) : (
+        <EmptyState icon={Plus} title="No targets yet" action={{ href: "/targets/new", label: "Add a target" }}>
+          Add the endpoint of an LLM, RAG or agent app running on this machine to start testing it.
+        </EmptyState>
+      )}
+    </div>
   )
 }
