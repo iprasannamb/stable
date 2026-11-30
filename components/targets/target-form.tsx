@@ -231,7 +231,7 @@ export function TargetForm({ target }: { target?: PublicTarget }) {
         <div className="flex items-center justify-between gap-4 rounded-xl bg-raised px-4 py-3">
           <div>
             <Label htmlFor={f("secure")}>Secure Mode by default</Label>
-            <p className="text-xs text-muted-foreground">Scans and the playground start with guardrails on.</p>
+            <p className="text-xs text-muted-foreground">Scans start with guardrails on.</p>
           </div>
           <Switch id={f("secure")} checked={secureDefault} onCheckedChange={setSecureDefault} />
         </div>

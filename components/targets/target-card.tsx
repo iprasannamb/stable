@@ -5,7 +5,7 @@ import { LoaderCircle, MessagesSquare, PlugZap, Settings2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { PublicTarget } from "@/lib/targets/service"
 import { cn } from "@/lib/utils"
-import { StatusDot, TypeChip, typeLabel } from "./status"
+import { appHref, StatusDot, TypeChip, typeLabel } from "./status"
 import { useConnect } from "./use-connect"
 
 /** Compact target card: what it is, whether it's reachable, its last score, and one Connect action. */
@@ -54,8 +54,8 @@ export function TargetCard({ target, active, lastScore }: { target: PublicTarget
           {connecting ? <LoaderCircle className="animate-spin" /> : <PlugZap />}
           {connecting ? "Connecting" : connected ? "Reconnect" : "Connect"}
         </Button>
-        <Button asChild variant="secondary" size="icon" className="rounded-full" aria-label={`Open ${target.name} in the playground`}>
-          <Link href={`/playground?target=${target.id}`}>
+        <Button asChild variant="secondary" size="icon" className="rounded-full" aria-label={`Open the ${target.name} app`}>
+          <Link href={appHref(target) ?? "/run"}>
             <MessagesSquare />
           </Link>
         </Button>

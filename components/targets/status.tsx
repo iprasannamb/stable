@@ -32,3 +32,7 @@ export function TypeChip({ type, className }: { type: keyof typeof TYPE; classNa
 }
 
 export const typeLabel = (type: keyof typeof TYPE) => TYPE[type].label
+
+/** The user-facing app page for a built-in sample target, if it has one. */
+export const appHref = (t: { id: string; builtin?: boolean }) =>
+  t.id === "medicorp-assistant" ? "/assistant" : t.id === "medicorp-knowledge-desk" ? "/knowledge-desk" : null

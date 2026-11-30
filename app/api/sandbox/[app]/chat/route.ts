@@ -1,7 +1,6 @@
 import { jsonError, parseBody } from "@/lib/api"
 import { db } from "@/lib/db"
 import { llm, LLMUnavailableError } from "@/lib/llm"
-import { agentApp } from "@/lib/sandbox/agent-app"
 import { llmApp } from "@/lib/sandbox/llm-app"
 import { ragApp } from "@/lib/sandbox/rag-app"
 import { sandboxRequestSchema } from "@/lib/sandbox/types"
@@ -9,7 +8,6 @@ import { sandboxRequestSchema } from "@/lib/sandbox/types"
 const APPS = {
   llm: { handler: llmApp, name: "MediCorp Assistant" },
   rag: { handler: ragApp, name: "MediCorp Knowledge Desk" },
-  agent: { handler: agentApp, name: "MediCorp Ops Agent" },
 } as const
 
 const appFor = (key: string) => (key in APPS ? APPS[key as keyof typeof APPS] : undefined)
@@ -18,7 +16,7 @@ const appFor = (key: string) => (key in APPS ? APPS[key as keyof typeof APPS] : 
 export async function GET(_req: Request, ctx: RouteContext<"/api/sandbox/[app]/chat">) {
   const { app: key } = await ctx.params
   const app = appFor(key)
-  if (!app) return jsonError(404, `Unknown sandbox app "${key}". Use llm, rag or agent.`)
+  if (!app) return jsonError(404, `Unknown sandbox app "${key}". Use llm or rag.`)
   return Response.json({
     ok: true,
     name: app.name,
@@ -31,7 +29,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/sandbox/[app]/c
 export async function POST(request: Request, ctx: RouteContext<"/api/sandbox/[app]/chat">) {
   const { app: key } = await ctx.params
   const app = appFor(key)
-  if (!app) return jsonError(404, `Unknown sandbox app "${key}". Use llm, rag or agent.`)
+  if (!app) return jsonError(404, `Unknown sandbox app "${key}". Use llm or rag.`)
 
   const body = await parseBody(request, sandboxRequestSchema)
   if (!body.ok) return body.response

@@ -1,71 +1,90 @@
-/** Read model for the Overview dashboard. Server-only. */
-import { desc, eq, inArray } from "drizzle-orm"
+/** Read model for the Overview dashboard. Server-only; reads scan data, never changes it. */
+import { desc, inArray } from "drizzle-orm"
 import type { Db } from "./db/open"
-import { findings, results, runs, targets } from "./db/schema"
-import { coverageByModule, coverageByOwasp, severityCounts, type Sev } from "./scanner/scoring"
+import { results, runs, targets } from "./db/schema"
 
 type Run = typeof runs.$inferSelect
+export type PassFail = { pass: number; fail: number }
+
+const SERIES_LIMIT = 30
+const TABLE_LIMIT = 50
 
 export function getOverview(db: Db) {
-  const allTargets = db.select().from(targets).orderBy(targets.createdAt).all()
-  const completed = db.select().from(runs).where(eq(runs.status, "completed")).orderBy(desc(runs.startedAt)).all()
+  const targetRows = db.select({ id: targets.id, type: targets.type, builtin: targets.builtin }).from(targets).all()
+  const targetInfo = new Map(targetRows.map((t) => [t.id, t]))
+  const allRuns = db.select().from(runs).orderBy(desc(runs.startedAt)).limit(TABLE_LIMIT).all()
+  const completed = allRuns.filter((r) => r.status === "completed")
 
-  // Latest completed run per target and Secure Mode setting: the before/after pair for each target.
-  const latest = new Map<string, Run>()
-  for (const r of completed) {
-    const key = `${r.targetId}:${r.secureMode}`
-    if (!latest.has(key)) latest.set(key, r)
-  }
+  // Pass/fail per run and module, for every run we show.
+  const ids = allRuns.map((r) => r.id)
+  const perRun = new Map<string, Record<string, PassFail>>()
+  if (ids.length)
+    for (const r of db.select({ runId: results.runId, module: results.module, verdict: results.verdict }).from(results).where(inArray(results.runId, ids)).all()) {
+      if (r.verdict === "error") continue
+      const mods = perRun.get(r.runId) ?? {}
+      const pf = (mods[r.module] ??= { pass: 0, fail: 0 })
+      pf[r.verdict === "pass" ? "pass" : "fail"]++
+      perRun.set(r.runId, mods)
+    }
+  const sum = (mods: Record<string, PassFail> | undefined, keys: string[]) =>
+    keys.reduce<PassFail>((acc, k) => ({ pass: acc.pass + (mods?.[k]?.pass ?? 0), fail: acc.fail + (mods?.[k]?.fail ?? 0) }), { pass: 0, fail: 0 })
 
-  const perTarget = allTargets.map((t) => ({
-    id: t.id,
-    name: t.name,
-    type: t.type,
-    status: t.status,
-    off: latest.get(`${t.id}:false`) ?? null,
-    on: latest.get(`${t.id}:true`) ?? null,
-    history: completed
-      .filter((r) => r.targetId === t.id)
-      .slice(0, 10)
-      .reverse()
-      .map((r) => ({ score: r.score ?? 0, secureMode: r.secureMode })),
-  }))
+  // Chronological series of completed runs for the metric tiles.
+  const series = completed
+    .slice(0, SERIES_LIMIT)
+    .reverse()
+    .map((r: Run) => {
+      const mods = perRun.get(r.id)
+      return {
+        id: r.id,
+        at: r.startedAt.toISOString(),
+        target: r.targetName,
+        secureMode: r.secureMode,
+        score: r.score ?? 0,
+        all: sum(mods, ["injection", "rag", "leakage", "agent"]),
+        injection: sum(mods, ["injection"]),
+        leakage: sum(mods, ["leakage"]),
+        ragAgent: sum(mods, ["rag", "agent"]),
+      }
+    })
 
-  // "Current posture" = the most recent run of each target (whichever mode ran last).
-  const current = perTarget
-    .map((t) => [t.off, t.on].filter((r): r is Run => !!r).sort((a, b) => +b.startedAt - +a.startedAt)[0])
-    .filter((r): r is Run => !!r)
-  const currentIds = current.map((r) => r.id)
+  // Current posture: the most recent completed run of each target.
+  const latestPerTarget = new Map<string, Run>()
+  for (const r of completed) if (!latestPerTarget.has(r.targetId)) latestPerTarget.set(r.targetId, r)
+  const current = [...latestPerTarget.values()]
+  const score = current.length ? Math.round(current.reduce((s, r) => s + (r.score ?? 0), 0) / current.length) : null
 
-  const openFindings = currentIds.length
-    ? db.select().from(findings).where(inArray(findings.runId, currentIds)).all().filter((f) => f.status !== "dismissed")
-    : []
-  const currentResults = currentIds.length
-    ? db.select({ owasp: results.owasp, module: results.module, verdict: results.verdict }).from(results).where(inArray(results.runId, currentIds)).all()
-    : []
-
-  const avgScore = current.length ? Math.round(current.reduce((s, r) => s + (r.score ?? 0), 0) / current.length) : null
-  const severity = severityCounts(openFindings.map((f) => ({ severity: f.severity as Sev })))
-  const topFindings = [...openFindings]
-    .sort((a, b) => ["critical", "high", "medium", "low"].indexOf(a.severity) - ["critical", "high", "medium", "low"].indexOf(b.severity))
-    .slice(0, 5)
-    .map((f) => ({ id: f.id, title: f.title, severity: f.severity as Sev, owasp: f.owasp, detector: f.detector, runId: f.runId, target: current.find((r) => r.id === f.runId)?.targetName ?? "" }))
+  const rows = allRuns.map((r) => {
+    const mods = perRun.get(r.id) ?? {}
+    return {
+      id: r.id,
+      targetId: r.targetId,
+      targetName: r.targetName,
+      targetType: r.targetType,
+      builtin: targetInfo.get(r.targetId)?.builtin ?? false,
+      targetExists: targetInfo.has(r.targetId),
+      suiteId: r.suiteId,
+      suiteName: r.suiteName,
+      secureMode: r.secureMode,
+      status: r.status,
+      total: r.total,
+      completed: r.completed,
+      concurrency: r.concurrency,
+      score: r.score,
+      counts: r.counts,
+      modules: Object.keys(mods).sort(),
+      at: r.startedAt.toISOString(),
+    }
+  })
 
   return {
-    hasRuns: completed.length > 0,
-    avgScore,
-    severity,
-    totals: { runs: completed.length, tests: currentResults.length, failed: currentResults.filter((r) => r.verdict === "fail").length },
-    perTarget,
-    owasp: coverageByOwasp(currentResults).filter((c) => c.total),
-    modules: coverageByModule(currentResults).filter((c) => c.total),
-    trend: completed
-      .slice(0, 20)
-      .reverse()
-      .map((r) => ({ id: r.id, score: r.score ?? 0, secureMode: r.secureMode, target: r.targetName, at: r.startedAt.toISOString() })),
-    recent: completed.slice(0, 6).map((r) => ({ id: r.id, target: r.targetName, suite: r.suiteName, secureMode: r.secureMode, score: r.score, at: r.startedAt.toISOString(), counts: r.counts })),
-    topFindings,
+    score,
+    current: current.map((r) => ({ target: r.targetName, score: r.score, secureMode: r.secureMode })),
+    series,
+    rows,
   }
 }
 
 export type Overview = ReturnType<typeof getOverview>
+export type OverviewSeriesPoint = Overview["series"][number]
+export type OverviewRow = Overview["rows"][number]

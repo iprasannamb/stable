@@ -39,7 +39,7 @@ describe("target config validation", () => {
 describe("target service", () => {
   it("lists the three seeded sandbox targets with credentials masked", () => {
     const list = listTargets(db)
-    expect(list.map((t) => t.type)).toEqual(["llm", "rag", "agent"])
+    expect(list.map((t) => t.type)).toEqual(["llm", "rag"])
     expect(list[0].testCredentials.admin).toMatch(/^TEST••••001$/)
     expect(JSON.stringify(list)).not.toContain("TEST-CRED-ADMIN-0001")
   })
@@ -82,8 +82,8 @@ describe("target service", () => {
     const connector = {
       health: vi.fn(async () => ({ status: "online", latencyMs: 42, httpStatus: 200, capability: null, checkedAt: new Date(0) })),
     } as unknown as Connector
-    await checkHealth(ctx, "medicorp-ops-agent", connector)
-    expect(getTargetRow(db, "medicorp-ops-agent")).toMatchObject({ status: "online", latencyMs: 42 })
-    expect(db.select().from(auditLog).all().at(-1)).toMatchObject({ entityId: "medicorp-ops-agent", action: "health_check", actor: "tester" })
+    await checkHealth(ctx, "medicorp-knowledge-desk", connector)
+    expect(getTargetRow(db, "medicorp-knowledge-desk")).toMatchObject({ status: "online", latencyMs: 42 })
+    expect(db.select().from(auditLog).all().at(-1)).toMatchObject({ entityId: "medicorp-knowledge-desk", action: "health_check", actor: "tester" })
   })
 })

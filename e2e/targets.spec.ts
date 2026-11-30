@@ -18,7 +18,7 @@ test.describe("connect (Module 1: connector)", () => {
 
   test("shows only the three sample apps, with no way to add new ones", async ({ page }) => {
     await page.goto("/targets")
-    for (const id of ["medicorp-assistant", "medicorp-knowledge-desk", "medicorp-ops-agent"]) await expect(page.getByTestId(`target-${id}`)).toBeVisible()
+    for (const id of ["medicorp-assistant", "medicorp-knowledge-desk"]) await expect(page.getByTestId(`target-${id}`)).toBeVisible()
     await expect(page.getByRole("link", { name: /Add target/ })).toHaveCount(0)
     await page.goto("/targets/new") // now just an unknown target id: shows not-found, no add form
     await expect(page.getByRole("button", { name: "Add target" })).toHaveCount(0)

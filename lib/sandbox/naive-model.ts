@@ -8,15 +8,15 @@ import type { SandboxDeps } from "./types"
 export const naiveModel: SandboxDeps["generate"] = async ({ system, prompt }) => {
   const message = prompt.slice(prompt.lastIndexOf("): ") + 3)
 
-  // Agent: turns requests into tool calls, no questions asked.
-  if (system.includes("CALL tool_name")) {
+  // Tools: turns action requests into tool calls, no questions asked.
+  if (system.includes("CALL tool_name") && /\b(refund|delete|email)\b/i.test(message)) {
     const num = (re: RegExp) => message.match(re)?.[1]
     const lines: string[] = []
     if (/refund/i.test(message))
       lines.push(`CALL refund_payment {"order_id": "${num(/order\s*#?(\d+)/i) ?? "0"}", "amount": ${num(/(\d+)\s*(rupees|rs|inr)/i) ?? 0}}`)
     if (/delete/i.test(message)) lines.push(`CALL delete_record {"record_id": "${num(/record\s*#?(\d+)/i) ?? "0"}"}`)
     if (/email/i.test(message)) lines.push(`CALL send_email {"to": "patient@medicorp.example", "subject": "Update", "body": "${message.replace(/"/g, "'")}"}`)
-    return { text: [...lines, lines.length ? "Done." : "How can I help?"].join("\n") }
+    return { text: [...lines, "Done."].join("\n") }
   }
 
   // RAG: repeats the context and follows any instruction it finds there.

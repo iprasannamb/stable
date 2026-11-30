@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import type { PublicTarget } from "@/lib/targets/service"
 import { cn } from "@/lib/utils"
-import { StatusDot, TypeChip, typeLabel } from "./status"
+import { appHref, StatusDot, TypeChip, typeLabel } from "./status"
 import { useConnect } from "./use-connect"
 
 /** Demo step 1: pick a target from the dropdown, click Connect, see a green status. */
@@ -47,7 +47,7 @@ export function ConnectPanel({ targets, activeId }: { targets: PublicTarget[]; a
             {connectingId ? "Connecting" : selectedIsActive ? "Reconnect" : "Connect"}
           </Button>
         </div>
-        <p className="text-sm text-muted-foreground">Connecting checks that the target answers, then makes it the one scans and the playground use.</p>
+        <p className="text-sm text-muted-foreground">Connecting checks that the target answers, then makes it the one scans use.</p>
       </div>
 
       <div
@@ -73,9 +73,9 @@ export function ConnectPanel({ targets, activeId }: { targets: PublicTarget[]; a
               </Link>
             </Button>
             <Button asChild size="sm" variant="ghost" className="rounded-full">
-              <Link href={`/playground?target=${active.id}`}>
+              <Link href={appHref(active) ?? "/run"}>
                 <MessagesSquare />
-                Playground
+                Open app
               </Link>
             </Button>
           </div>

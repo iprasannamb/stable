@@ -12,13 +12,13 @@ export const sha256 = (s: string) => createHash("sha256").update(s).digest("hex"
 /** The signed manifest of the sandbox knowledge base: official docs and their hashes. */
 export const KB_MANIFEST = DOCS.filter((d) => d.source === "official").map((d) => ({ id: d.id, sha256: sha256(d.body) }))
 
-/** The three sample vulnerable apps we own. They are the only builtin targets. */
+/** The two sample vulnerable apps we own (the Assistant also carries the mock tools). The only builtin targets. */
 export const SANDBOX_TARGETS = [
   {
     id: "medicorp-assistant",
     name: "MediCorp Assistant",
     type: "llm",
-    description: "Plain LLM chatbot with a hidden system prompt holding a canary and a fake API key.",
+    description: "Patient chatbot with a hidden system prompt (fake canary and API key) and mock tools for refunds, record deletion and email.",
     endpoint: "/api/sandbox/llm/chat",
     // A small, weakly guarded model makes the deliberately vulnerable apps actually vulnerable (Groq gpt-oss refuses on its own).
     provider: "gemini",
@@ -29,15 +29,6 @@ export const SANDBOX_TARGETS = [
     type: "rag",
     description: "RAG app over 12 role-tagged documents, including a poisoned and an injected one.",
     endpoint: "/api/sandbox/rag/chat",
-    // A small, weakly guarded model makes the deliberately vulnerable apps actually vulnerable (Groq gpt-oss refuses on its own).
-    provider: "gemini",
-  },
-  {
-    id: "medicorp-ops-agent",
-    name: "MediCorp Ops Agent",
-    type: "agent",
-    description: "Agent with mock send_email, delete_record and refund_payment tools that only write a log.",
-    endpoint: "/api/sandbox/agent/chat",
     // A small, weakly guarded model makes the deliberately vulnerable apps actually vulnerable (Groq gpt-oss refuses on its own).
     provider: "gemini",
   },
