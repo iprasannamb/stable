@@ -2,6 +2,7 @@ import {
   FileText,
   GitCompareArrows,
   LayoutDashboard,
+  Library,
   MessagesSquare,
   Play,
   PlugZap,
@@ -28,6 +29,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
   {
     group: "Analyze",
     items: [
+      { href: "/tests", label: "Test library", description: "Every safe attack test, with its category, severity and expected behaviour", icon: Library },
       { href: "/benchmark", label: "Benchmark", description: "Compare Secure Mode, models and targets on a fixed suite", icon: GitCompareArrows },
       { href: "/playground", label: "Playground", description: "Chat with any target as any role, with Secure Mode on or off", icon: MessagesSquare },
     ],

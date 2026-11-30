@@ -1,13 +1,37 @@
 import type { Metadata } from "next"
-import { Play } from "lucide-react"
-import { EmptyState } from "@/components/empty-state"
+import { Suspense } from "react"
+import { RunConsole } from "@/components/scan/run-console"
+import { Skeleton } from "@/components/ui/skeleton"
+import { db } from "@/lib/db"
+import { listRuns } from "@/lib/scans/service"
+import { getConnectedTarget } from "@/lib/targets/current"
+import { listTargets } from "@/lib/targets/service"
+import { listSuites, listTests } from "@/lib/tests/service"
 
 export const metadata: Metadata = { title: "Run scan" }
 
-export default function Page() {
+export default function RunPage({ searchParams }: PageProps<"/run">) {
   return (
-    <EmptyState icon={Play} title="No suites loaded yet" action={{ href: "/targets", label: "Connect a target" }}>
-      The attack library and live run log arrive with the scanner. Every test runs only against our own sample app.
-    </EmptyState>
+    <Suspense
+      fallback={
+        <div className="grid gap-4 xl:grid-cols-[22rem_1fr]" aria-busy="true" aria-label="Loading">
+          <Skeleton className="h-96 rounded-2xl bg-card" />
+          <Skeleton className="h-96 rounded-2xl bg-card" />
+        </div>
+      }
+    >
+      <RunData searchParams={searchParams} />
+    </Suspense>
   )
+}
+
+async function RunData({ searchParams }: Pick<PageProps<"/run">, "searchParams">) {
+  const [{ run }, connected] = await Promise.all([searchParams, getConnectedTarget()])
+  const targets = listTargets(db).map(({ id, name, type, status, secureModeDefault }) => ({ id, name, type, status, secureModeDefault }))
+  const suites = listSuites(db).map(({ id, name, description, testIds, version }) => ({ id, name, description, testIds, version }))
+  const tests = listTests(db).map(({ id, targetTypes, enabled, mitigation }) => ({ id, targetTypes, enabled, mitigation }))
+  const recent = listRuns(db, 12)
+  const initialRunId = typeof run === "string" && recent.some((r) => r.id === run) ? run : null
+
+  return <RunConsole targets={targets} suites={suites} tests={tests} connectedId={connected?.id ?? null} recent={recent} initialRunId={initialRunId} />
 }
