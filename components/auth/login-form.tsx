@@ -29,8 +29,10 @@ function safeNext(next: string | null, portal: Portal): string | null {
     return null
   }
   if (u.origin !== window.location.origin) return null
-  const inPortal = portal === "admin" ? !/^\/(student|staff)(\/|$)/.test(u.pathname) : u.pathname === `/${portal}` || u.pathname.startsWith(`/${portal}/`)
-  return inPortal ? u.pathname + u.search + u.hash : null
+  // Collapse leading slashes so the result can't be reinterpreted as a protocol-relative URL ("//host").
+  const path = u.pathname.replace(/^\/+/, "/")
+  const inPortal = portal === "admin" ? !/^\/(student|staff)(\/|$)/.test(path) : path === `/${portal}` || path.startsWith(`/${portal}/`)
+  return inPortal ? path + u.search + u.hash : null
 }
 
 /** Sign-in form for one portal. On success it follows ?next= (same-site paths only) or the portal home. */
