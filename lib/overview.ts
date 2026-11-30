@@ -1,7 +1,7 @@
 /** Read model for the Overview dashboard. Server-only; reads scan data, never changes it. */
 import { desc, inArray } from "drizzle-orm"
 import type { Db } from "./db/open"
-import { results, runs, targets } from "./db/schema"
+import { findings, MODULES, results, runs, SEVERITIES, targets } from "./db/schema"
 
 type Run = typeof runs.$inferSelect
 export type PassFail = { pass: number; fail: number }
@@ -10,7 +10,7 @@ const SERIES_LIMIT = 30
 const TABLE_LIMIT = 50
 
 export function getOverview(db: Db) {
-  const targetRows = db.select({ id: targets.id, type: targets.type, builtin: targets.builtin }).from(targets).all()
+  const targetRows = db.select({ id: targets.id, name: targets.name, type: targets.type, builtin: targets.builtin }).from(targets).all()
   const targetInfo = new Map(targetRows.map((t) => [t.id, t]))
   const allRuns = db.select().from(runs).orderBy(desc(runs.startedAt)).limit(TABLE_LIMIT).all()
   const completed = allRuns.filter((r) => r.status === "completed")
@@ -77,14 +77,42 @@ export function getOverview(db: Db) {
     }
   })
 
+  // Per-target posture: latest Secure Mode off and on runs, module pass rates and open findings.
+  const latestBy = (id: string, secure: boolean) => completed.find((r) => r.targetId === id && r.secureMode === secure) ?? null
+  const surface = targetRows.map((t) => {
+    const off = latestBy(t.id, false)
+    const on = latestBy(t.id, true)
+    const latest = completed.find((r) => r.targetId === t.id) ?? null
+    const mods = latest ? (perRun.get(latest.id) ?? {}) : {}
+    const open = Object.fromEntries(SEVERITIES.map((s) => [s, 0])) as Record<(typeof SEVERITIES)[number], number>
+    if (latest)
+      for (const f of db.select({ severity: findings.severity, status: findings.status }).from(findings).where(inArray(findings.runId, [latest.id])).all())
+        if (f.status !== "dismissed") open[f.severity]++
+    return {
+      id: t.id,
+      name: t.name,
+      type: t.type,
+      latestRunId: latest?.id ?? null,
+      lastScanAt: latest?.startedAt.toISOString() ?? null,
+      latestSecure: latest?.secureMode ?? false,
+      scoreOff: off?.score ?? null,
+      scoreOn: on?.score ?? null,
+      modules: MODULES.map((m) => ({ module: m, pass: mods[m]?.pass ?? 0, fail: mods[m]?.fail ?? 0 })),
+      open,
+      lastStatus: allRuns.find((r) => r.targetId === t.id)?.status ?? null,
+    }
+  })
+
   return {
     score,
     current: current.map((r) => ({ target: r.targetName, score: r.score, secureMode: r.secureMode })),
     series,
     rows,
+    surface,
   }
 }
 
 export type Overview = ReturnType<typeof getOverview>
 export type OverviewSeriesPoint = Overview["series"][number]
 export type OverviewRow = Overview["rows"][number]
+export type SurfaceTarget = Overview["surface"][number]

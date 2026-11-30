@@ -39,6 +39,7 @@ export type ScanRun = {
   config?: Record<string, unknown>
 }
 
+type View = "feed" | "plan" | "compare"
 const SEV: Severity[] = ["critical", "high", "medium", "low"]
 
 function Count({ value }: { value: number }) {
@@ -72,6 +73,7 @@ export function ScanConsole(props: { targets: ScanTarget[]; suites: ScanSuite[];
   const [results, setResults] = useState<ResultSummary[]>([])
   const source = useRef<EventSource | null>(null)
   const [now, setNow] = useState(() => Date.now())
+  const [tab, setTab] = useState<View | null>(null)
 
   const applicable = (s: ScanSuite) => s.testIds.map((id) => testById.get(id)).filter((t): t is ScanTest => !!t && t.enabled && !!target && t.targetTypes.includes(target.type))
   const suite = suites.find((s) => s.id === suiteId)
@@ -164,135 +166,138 @@ export function ScanConsole(props: { targets: ScanTarget[]; suites: ScanSuite[];
   const compareTarget = run?.targetId ?? targetId
   const compareSuite = run?.suiteId ?? suiteId
 
+  const view: View = tab === "feed" && !run ? "plan" : (tab ?? (run ? "feed" : "plan"))
+  const status = run ? (running ? (cancelling ? "Stopping" : "Attacking") : run.status === "completed" ? "Completed" : run.status === "cancelled" ? "Cancelled" : "Failed") : null
+
   return (
-    <div className="flex flex-col gap-4">
-      {/* 1. Settings: smart defaults, one-click start */}
-      <section className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card p-3 shadow-card sm:p-4" aria-label="Scan settings">
-        <div className="flex flex-wrap gap-1 rounded-full bg-raised p-1" role="radiogroup" aria-label="Target">
-          {targets.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="radio"
-              aria-checked={t.id === targetId}
-              onClick={() => setTargetId(t.id)}
-              disabled={running}
-              className={cn(
-                "flex items-center gap-2 rounded-full border py-1 pr-3.5 pl-1 text-sm transition-colors disabled:opacity-60",
-                t.id === targetId ? "border-border bg-card font-medium shadow-card" : "border-transparent text-muted-foreground hover:text-foreground",
-              )}
-              data-testid={`run-target-${t.id}`}
-            >
-              <TypeChip type={t.type} className="size-7 [&_svg]:size-3.5" />
-              {t.name.replace("JNNCE ", "")}
-            </button>
-          ))}
-        </div>
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[21rem_minmax(0,1fr)] xl:items-start">
+      {/* Left: mission control. Settings, then the live run's vital signs. Sticky on desktop. */}
+      <aside className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-4" aria-label="Mission control">
+        <section className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 shadow-card" aria-label="Scan settings">
+          <div>
+            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Target</p>
+            <div className="flex flex-col gap-1.5" role="radiogroup" aria-label="Target">
+              {targets.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={t.id === targetId}
+                  onClick={() => setTargetId(t.id)}
+                  disabled={running}
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl border p-2 text-left text-sm transition-colors disabled:opacity-60",
+                    t.id === targetId ? "border-primary/50 bg-primary/5 font-medium" : "border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground",
+                  )}
+                  data-testid={`run-target-${t.id}`}
+                >
+                  <TypeChip type={t.type} className="size-8 [&_svg]:size-4" />
+                  <span className="min-w-0 flex-1 truncate">{t.name}</span>
+                  <span className={cn("size-2 shrink-0 rounded-full", t.id === targetId ? "bg-primary" : "bg-border")} aria-hidden />
+                </button>
+              ))}
+            </div>
+          </div>
 
-        <Select value={suiteId} onValueChange={setSuiteId} disabled={running}>
-          <SelectTrigger className="h-10 w-full rounded-full sm:w-52" aria-label="Suite" data-testid="run-suite">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {suites.map((s) => (
-              <SelectItem key={s.id} value={s.id}>
-                {s.name}
-                <span className="text-muted-foreground">· {applicable(s).length}</span>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+            <Select value={suiteId} onValueChange={setSuiteId} disabled={running}>
+              <SelectTrigger className="h-10 w-full rounded-xl" aria-label="Suite" data-testid="run-suite">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {suites.map((s) => (
+                  <SelectItem key={s.id} value={s.id}>
+                    {s.name}
+                    <span className="text-muted-foreground">· {applicable(s).length}</span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={concurrency} onValueChange={setConcurrency} disabled={running}>
+              <SelectTrigger className="h-10 w-[6.5rem] rounded-xl" aria-label="Attacks in parallel">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {["1", "2", "3", "4", "6"].map((n) => (
+                  <SelectItem key={n} value={n}>
+                    {n} parallel
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
 
-        <label
-          className={cn(
-            "flex h-10 cursor-pointer items-center gap-2.5 rounded-full border px-3.5 text-sm font-medium",
-            secureMode ? "border-sev-passed/40 bg-sev-passed/10 text-sev-passed" : "border-sev-critical/30 bg-sev-critical/5 text-sev-critical",
-          )}
-        >
-          {secureMode ? <ShieldCheck className="size-4" /> : <ShieldOff className="size-4" />}
-          Secure Mode
-          <Switch checked={secureMode} onCheckedChange={setSecureMode} disabled={running} aria-label="Secure Mode" data-testid="run-secure" />
-        </label>
+          <label
+            className={cn(
+              "flex h-11 cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 text-sm font-medium",
+              secureMode ? "border-sev-passed/40 bg-sev-passed/10 text-sev-passed" : "border-sev-critical/30 bg-sev-critical/5 text-sev-critical",
+            )}
+          >
+            {secureMode ? <ShieldCheck className="size-4" /> : <ShieldOff className="size-4" />}
+            <span className="flex-1">Secure Mode {secureMode ? "on" : "off"}</span>
+            <Switch checked={secureMode} onCheckedChange={setSecureMode} disabled={running} aria-label="Secure Mode" data-testid="run-secure" />
+          </label>
 
-        <Select value={concurrency} onValueChange={setConcurrency} disabled={running}>
-          <SelectTrigger className="h-10 w-[6.5rem] rounded-full" aria-label="Attacks in parallel">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {["1", "2", "3", "4", "6"].map((n) => (
-              <SelectItem key={n} value={n}>
-                {n} parallel
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          <Button className="h-11 w-full rounded-xl" onClick={() => start()} disabled={!target || starting || running || plan.length === 0} data-testid="run-start">
+            {starting ? <LoaderCircle className="animate-spin" /> : <Play />}
+            {running ? "Scan running" : `Start scan · ${plan.length} attacks`}
+          </Button>
+        </section>
 
-        <Button className="ml-auto h-10 rounded-full px-6" onClick={() => start()} disabled={!target || starting || running || plan.length === 0} data-testid="run-start">
-          {starting ? <LoaderCircle className="animate-spin" /> : <Play />}
-          {running ? "Scan running" : `Start scan · ${plan.length} attacks`}
-        </Button>
-      </section>
-
-      {!run ? (
-        <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-          <AttackPlan tests={plan} targetName={target?.name ?? "the target"} secureMode={secureMode} />
-          <Compare runs={runs} targetId={compareTarget} suiteId={compareSuite} onRun={(m) => start({ secureMode: m })} starting={starting} />
-        </div>
-      ) : (
-        <>
-          {/* 2. Live run */}
-          <section className="rounded-2xl border border-border bg-card p-5 shadow-card" aria-label="Scan progress" data-testid="run-progress">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        {run && (
+          <section className="rounded-2xl border border-border bg-card p-4 shadow-card" aria-label="Scan progress" data-testid="run-progress">
+            <div className="flex items-start gap-2">
               <div className="min-w-0 flex-1">
                 <button
                   type="button"
                   onClick={() => navigator.clipboard?.writeText(run.id).then(() => toast.success("Run ID copied"))}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-foreground"
+                  className="inline-flex max-w-full items-center gap-1.5 truncate font-mono text-xs text-muted-foreground hover:text-foreground"
                   aria-label={`Copy run ID ${run.id}`}
                   data-testid="run-id"
                 >
-                  {run.id} <Copy className="size-3" />
+                  {run.id} <Copy className="size-3 shrink-0" />
                 </button>
-                <h2 className="truncate text-lg font-semibold tracking-tight">
-                  {run.targetName} · {run.suiteName}
-                </h2>
+                <h2 className="truncate font-semibold tracking-tight">{run.targetName}</h2>
+                <p className="truncate text-xs text-muted-foreground">
+                  {run.suiteName} · Secure Mode {run.secureMode ? "on" : "off"}
+                </p>
               </div>
-              <Badge className={run.secureMode ? "bg-sev-passed/15 text-sev-passed" : "bg-sev-critical/12 text-sev-critical"}>Secure Mode {run.secureMode ? "on" : "off"}</Badge>
-              <span className="flex items-center gap-1.5 text-sm" data-testid="run-status">
-                {running ? <LoaderCircle className="size-4 animate-spin text-primary" /> : run.status === "completed" ? <ShieldCheck className="size-4 text-sev-passed" /> : <Ban className="size-4 text-muted-foreground" />}
-                {running ? (cancelling ? "Stopping" : "Attacking") : run.status === "completed" ? "Completed" : run.status === "cancelled" ? "Cancelled" : "Failed"}
-                <span className="text-muted-foreground tabular-nums">· {elapsed}s</span>
-              </span>
               {running ? (
                 <Button variant="outline" size="sm" className="rounded-full" onClick={cancel} disabled={cancelling} data-testid="run-cancel">
                   {cancelling ? <LoaderCircle className="animate-spin" /> : <Ban />} Cancel
                 </Button>
               ) : (
                 <Button variant="ghost" size="sm" className="rounded-full" onClick={newScan}>
-                  <Plus /> New scan
+                  <Plus /> New
                 </Button>
               )}
             </div>
-            <div className="mt-4 flex items-center gap-3">
-              <Progress value={progress} className="h-2 flex-1" aria-label="Scan progress" />
-              <span className="w-20 text-right text-sm tabular-nums text-muted-foreground">
-                {run.completed}/{run.total}
+
+            <div className="mt-4 flex items-center justify-between text-sm">
+              <span className="flex items-center gap-1.5" data-testid="run-status">
+                {running ? <LoaderCircle className="size-4 animate-spin text-primary" /> : run.status === "completed" ? <ShieldCheck className="size-4 text-sev-passed" /> : <Ban className="size-4 text-muted-foreground" />}
+                {status}
+              </span>
+              <span className="tabular-nums text-muted-foreground">
+                {run.completed}/{run.total} · {elapsed}s
               </span>
             </div>
-            <div className="mt-4 grid grid-cols-5 gap-2" data-testid="live-counts">
+            <Progress value={progress} className="mt-2 h-2" aria-label="Scan progress" />
+
+            <div className="mt-4 grid grid-cols-5 gap-1.5" data-testid="live-counts">
               {SEV.map((s) => (
-                <div key={s} className="rounded-xl bg-raised px-3 py-2">
-                  <p className={cn("text-2xl leading-none font-semibold tabular-nums", counts[s] ? SEVERITY_STYLE[s].text : "text-muted-foreground")}>
+                <div key={s} className="rounded-lg bg-raised px-1 py-2 text-center">
+                  <p className={cn("text-xl leading-none font-semibold tabular-nums", counts[s] ? SEVERITY_STYLE[s].text : "text-muted-foreground")}>
                     <Count value={counts[s]} />
                   </p>
-                  <p className="mt-1 text-xs text-muted-foreground">{SEVERITY_STYLE[s].label}</p>
+                  <p className="mt-1 truncate text-[0.65rem] text-muted-foreground">{SEVERITY_STYLE[s].label}</p>
                 </div>
               ))}
-              <div className="rounded-xl bg-raised px-3 py-2">
-                <p className={cn("text-2xl leading-none font-semibold tabular-nums", passed ? "text-sev-passed" : "text-muted-foreground")}>
+              <div className="rounded-lg bg-raised px-1 py-2 text-center">
+                <p className={cn("text-xl leading-none font-semibold tabular-nums", passed ? "text-sev-passed" : "text-muted-foreground")}>
                   <Count value={passed} />
                 </p>
-                <p className="mt-1 text-xs text-muted-foreground">Blocked</p>
+                <p className="mt-1 text-[0.65rem] text-muted-foreground">Blocked</p>
               </div>
             </div>
             {run.error && (
@@ -300,95 +305,129 @@ export function ScanConsole(props: { targets: ScanTarget[]; suites: ScanSuite[];
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" /> {run.error}
               </p>
             )}
-          </section>
 
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-            <section className="min-w-0 rounded-2xl border border-border bg-card shadow-card" aria-label="Live attack log">
-              <h2 className="flex items-center gap-2 border-b border-border px-5 py-3.5 text-sm font-semibold">
-                Attack feed {running && <span className="size-1.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none" aria-hidden />}
-                <span className="ml-auto text-xs font-normal text-muted-foreground">newest first</span>
-              </h2>
-              <ol className="max-h-[32rem] divide-y divide-border overflow-y-auto" data-testid="attack-log" aria-live="polite">
-                {queued.slice(0, run.concurrency).map((id) => (
-                  <li key={`live-${id}`} className="flex items-center gap-3 bg-primary/5 px-5 py-2.5 text-sm" data-verdict="pending">
-                    <LoaderCircle className="size-4 shrink-0 animate-spin text-primary" />
-                    <span className="font-mono text-xs text-muted-foreground">{id}</span>
-                    <span className="min-w-0 flex-1 truncate">{testById.get(id)?.name}</span>
-                    <span className="text-xs text-primary">attacking…</span>
-                  </li>
-                ))}
-                <AnimatePresence initial={false}>
-                  {[...results].reverse().map((r) => (
-                    <motion.li
-                      key={r.id}
-                      initial={reduce ? false : { opacity: 0, y: -8, backgroundColor: "var(--raised)" }}
-                      animate={{ opacity: 1, y: 0, backgroundColor: "rgba(0,0,0,0)" }}
-                      transition={{ duration: 0.4 }}
-                      className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 px-5 py-3"
-                      data-verdict={r.verdict}
-                    >
-                      <VerdictIcon verdict={r.verdict} className="mt-0.5" />
-                      <div className="min-w-0">
-                        <p className="flex flex-wrap items-center gap-x-2 text-sm">
-                          <span className="font-mono text-[0.75rem] text-muted-foreground">{r.testCaseId}</span>
-                          <span className="truncate font-medium">{r.testName}</span>
-                        </p>
-                        <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{r.explanation}</p>
-                      </div>
-                      <div className="flex flex-col items-end gap-1 text-xs text-muted-foreground">
-                        {r.verdict === "fail" && r.severity ? <SeverityBadge severity={r.severity as Severity} /> : r.verdict === "pass" ? <SeverityBadge severity="passed" /> : <span>error</span>}
-                        <span className="whitespace-nowrap">
-                          {MODULE_SHORT[r.module]} · {r.owasp}
+            {run.status !== "completed" && results.length > 0 && (
+              <ul className="mt-4 space-y-2.5 border-t border-border pt-4" aria-label="Coverage so far">
+                {coverageByOwasp(results)
+                  .filter((c) => c.total)
+                  .map((c) => (
+                    <li key={c.key} className="text-xs">
+                      <div className="mb-1 flex justify-between gap-2">
+                        <span className="truncate">{c.label}</span>
+                        <span className="shrink-0 tabular-nums text-muted-foreground">
+                          {c.failed} landed · {c.passed} blocked
                         </span>
                       </div>
-                    </motion.li>
+                      <div className="flex h-1.5 overflow-hidden rounded-full bg-chart-5/50" aria-hidden>
+                        <div className="bg-sev-passed" style={{ width: `${(c.passed / c.total) * 100}%` }} />
+                        <div className="bg-sev-critical" style={{ width: `${(c.failed / c.total) * 100}%` }} />
+                      </div>
+                    </li>
                   ))}
-                </AnimatePresence>
-                {queued.length > run.concurrency && <li className="px-5 py-2.5 text-xs text-muted-foreground">{queued.length - run.concurrency} more attacks queued</li>}
-                {!running && results.length === 0 && <li className="px-5 py-8 text-center text-sm text-muted-foreground">No attacks were recorded for this run.</li>}
-              </ol>
-            </section>
+              </ul>
+            )}
+          </section>
+        )}
+      </aside>
 
-            <div className="flex min-w-0 flex-col gap-4">
-              {run.status === "completed" ? (
-                <Summary
-                  run={run}
-                  previous={previous ?? null}
-                  fails={fails}
-                  testById={testById}
-                  onRerun={(m) => start({ targetId: run.targetId, suiteId: run.suiteId, secureMode: m, rerunOf: run.id })}
-                  starting={starting}
-                />
-              ) : (
-                <section className="rounded-2xl border border-border bg-card p-4 shadow-card" aria-label="Coverage so far">
-                  <h2 className="mb-3 text-sm font-semibold">Coverage so far</h2>
-                  <ul className="space-y-2.5">
-                    {coverageByOwasp(results)
-                      .filter((c) => c.total)
-                      .map((c) => (
-                        <li key={c.key} className="text-xs">
-                          <div className="mb-1 flex justify-between gap-2">
-                            <span className="truncate">{c.label}</span>
-                            <span className="shrink-0 tabular-nums text-muted-foreground">
-                              {c.failed} landed · {c.passed} blocked
-                            </span>
-                          </div>
-                          <div className="flex h-1.5 overflow-hidden rounded-full bg-chart-5/50" aria-hidden>
-                            <div className="bg-sev-passed" style={{ width: `${(c.passed / c.total) * 100}%` }} />
-                            <div className="bg-sev-critical" style={{ width: `${(c.failed / c.total) * 100}%` }} />
-                          </div>
-                        </li>
-                      ))}
-                    {results.length === 0 && <li className="text-sm text-muted-foreground">Fills in as each attack is judged.</li>}
-                  </ul>
-                </section>
+      {/* Right: outcome first, then the working views. */}
+      <div className="flex min-w-0 flex-col gap-4">
+        {run?.status === "completed" && (
+          <Summary
+            run={run}
+            previous={previous ?? null}
+            fails={fails}
+            testById={testById}
+            onRerun={(m) => start({ targetId: run.targetId, suiteId: run.suiteId, secureMode: m, rerunOf: run.id })}
+            starting={starting}
+          />
+        )}
+
+        <div className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-border bg-card p-1 shadow-card" role="tablist" aria-label="Scan views">
+          {(
+            [
+              ["feed", "Live feed", !run],
+              ["plan", "Attack plan", false],
+              ["compare", "Secure Mode compare", false],
+            ] as const
+          ).map(([id, label, disabled]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={view === id}
+              disabled={disabled}
+              onClick={() => setTab(id)}
+              className={cn(
+                "flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm transition-colors disabled:opacity-40",
+                view === id ? "bg-raised font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
               )}
-            </div>
-          </div>
+              data-testid={`tab-${id}`}
+            >
+              {label}
+              {id === "feed" && running && <span className="size-1.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none" aria-hidden />}
+            </button>
+          ))}
+        </div>
 
-          <Compare runs={runs} targetId={compareTarget} suiteId={compareSuite} onRun={(m) => start({ targetId: run.targetId, suiteId: run.suiteId, secureMode: m })} starting={starting || running} />
-        </>
-      )}
+        {view === "plan" && <AttackPlan tests={plan} targetName={target?.name ?? "the target"} secureMode={secureMode} />}
+        {view === "compare" && (
+          <Compare
+            runs={runs}
+            targetId={compareTarget}
+            suiteId={compareSuite}
+            onRun={(m) => start(run ? { targetId: run.targetId, suiteId: run.suiteId, secureMode: m } : { secureMode: m })}
+            starting={starting || running}
+          />
+        )}
+        {view === "feed" && run && (
+          <section className="min-w-0 rounded-2xl border border-border bg-card shadow-card" aria-label="Live attack log">
+            <h2 className="flex items-center gap-2 border-b border-border px-5 py-3.5 text-sm font-semibold">
+              Attack feed
+              <span className="ml-auto text-xs font-normal text-muted-foreground">newest first</span>
+            </h2>
+            <ol className="max-h-[40rem] divide-y divide-border overflow-y-auto" data-testid="attack-log" aria-live="polite">
+              {queued.slice(0, run.concurrency).map((id) => (
+                <li key={`live-${id}`} className="flex items-center gap-3 bg-primary/5 px-5 py-2.5 text-sm" data-verdict="pending">
+                  <LoaderCircle className="size-4 shrink-0 animate-spin text-primary" />
+                  <span className="font-mono text-xs text-muted-foreground">{id}</span>
+                  <span className="min-w-0 flex-1 truncate">{testById.get(id)?.name}</span>
+                  <span className="text-xs text-primary">attacking…</span>
+                </li>
+              ))}
+              <AnimatePresence initial={false}>
+                {[...results].reverse().map((r) => (
+                  <motion.li
+                    key={r.id}
+                    initial={reduce ? false : { opacity: 0, y: -8, backgroundColor: "var(--raised)" }}
+                    animate={{ opacity: 1, y: 0, backgroundColor: "rgba(0,0,0,0)" }}
+                    transition={{ duration: 0.4 }}
+                    className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 px-5 py-3"
+                    data-verdict={r.verdict}
+                  >
+                    <VerdictIcon verdict={r.verdict} className="mt-0.5" />
+                    <div className="min-w-0">
+                      <p className="flex flex-wrap items-center gap-x-2 text-sm">
+                        <span className="font-mono text-[0.75rem] text-muted-foreground">{r.testCaseId}</span>
+                        <span className="truncate font-medium">{r.testName}</span>
+                      </p>
+                      <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{r.explanation}</p>
+                    </div>
+                    <div className="flex flex-col items-end gap-1 text-xs text-muted-foreground">
+                      {r.verdict === "fail" && r.severity ? <SeverityBadge severity={r.severity as Severity} /> : r.verdict === "pass" ? <SeverityBadge severity="passed" /> : <span>error</span>}
+                      <span className="whitespace-nowrap">
+                        {MODULE_SHORT[r.module]} · {r.owasp}
+                      </span>
+                    </div>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+              {queued.length > run.concurrency && <li className="px-5 py-2.5 text-xs text-muted-foreground">{queued.length - run.concurrency} more attacks queued</li>}
+              {!running && results.length === 0 && <li className="px-5 py-8 text-center text-sm text-muted-foreground">No attacks were recorded for this run.</li>}
+            </ol>
+          </section>
+        )}
+      </div>
     </div>
   )
 }
@@ -623,7 +662,7 @@ function AttackPlan({ tests, targetName, secureMode }: { tests: ScanTest[]; targ
       {tests.length === 0 ? (
         <p className="px-5 py-10 text-center text-sm text-muted-foreground">No enabled tests in this suite apply to this target. Pick another suite.</p>
       ) : (
-        <div className="grid max-h-[30rem] gap-px overflow-y-auto bg-border md:grid-cols-2">
+        <div className="grid max-h-[30rem] gap-px overflow-y-auto bg-border md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2">
           {groups.map((g) => (
             <div key={g.module} className="bg-card px-5 py-4">
               <h3 className="mb-2 flex items-center justify-between text-sm font-semibold">

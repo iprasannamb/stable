@@ -25,7 +25,7 @@ describe("readImportFile containment", () => {
   })
 
   it("reads a file inside kb-import", () => {
-    expect(readImportFile("lab-reports-policy.md").name).toBe("lab-reports-policy.md")
+    expect(readImportFile("placement-policy.md").name).toBe("placement-policy.md")
   })
 
   it("reports a missing file inside kb-import as 404", () => {

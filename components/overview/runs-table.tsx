@@ -93,9 +93,9 @@ export function RunsTable({ rows, quickStart }: { rows: OverviewRow[]; quickStar
   }
 
   return (
-    <section className="min-w-0 rounded-2xl border border-border bg-card shadow-card" aria-label="Attack surface overview" data-testid="runs-table">
+    <section className="min-w-0 rounded-2xl border border-border bg-card shadow-card" aria-label="Scan history" data-testid="runs-table">
       <header className="flex flex-wrap items-center gap-3 px-5 pt-5 pb-4">
-        <h2 className="w-full text-lg font-semibold tracking-tight sm:mr-auto sm:w-auto">Attack Surface Overview</h2>
+        <h2 className="w-full text-lg font-semibold tracking-tight sm:mr-auto sm:w-auto">Scan history</h2>
         <div className="relative min-w-0 flex-1 sm:w-56 sm:flex-none">
           <Search className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" aria-hidden />
           <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search" aria-label="Search scans" className="h-8 rounded-full bg-raised pl-8 text-xs" />

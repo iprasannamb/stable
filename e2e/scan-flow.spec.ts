@@ -41,6 +41,7 @@ test.describe("connect → scan → summary", () => {
     await expect(page.getByTestId("run-summary")).toBeVisible({ timeout: 200_000 })
     await expect(page.getByTestId("run-status")).toContainText("Completed")
     await expect(page.getByTestId("rerun-toggle")).toContainText("Rerun with Secure Mode off")
+    await page.getByTestId("tab-compare").click()
     await expect(page.getByTestId("compare")).toBeVisible()
   })
 

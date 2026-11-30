@@ -7,6 +7,7 @@ import { AttackSurface } from "@/components/overview/attack-surface"
 import { QuickStart } from "@/components/overview/quick-start"
 import { RiskScore } from "@/components/overview/risk-score"
 import { RunsTable } from "@/components/overview/runs-table"
+import { TargetPosture } from "@/components/overview/target-posture"
 import { Skeleton } from "@/components/ui/skeleton"
 import { db } from "@/lib/db"
 import { getOverview } from "@/lib/overview"
@@ -71,6 +72,7 @@ async function OverviewData() {
         <AttackSurface series={data.series} />
         <RiskScore score={data.score} current={data.current} />
       </div>
+      <TargetPosture targets={data.surface} />
       <RunsTable rows={data.rows} quickStart={quickTarget ? <QuickStart targetId={quickTarget} /> : null} />
     </div>
   )
