@@ -18,7 +18,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     group: "Workflow",
     items: [
       { href: "/", label: "Overview", description: "Security posture of your LLM app at a glance", icon: LayoutDashboard },
-      { href: "/connect", label: "Connect", description: "Pick a target and check it is reachable", icon: PlugZap },
+      { href: "/targets", label: "Targets", description: "Connect the apps under test and check they are reachable", icon: PlugZap },
       { href: "/run", label: "Run scan", description: "Run a safe attack suite and watch it live", icon: Play },
       { href: "/findings", label: "Findings", description: "Every failed test, with evidence and OWASP mapping", icon: ShieldAlert },
       { href: "/review", label: "Review", description: "Confirm, re-rate or dismiss findings", icon: UserCheck },
@@ -28,8 +28,8 @@ export const NAV: { group: string; items: NavItem[] }[] = [
   {
     group: "Analyze",
     items: [
-      { href: "/compare", label: "Compare", description: "Secure Mode off vs on, model A vs model B", icon: GitCompareArrows },
-      { href: "/playground", label: "Playground", description: "Chat with the sample target as any role", icon: MessagesSquare },
+      { href: "/benchmark", label: "Benchmark", description: "Compare Secure Mode, models and targets on a fixed suite", icon: GitCompareArrows },
+      { href: "/playground", label: "Playground", description: "Chat with any target as any role, with Secure Mode on or off", icon: MessagesSquare },
     ],
   },
 ]

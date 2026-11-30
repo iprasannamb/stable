@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Overview" }
 
 export default function Page() {
   return (
-    <EmptyState icon={ShieldCheck} title="No scans yet" action={{ href: "/connect", label: "Connect a target" }}>
+    <EmptyState icon={ShieldCheck} title="No scans yet" action={{ href: "/targets", label: "Connect a target" }}>
       Connect the MediCorp HelpBot sample app and run the OWASP suite. Your security score, severity breakdown and trends will appear here.
     </EmptyState>
   )

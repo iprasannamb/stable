@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useLayoutEffect } from "react"
+import { Suspense, useLayoutEffect } from "react"
 import { PanelLeftClose } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { LogoMark } from "./logo"
@@ -14,8 +14,20 @@ import { NAV, isActive } from "./nav"
  */
 const collapsedHide = "[html[data-sidebar=collapsed]_&]:sr-only"
 
+/** Nav links with the current page highlighted. The pathname streams in, so the static shell can prerender. */
 export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  const pathname = usePathname()
+  return (
+    <Suspense fallback={<NavList pathname={null} onNavigate={onNavigate} />}>
+      <ActiveNavList onNavigate={onNavigate} />
+    </Suspense>
+  )
+}
+
+function ActiveNavList({ onNavigate }: { onNavigate?: () => void }) {
+  return <NavList pathname={usePathname()} onNavigate={onNavigate} />
+}
+
+function NavList({ pathname, onNavigate }: { pathname: string | null; onNavigate?: () => void }) {
 
   return (
     <nav aria-label="Main" className="flex flex-col gap-6">
@@ -23,7 +35,7 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
         <div key={group.group} className="flex flex-col gap-1">
           <p className={cn("px-3 pb-1 text-xs font-medium text-muted-foreground", collapsedHide)}>{group.group}</p>
           {group.items.map(({ href, label, icon: Icon }) => {
-            const active = isActive(href, pathname)
+            const active = pathname !== null && isActive(href, pathname)
             return (
               <Link
                 key={href}
