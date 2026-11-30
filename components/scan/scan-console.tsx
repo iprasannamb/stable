@@ -55,7 +55,7 @@ function Count({ value }: { value: number }) {
   return <>{reduce ? value : shown}</>
 }
 
-export function ScanConsole(props: { targets: ScanTarget[]; suites: ScanSuite[]; tests: ScanTest[]; initialTargetId: string | null; runs: ScanRun[]; initialRunId: string | null }) {
+export function ScanConsole(props: { targets: ScanTarget[]; suites: ScanSuite[]; tests: ScanTest[]; initialTargetId: string | null; runs: ScanRun[]; initialRunId: string | null; initialSuiteId?: string | null }) {
   const { targets, suites, tests, runs } = props
   const router = useRouter()
   const reduce = useReducedMotion()
@@ -63,7 +63,7 @@ export function ScanConsole(props: { targets: ScanTarget[]; suites: ScanSuite[];
 
   const [targetId, setTargetId] = useState(props.initialTargetId ?? targets[0]?.id ?? "")
   const target = targets.find((t) => t.id === targetId)
-  const [suiteId, setSuiteId] = useState("quick-demo")
+  const [suiteId, setSuiteId] = useState(props.initialSuiteId && props.suites.some((s) => s.id === props.initialSuiteId) ? props.initialSuiteId : "quick-demo")
   const [secureMode, setSecureMode] = useState(false)
   const [concurrency, setConcurrency] = useState("3")
   const [starting, setStarting] = useState(false)

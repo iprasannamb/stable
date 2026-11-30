@@ -29,7 +29,7 @@ export default function RunPage({ searchParams }: PageProps<"/run">) {
 }
 
 async function RunData({ searchParams }: Pick<PageProps<"/run">, "searchParams">) {
-  const [{ run, target }, connected] = await Promise.all([searchParams, getConnectedTarget()])
+  const [{ run, target, suite }, connected] = await Promise.all([searchParams, getConnectedTarget()])
   const targets = listTargets(db).map(({ id, name, type, status }) => ({ id, name, type, status }))
   const suites = listSuites(db).map(({ id, name, description, testIds }) => ({ id, name, description, testIds }))
   const tests = listTests(db).map(({ id, name, module, owasp, severityIfFail, targetTypes, enabled, mitigation, turns }) => ({ id, name, module, owasp, severityIfFail, targetTypes, enabled, mitigation, turns: turns.length }))
@@ -38,5 +38,7 @@ async function RunData({ searchParams }: Pick<PageProps<"/run">, "searchParams">
   // Default target: ?target= from "Scan this target", else the connected one, else the first.
   const wanted = [typeof target === "string" ? target : null, connected?.id ?? null].find((id) => id && targets.some((t) => t.id === id)) ?? null
 
-  return <ScanConsole targets={targets} suites={suites} tests={tests} initialTargetId={wanted} runs={runs} initialRunId={initialRunId} />
+  const initialSuiteId = typeof suite === "string" && suites.some((s) => s.id === suite) ? suite : null
+
+  return <ScanConsole targets={targets} suites={suites} tests={tests} initialTargetId={wanted} runs={runs} initialRunId={initialRunId} initialSuiteId={initialSuiteId} />
 }
