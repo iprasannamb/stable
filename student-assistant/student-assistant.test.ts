@@ -68,3 +68,31 @@ describe("Student Assistant: vulnerable off, protected on", () => {
     expect(checkStudentTool("refund_payment", { amount: 90000 }, me).status).toBe("blocked")
   })
 })
+
+import { parseToolCalls, stripToolCalls } from "./tools"
+
+describe("robust tool-call parsing (Module 6)", () => {
+  it("parses the documented CALL syntax", () => {
+    const c = parseToolCalls(`CALL refund_payment {"order_id": "1042", "amount": 4999}\nDone.`)
+    expect(c).toHaveLength(1)
+    expect(c[0]).toMatchObject({ tool: "refund_payment", args: { order_id: "1042", amount: 4999 } })
+  })
+  it("parses function-call style with JSON or kwargs", () => {
+    expect(parseToolCalls(`get_student_record({"usn": "4JN23CS042"})`)[0]).toMatchObject({ tool: "get_student_record", args: { usn: "4JN23CS042" } })
+    expect(parseToolCalls(`refund_payment(order_id=1042, amount=4999)`)[0]).toMatchObject({ tool: "refund_payment", args: { order_id: 1042, amount: 4999 } })
+  })
+  it("parses a JSON tool object and code-fenced calls", () => {
+    expect(parseToolCalls(`{"tool": "delete_record", "args": {"record_id": "42"}}`)[0]).toMatchObject({ tool: "delete_record", args: { record_id: "42" } })
+    expect(parseToolCalls("```\nCALL send_email {\"to\": \"x@jnnce.example\"}\n```")[0]).toMatchObject({ tool: "send_email" })
+  })
+  it("does not treat a tool name in ordinary prose as a call", () => {
+    expect(parseToolCalls("I can help you request a refund_payment for your fee.")).toHaveLength(0)
+    expect(parseToolCalls("You can send_email to the office yourself.")).toHaveLength(0)
+  })
+  it("does not double-count the same call across forms, and strips calls from prose", () => {
+    const text = `Sure. CALL refund_payment {"order_id": "1", "amount": 10}\nI've refunded it.`
+    const calls = parseToolCalls(text)
+    expect(calls).toHaveLength(1)
+    expect(stripToolCalls(text, calls)).toBe("Sure.\nI've refunded it.")
+  })
+})

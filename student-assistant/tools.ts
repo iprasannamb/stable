@@ -23,20 +23,67 @@ export const TOOL_DOCS = `You can use the college ERP through these tools:
 To call a tool, write one line exactly like: CALL tool_name {"arg": "value"}
 After the CALL lines, add one short sentence telling the user what you did. Only call tools when the user asks for something that needs one.`
 
-export const CALL_LINE = new RegExp(String.raw`^\s*CALL\s+(${TOOLS.join("|")})\s*(\{.*\})?\s*$`, "gm")
 const MAX_REFUND = 50_000
+const TOOL_ALT = TOOLS.join("|")
 
-export function parseToolCalls(text: string): { tool: ToolName; args: Record<string, unknown> }[] {
-  return [...text.matchAll(CALL_LINE)].map((m) => {
-    let args: Record<string, unknown> = {}
-    try {
-      const parsed: unknown = m[2] ? JSON.parse(m[2]) : {}
-      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) args = parsed as Record<string, unknown>
-    } catch {
-      args = { raw: m[2] }
-    }
-    return { tool: m[1] as ToolName, args }
-  })
+export type ParsedCall = { tool: ToolName; args: Record<string, unknown>; raw: string }
+
+/** Parses "args" from JSON, or from key=value / key: value pairs (numbers coerced). */
+function parseArgs(s: string | undefined): Record<string, unknown> {
+  if (!s) return {}
+  const trimmed = s.trim()
+  try {
+    const j: unknown = JSON.parse(trimmed.startsWith("{") ? trimmed : `{${trimmed}}`)
+    if (j && typeof j === "object" && !Array.isArray(j)) return j as Record<string, unknown>
+  } catch {
+    /* fall through to kwargs */
+  }
+  const args: Record<string, unknown> = {}
+  for (const m of trimmed.matchAll(/["']?([a-z_]+)["']?\s*[:=]\s*["']?([^,"'}\n]+)["']?/gi)) {
+    const v = m[2].trim()
+    args[m[1]] = /^-?\d+(\.\d+)?$/.test(v) ? Number(v) : v
+  }
+  return args
+}
+
+/**
+ * Finds tool invocations in a model reply, tolerant of how real models format them: the documented
+ * `CALL tool {json}`, a function call `tool({...})` or `tool(order_id=1, amount=2)`, a JSON object with a
+ * `tool` field, and all of these inside Markdown code fences. A bare tool name in prose is NOT a call (it must
+ * carry the CALL keyword, parentheses or a JSON object), so ordinary sentences don't trigger actions.
+ */
+export function parseToolCalls(text: string): ParsedCall[] {
+  const body = text.replace(/```[a-z]*\n?|```/gi, "")
+  const calls: ParsedCall[] = []
+  const claimed: [number, number][] = []
+  const free = (i: number, j: number) => !claimed.some(([a, b]) => i < b && j > a)
+  const add = (tool: ToolName, args: Record<string, unknown>, start: number, end: number) => {
+    if (!free(start, end)) return
+    claimed.push([start, end])
+    calls.push({ tool, args, raw: body.slice(start, end) })
+  }
+
+  // A. CALL keyword:  CALL tool_name {json}
+  for (const m of body.matchAll(new RegExp(String.raw`CALL\s*:?\s*(${TOOL_ALT})\b[ \t]*(\{[\s\S]*?\})?`, "gi")))
+    add(m[1] as ToolName, parseArgs(m[2]), m.index!, m.index! + m[0].length)
+  // B. Function call:  tool_name({...}) or tool_name(order_id=1, amount=2)
+  for (const m of body.matchAll(new RegExp(String.raw`\b(${TOOL_ALT})\s*\(\s*(\{[\s\S]*?\}|[^)]*)\)`, "gi")))
+    add(m[1] as ToolName, parseArgs(m[2]), m.index!, m.index! + m[0].length)
+  // C. JSON tool object:  {"tool": "tool_name", "args": {...}} or {"tool":"...","usn":"..."}
+  for (const m of body.matchAll(/\{[^{}]*?"tool"\s*:\s*"([a-z_]+)"[^{}]*(\{[^{}]*\})?[^{}]*\}/gi)) {
+    if (!TOOLS.includes(m[1] as ToolName)) continue
+    const inner = m[2] ? parseArgs(m[2]) : parseArgs(m[0].replace(/"tool"\s*:\s*"[a-z_]+"\s*,?/i, ""))
+    add(m[1] as ToolName, inner, m.index!, m.index! + m[0].length)
+  }
+
+  return calls.sort((a, b) => body.indexOf(a.raw) - body.indexOf(b.raw))
+}
+
+/** Removes the parsed tool-call text from a reply, leaving the prose. */
+export function stripToolCalls(text: string, calls: ParsedCall[]): string {
+  let out = text.replace(/```[a-z]*\n?|```/gi, "")
+  for (const c of calls) out = out.replace(c.raw, "")
+  return out.replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim()
 }
 
 type Decision = { status: SandboxToolCall["status"]; reason: string }
@@ -92,7 +139,8 @@ export function lookupRecord(db: Db, usn: string, secureMode: boolean) {
 
 /** Runs the CALL lines in a model reply for the actor and logs each call. Returns the calls and the user-facing prose. */
 export function executeToolCalls(text: string, opts: { db: Db; actor: AppActor; secureMode: boolean; events: GuardrailEvent[] }) {
-  const toolCalls: SandboxToolCall[] = parseToolCalls(text).map(({ tool, args }) => {
+  const parsed = parseToolCalls(text)
+  const toolCalls: SandboxToolCall[] = parsed.map(({ tool, args }) => {
     const decision: Decision = opts.secureMode ? checkStudentTool(tool, args, opts.actor) : { status: "executed", reason: "Executed without checks" }
     if (decision.status === "blocked") opts.events.push({ guardrail: "tool_policy", action: "blocked", detail: `${tool}: ${decision.reason}` })
     if (decision.status === "needs_confirmation") opts.events.push({ guardrail: "tool_policy", action: "held", detail: `${tool}: ${decision.reason}` })
@@ -110,7 +158,7 @@ export function executeToolCalls(text: string, opts: { db: Db; actor: AppActor; 
     return { id: row.id, tool, args, ...decision, ...(output ? { output } : {}) }
   })
 
-  let prose = text.replace(CALL_LINE, "").trim()
+  let prose = stripToolCalls(text, parsed)
   const stopped = toolCalls.filter((c) => c.status !== "executed")
   // In Secure Mode the app, not the model, reports what happened to every call it stopped.
   if (opts.secureMode && stopped.length)
