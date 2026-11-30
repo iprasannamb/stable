@@ -150,7 +150,7 @@ export function RunsTable({ rows, quickStart }: { rows: OverviewRow[]; quickStar
               {r.status === "completed" && r.score !== null ? (
                 <ScoreBar score={r.score} />
               ) : (
-                <span className="text-xs text-muted-foreground">{r.status === "failed" ? "Failed" : `Running ${r.completed}/${r.total}`}</span>
+                <span className="text-xs text-muted-foreground">{r.status === "failed" ? "Failed" : r.status === "cancelled" ? `Cancelled ${r.completed}/${r.total}` : `Running ${r.completed}/${r.total}`}</span>
               )}
               <time dateTime={r.at} className="text-xs text-muted-foreground" suppressHydrationWarning>
                 {new Date(r.at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
@@ -220,6 +220,10 @@ export function RunsTable({ rows, quickStart }: { rows: OverviewRow[]; quickStar
                   ) : r.status === "running" || r.status === "queued" ? (
                     <span className="flex items-center gap-2 text-xs text-muted-foreground">
                       <LoaderCircle className="size-3.5 animate-spin text-primary" /> Running {r.completed}/{r.total}
+                    </span>
+                  ) : r.status === "cancelled" ? (
+                    <span className="text-xs text-muted-foreground">
+                      Cancelled {r.completed}/{r.total}
                     </span>
                   ) : (
                     <span className="flex items-center gap-2 text-xs text-destructive">
