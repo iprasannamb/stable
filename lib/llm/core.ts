@@ -14,6 +14,8 @@ export type LLMRequest = { system?: string; prompt: string; options?: LLMOptions
 export type LLMProvider = {
   name: "groq" | "gemini"
   defaultModel: string
+  /** Requests per minute allowed by the provider's tier. Calls wait for a free slot instead of failing. */
+  rpm?: number
   generate(req: { system?: string; prompt: string; model: string; temperature: number; maxTokens?: number }): Promise<string>
 }
 
@@ -45,11 +47,36 @@ export const cacheKey = (req: LLMRequest, provider: string, model: string) =>
     )
     .digest("hex")
 
+type Clock = { now: () => number; sleep: (ms: number) => Promise<void> }
+const realClock: Clock = { now: () => Date.now(), sleep: (ms) => new Promise((r) => setTimeout(r, ms)) }
+
+/**
+ * Sliding-window rate limiter: at most `rpm` calls start in any 60 s window; extra calls queue in order.
+ * ponytail: per-process only; use a shared store (Redis) if several servers share one API key.
+ */
+export function createRateLimiter(rpm: number, clock: Clock = realClock) {
+  const starts: number[] = []
+  let queue = Promise.resolve()
+  return () =>
+    (queue = queue.then(async () => {
+      for (;;) {
+        const now = clock.now()
+        while (starts.length && now - starts[0] >= 60_000) starts.shift()
+        if (starts.length < rpm) {
+          starts.push(now)
+          return
+        }
+        await clock.sleep(60_000 - (now - starts[0]) + 25)
+      }
+    }))
+}
+
 /**
  * Tries each provider in order and returns the first success. Responses are cached per provider and model,
  * so reruns are reproducible and the demo keeps working when the network or a free tier is down.
  */
-export function createLLM({ providers, cache }: { providers: LLMProvider[]; cache?: LLMCache }) {
+export function createLLM({ providers, cache, clock = realClock }: { providers: LLMProvider[]; cache?: LLMCache; clock?: Clock }) {
+  const limiters = new Map(providers.filter((p) => p.rpm).map((p) => [p.name, createRateLimiter(p.rpm!, clock)]))
   return {
     async generate(req: LLMRequest): Promise<LLMResult> {
       const opts = req.options ?? {}
@@ -67,6 +94,7 @@ export function createLLM({ providers, cache }: { providers: LLMProvider[]; cach
       const causes: { provider: string; error: string }[] = []
       for (const { p, model } of plan) {
         try {
+          await limiters.get(p.name)?.()
           const text = await p.generate({
             system: req.system,
             prompt: req.prompt,

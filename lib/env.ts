@@ -8,7 +8,10 @@ const optionalKey = z
 
 const schema = z.object({
   GROQ_API_KEY: optionalKey,
-  GROQ_MODEL: z.string().default("llama-3.1-8b-instant"),
+  GROQ_MODEL: z.string().default("openai/gpt-oss-20b"),
+  /** Free-tier request limits per minute; requests queue instead of failing. Raise on paid tiers. */
+  GROQ_RPM: z.coerce.number().int().min(1).default(28),
+  GEMINI_RPM: z.coerce.number().int().min(1).default(14),
   GOOGLE_GENERATIVE_AI_API_KEY: optionalKey,
   GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),
   DATABASE_URL: z.string().min(1).default("./data/promptshield.db"),

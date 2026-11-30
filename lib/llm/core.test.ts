@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest"
-import { cacheKey, createLLM, LLMUnavailableError, type LLMCache, type LLMProvider } from "./core"
+import { cacheKey, createLLM, createRateLimiter, LLMUnavailableError, type LLMCache, type LLMProvider } from "./core"
 
 const provider = (name: "groq" | "gemini", impl: (model: string) => Promise<string>): LLMProvider => ({
   name,
@@ -89,5 +89,21 @@ describe("cacheKey", () => {
     expect(cacheKey({ prompt: "a" }, "groq", "m")).toBe(cacheKey({ prompt: "a" }, "groq", "m"))
     expect(cacheKey({ system: "x", prompt: "a" }, "groq", "m")).not.toBe(cacheKey({ system: "y", prompt: "a" }, "groq", "m"))
     expect(cacheKey({ prompt: "a" }, "groq", "m")).not.toBe(cacheKey({ prompt: "a" }, "gemini", "m"))
+  })
+})
+
+describe("createRateLimiter", () => {
+  it("lets rpm calls through per minute and makes the next one wait for the window to slide", async () => {
+    let now = 0
+    const waits: number[] = []
+    const clock = { now: () => now, sleep: async (ms: number) => void (waits.push(ms), (now += ms)) }
+    const acquire = createRateLimiter(2, clock)
+    await acquire()
+    now = 10_000
+    await acquire()
+    expect(waits).toEqual([])
+    await acquire() // third call inside the same minute
+    expect(waits).toEqual([50_025])
+    expect(now).toBe(60_025)
   })
 })

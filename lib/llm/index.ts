@@ -18,6 +18,7 @@ function configuredProviders(): LLMProvider[] {
     list.push({
       name: "groq",
       defaultModel: e.GROQ_MODEL,
+      rpm: e.GROQ_RPM,
       generate: async ({ system, prompt, model, temperature, maxTokens }) =>
         (await generateText({ model: groq(model), instructions: system, prompt, temperature, maxOutputTokens: maxTokens, seed: SEED, maxRetries: 2 })).text,
     })
@@ -27,6 +28,7 @@ function configuredProviders(): LLMProvider[] {
     list.push({
       name: "gemini",
       defaultModel: e.GEMINI_MODEL,
+      rpm: e.GEMINI_RPM,
       generate: async ({ system, prompt, model, temperature, maxTokens }) =>
         (await generateText({ model: google(model), instructions: system, prompt, temperature, maxOutputTokens: maxTokens, seed: SEED, maxRetries: 2 })).text,
     })

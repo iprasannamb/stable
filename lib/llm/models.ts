@@ -3,7 +3,7 @@
  * else, so a caller can't point our API keys at arbitrary (or expensive) models.
  */
 export const MODEL_CATALOG = {
-  groq: ["llama-3.1-8b-instant", "llama-3.3-70b-versatile", "meta-llama/llama-4-scout-17b-16e-instruct"],
+  groq: ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"],
   gemini: ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash"],
 } as const
 
