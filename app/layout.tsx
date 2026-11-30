@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: "Red-team your LLM and RAG apps with safe, repeatable attacks mapped to the OWASP Top 10 for LLMs.",
 }
 
-// Runs before first paint: dark by default, light only if the user chose it (no flash).
-const themeScript = `(function(){try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}})()`
+// Runs before first paint (no flash): dark theme unless the user chose light; restores the sidebar's collapsed state.
+const themeScript = `(function(){try{var d=document.documentElement;if(localStorage.getItem("theme")==="light")d.classList.remove("dark");if(localStorage.getItem("sidebar")==="collapsed")d.dataset.sidebar="collapsed"}catch(e){}})()`
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
