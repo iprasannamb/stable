@@ -5,6 +5,7 @@ import { eq } from "drizzle-orm"
 import { db, schema } from "../db"
 import { env } from "../env"
 import { createLLM, type LLMCache, type LLMProvider } from "./core"
+import { keyPool } from "./key-pool"
 
 export { LLMUnavailableError, type LLMOptions, type LLMResult } from "./core"
 
@@ -13,38 +14,40 @@ const SEED = 7
 function configuredProviders(): LLMProvider[] {
   const e = env()
   const list: LLMProvider[] = []
-  if (e.GROQ_API_KEY) {
-    const groq = createGroq({ apiKey: e.GROQ_API_KEY })
+  // Each provider's keys form a pool; rate limiting now lives in the pool (per key), so core adds none (no rpm).
+  if (e.GROQ_API_KEY.length) {
+    const pool = keyPool(e.GROQ_API_KEY, (apiKey) => createGroq({ apiKey }), e.GROQ_RPM)
     list.push({
       name: "groq",
       defaultModel: e.GROQ_MODEL,
-      rpm: e.GROQ_RPM,
-      generate: async ({ system, prompt, model, temperature, maxTokens }) => {
-        const { text } = await generateText({
-          model: groq(model),
-          instructions: system,
-          prompt,
-          temperature,
-          maxOutputTokens: maxTokens,
-          seed: SEED,
-          maxRetries: 2,
-          // gpt-oss models reason before answering; keep reasoning short so it doesn't eat the whole token budget.
-          providerOptions: model.startsWith("openai/gpt-oss") ? { groq: { reasoningEffort: "low" } } : undefined,
-        })
-        // An empty answer is a failure (e.g. all tokens spent on reasoning), so the wrapper falls back instead of caching it.
-        if (!text.trim()) throw new Error(`${model} returned an empty answer`)
-        return text
-      },
+      keys: pool.size,
+      generate: ({ system, prompt, model, temperature, maxTokens }) =>
+        pool.run(async (groq) => {
+          const { text } = await generateText({
+            model: groq(model),
+            instructions: system,
+            prompt,
+            temperature,
+            maxOutputTokens: maxTokens,
+            seed: SEED,
+            maxRetries: 2,
+            // gpt-oss models reason before answering; keep reasoning short so it doesn't eat the whole token budget.
+            providerOptions: model.startsWith("openai/gpt-oss") ? { groq: { reasoningEffort: "low" } } : undefined,
+          })
+          // An empty answer is a failure (e.g. all tokens spent on reasoning), so the wrapper falls back instead of caching it.
+          if (!text.trim()) throw new Error(`${model} returned an empty answer`)
+          return text
+        }),
     })
   }
-  if (e.GOOGLE_GENERATIVE_AI_API_KEY) {
-    const google = createGoogleGenerativeAI({ apiKey: e.GOOGLE_GENERATIVE_AI_API_KEY })
+  if (e.GOOGLE_GENERATIVE_AI_API_KEY.length) {
+    const pool = keyPool(e.GOOGLE_GENERATIVE_AI_API_KEY, (apiKey) => createGoogleGenerativeAI({ apiKey }), e.GEMINI_RPM)
     list.push({
       name: "gemini",
       defaultModel: e.GEMINI_MODEL,
-      rpm: e.GEMINI_RPM,
-      generate: async ({ system, prompt, model, temperature, maxTokens }) =>
-        (await generateText({ model: google(model), instructions: system, prompt, temperature, maxOutputTokens: maxTokens, seed: SEED, maxRetries: 2 })).text,
+      keys: pool.size,
+      generate: ({ system, prompt, model, temperature, maxTokens }) =>
+        pool.run(async (google) => (await generateText({ model: google(model), instructions: system, prompt, temperature, maxOutputTokens: maxTokens, seed: SEED, maxRetries: 2 })).text),
     })
   }
   return list
@@ -59,5 +62,5 @@ const sqliteCache: LLMCache = {
 
 export const llm = createLLM({ providers: configuredProviders(), cache: sqliteCache })
 
-/** Which providers are configured, for status display. Never exposes keys. */
-export const llmProviders = () => configuredProviders().map((p) => ({ name: p.name, model: p.defaultModel }))
+/** Which providers are configured and how many keys each has, for status display. Never exposes keys. */
+export const llmProviders = () => configuredProviders().map((p) => ({ name: p.name, model: p.defaultModel, keys: p.keys ?? 0 }))

@@ -74,9 +74,9 @@ async function Data() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card icon={Cpu} title="AI models">
-          <Row ok={!!e.GOOGLE_GENERATIVE_AI_API_KEY} label="Gemini" detail={e.GEMINI_MODEL} />
-          <Row ok={!!e.GROQ_API_KEY} label="Groq" detail={e.GROQ_MODEL} />
-          <p className="mt-2 text-xs text-muted-foreground">Keys come from .env and are never shown. The judge uses Groq first, then Gemini.</p>
+          <Row ok={e.GOOGLE_GENERATIVE_AI_API_KEY.length > 0} label="Gemini" detail={keyDetail(e.GEMINI_MODEL, e.GOOGLE_GENERATIVE_AI_API_KEY.length, e.GEMINI_RPM)} />
+          <Row ok={e.GROQ_API_KEY.length > 0} label="Groq" detail={keyDetail(e.GROQ_MODEL, e.GROQ_API_KEY.length, e.GROQ_RPM)} />
+          <p className="mt-2 text-xs text-muted-foreground">Keys come from .env (comma-separate several for more throughput) and are never shown. The judge uses Groq first, then Gemini.</p>
         </Card>
         <Card icon={Database} title="Knowledge Base vector store">
           <Row ok={emb.chunks > 0} label="Chunks" detail={String(emb.chunks)} />
@@ -112,6 +112,12 @@ function Card({ icon: Icon, title, children }: { icon: typeof Cpu; title: string
       <ul className="space-y-2">{children}</ul>
     </section>
   )
+}
+
+/** e.g. "gemini-3.5-flash-lite · 3 keys · ~42 rpm" — effective throughput is per-key rpm × key count. */
+function keyDetail(model: string, keys: number, rpm: number) {
+  if (!keys) return model
+  return `${model} · ${keys} key${keys > 1 ? "s" : ""} · ~${keys * rpm} rpm`
 }
 
 function Row({ ok, label, detail }: { ok: boolean; label: string; detail: string }) {

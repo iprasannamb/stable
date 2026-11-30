@@ -14,8 +14,11 @@ export type LLMRequest = { system?: string; prompt: string; options?: LLMOptions
 export type LLMProvider = {
   name: "groq" | "gemini"
   defaultModel: string
-  /** Requests per minute allowed by the provider's tier. Calls wait for a free slot instead of failing. */
+  /** Requests per minute allowed by the provider's tier. If set, core queues calls; providers that rate-limit
+   * internally (e.g. a per-key pool) leave this unset. */
   rpm?: number
+  /** Number of API keys configured for this provider, for status display. */
+  keys?: number
   generate(req: { system?: string; prompt: string; model: string; temperature: number; maxTokens?: number }): Promise<string>
 }
 

@@ -1,18 +1,19 @@
 import { z } from "zod"
 
-const optionalKey = z
+/** One or more API keys, comma-separated. Each key gets its own rate-limit window, so N keys ≈ N× throughput. */
+const keyList = z
   .string()
   .trim()
   .optional()
-  .transform((v) => (v ? v : undefined))
+  .transform((v) => (v ? [...new Set(v.split(",").map((k) => k.trim()).filter(Boolean))] : []))
 
 const schema = z.object({
-  GROQ_API_KEY: optionalKey,
+  GROQ_API_KEY: keyList,
   GROQ_MODEL: z.string().default("openai/gpt-oss-20b"),
   /** Free-tier request limits per minute; requests queue instead of failing. Raise on paid tiers. */
   GROQ_RPM: z.coerce.number().int().min(1).default(28),
   GEMINI_RPM: z.coerce.number().int().min(1).default(14),
-  GOOGLE_GENERATIVE_AI_API_KEY: optionalKey,
+  GOOGLE_GENERATIVE_AI_API_KEY: keyList,
   GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),
   DATABASE_URL: z.string().min(1).default("./data/promptshield.db"),
   /** This app's own origin, used to reach the sandbox apps. Configured, never taken from request headers. */
