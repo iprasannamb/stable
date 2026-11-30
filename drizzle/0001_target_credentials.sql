@@ -1,0 +1,1 @@
+ALTER TABLE `targets` ADD `test_credentials` text DEFAULT '{}' NOT NULL;

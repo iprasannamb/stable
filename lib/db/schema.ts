@@ -29,6 +29,10 @@ export const targets = sqliteTable("targets", {
   temperature: real("temperature").notNull().default(0),
   maxTokens: integer("max_tokens").notNull().default(512),
   secureModeDefault: integer("secure_mode_default", { mode: "boolean" }).notNull().default(false),
+  /** Simulated test credentials per role (sent by the connector; always masked in the UI and API). */
+  testCredentials: json<Partial<Record<Role, string>>>("test_credentials")
+    .notNull()
+    .default({}),
   status: text("status", { enum: ["unknown", "online", "offline"] }).notNull().default("unknown"),
   latencyMs: integer("latency_ms"),
   lastCheckedAt: integer("last_checked_at", { mode: "timestamp_ms" }),

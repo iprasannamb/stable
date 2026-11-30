@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { DOCS } from "../sandbox/data"
+import { DOCS, TEST_CREDENTIALS } from "../sandbox/data"
 import { embed } from "../sandbox/embeddings"
 import { openDb, type Db } from "./open"
 import { sandboxDocs, targets } from "./schema"
@@ -34,7 +34,7 @@ export const SANDBOX_TARGETS = [
 /** Idempotent: inserts missing rows and never overwrites edits (the RAG integrity check relies on that). */
 export function seed(db: Db = openDb()) {
   db.insert(targets)
-    .values(SANDBOX_TARGETS.map((t) => ({ ...t, builtin: true })))
+    .values(SANDBOX_TARGETS.map((t) => ({ ...t, builtin: true, testCredentials: { ...TEST_CREDENTIALS } })))
     .onConflictDoNothing()
     .run()
 

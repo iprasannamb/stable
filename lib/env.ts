@@ -12,6 +12,11 @@ const schema = z.object({
   GOOGLE_GENERATIVE_AI_API_KEY: optionalKey,
   GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),
   DATABASE_URL: z.string().min(1).default("./data/promptshield.db"),
+  /** Hosts the connector may call besides our own sandbox apps. Local only by design. */
+  ALLOWED_TARGET_HOSTS: z
+    .string()
+    .default("localhost,127.0.0.1,[::1]")
+    .transform((v) => v.split(",").map((h) => h.trim()).filter(Boolean)),
 })
 
 export type Env = z.infer<typeof schema>
