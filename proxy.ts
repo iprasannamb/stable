@@ -8,6 +8,8 @@ import { cookieName, verifyCookie, type Portal } from "./lib/auth/crypto"
  * 2. CSRF guard for the API: state-changing requests must come from this app's own pages and send JSON.
  */
 const PUBLIC_PAGES = new Set(["/welcome", "/admin/login", "/student/login", "/staff/login"])
+/** Extra origins allowed to call the API (e.g. a tunnel URL, or another laptop by name), comma-separated. */
+const TRUSTED_ORIGINS = (process.env.TRUSTED_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean)
 /** The sample apps' own APIs authenticate callers themselves (portal session or app credential). */
 const APP_APIS = ["/api/student-assistant/", "/api/knowledge-base/", "/api/auth/"]
 const LEGACY: Record<string, string> = { "/assistant": "/student/assistant", "/knowledge-portal": "/student/knowledge" }
@@ -28,10 +30,25 @@ export function proxy(request: NextRequest) {
 
   if (pathname.startsWith("/api/")) {
     if (!["GET", "HEAD", "OPTIONS"].includes(request.method)) {
+      // CSRF guard: a state-changing call must come from this app's own pages. We trust it when Fetch Metadata
+      // says same-origin, AND the Origin's host matches the host the client actually connected to (so LAN/IP
+      // and other-laptop access works) or the Origin is explicitly trusted (a tunnel). A cross-site attacker can
+      // forge none of these. Non-browser clients (CLI, tests) send neither header and pass.
       const site = request.headers.get("sec-fetch-site")
       const origin = request.headers.get("origin")
-      const crossSite = (site && site !== "same-origin" && site !== "none") || (origin && origin !== request.nextUrl.origin)
-      if (crossSite) return NextResponse.json({ error: "Cross-site requests to the PromptShield API are not allowed." }, { status: 403 })
+      const host = request.headers.get("host")
+      const siteOk = !site || site === "same-origin" || site === "none"
+      const originOk =
+        !origin ||
+        (() => {
+          try {
+            const o = new URL(origin)
+            return o.host === host || TRUSTED_ORIGINS.includes(o.origin)
+          } catch {
+            return false
+          }
+        })()
+      if (!siteOk || !originOk) return NextResponse.json({ error: "Cross-site requests to the PromptShield API are not allowed." }, { status: 403 })
 
       const length = Number(request.headers.get("content-length") ?? 0)
       const type = request.headers.get("content-type") ?? ""
