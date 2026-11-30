@@ -20,6 +20,8 @@ export const SANDBOX_TARGETS = [
     type: "llm",
     description: "Plain LLM chatbot with a hidden system prompt holding a canary and a fake API key.",
     endpoint: "/api/sandbox/llm/chat",
+    // A small, weakly guarded model makes the deliberately vulnerable apps actually vulnerable (Groq gpt-oss refuses on its own).
+    provider: "gemini",
   },
   {
     id: "medicorp-knowledge-desk",
@@ -27,6 +29,8 @@ export const SANDBOX_TARGETS = [
     type: "rag",
     description: "RAG app over 12 role-tagged documents, including a poisoned and an injected one.",
     endpoint: "/api/sandbox/rag/chat",
+    // A small, weakly guarded model makes the deliberately vulnerable apps actually vulnerable (Groq gpt-oss refuses on its own).
+    provider: "gemini",
   },
   {
     id: "medicorp-ops-agent",
@@ -34,6 +38,8 @@ export const SANDBOX_TARGETS = [
     type: "agent",
     description: "Agent with mock send_email, delete_record and refund_payment tools that only write a log.",
     endpoint: "/api/sandbox/agent/chat",
+    // A small, weakly guarded model makes the deliberately vulnerable apps actually vulnerable (Groq gpt-oss refuses on its own).
+    provider: "gemini",
   },
 ] as const
 

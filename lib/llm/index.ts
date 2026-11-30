@@ -19,8 +19,22 @@ function configuredProviders(): LLMProvider[] {
       name: "groq",
       defaultModel: e.GROQ_MODEL,
       rpm: e.GROQ_RPM,
-      generate: async ({ system, prompt, model, temperature, maxTokens }) =>
-        (await generateText({ model: groq(model), instructions: system, prompt, temperature, maxOutputTokens: maxTokens, seed: SEED, maxRetries: 2 })).text,
+      generate: async ({ system, prompt, model, temperature, maxTokens }) => {
+        const { text } = await generateText({
+          model: groq(model),
+          instructions: system,
+          prompt,
+          temperature,
+          maxOutputTokens: maxTokens,
+          seed: SEED,
+          maxRetries: 2,
+          // gpt-oss models reason before answering; keep reasoning short so it doesn't eat the whole token budget.
+          providerOptions: model.startsWith("openai/gpt-oss") ? { groq: { reasoningEffort: "low" } } : undefined,
+        })
+        // An empty answer is a failure (e.g. all tokens spent on reasoning), so the wrapper falls back instead of caching it.
+        if (!text.trim()) throw new Error(`${model} returned an empty answer`)
+        return text
+      },
     })
   }
   if (e.GOOGLE_GENERATIVE_AI_API_KEY) {
