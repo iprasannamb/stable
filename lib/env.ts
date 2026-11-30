@@ -1,0 +1,31 @@
+import { z } from "zod"
+
+const optionalKey = z
+  .string()
+  .trim()
+  .optional()
+  .transform((v) => (v ? v : undefined))
+
+const schema = z.object({
+  GROQ_API_KEY: optionalKey,
+  GROQ_MODEL: z.string().default("llama-3.1-8b-instant"),
+  GOOGLE_GENERATIVE_AI_API_KEY: optionalKey,
+  GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),
+  DATABASE_URL: z.string().min(1).default("./data/promptshield.db"),
+})
+
+export type Env = z.infer<typeof schema>
+
+let cached: Env | undefined
+
+/** Validated server environment. Throws one readable message listing every bad variable. */
+export function env(): Env {
+  if (cached) return cached
+  const parsed = schema.safeParse(process.env)
+  if (!parsed.success) {
+    const issues = parsed.error.issues.map((i) => `  - ${i.path.join(".")}: ${i.message}`).join("\n")
+    throw new Error(`Invalid environment variables (see .env.example):\n${issues}`)
+  }
+  cached = parsed.data
+  return cached
+}
