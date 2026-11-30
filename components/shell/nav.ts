@@ -1,4 +1,5 @@
 import {
+  Bird,
   BookOpenText,
   FileText,
   GitCompareArrows,
@@ -34,6 +35,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: "/knowledge-base", label: "Knowledge base", description: "The RAG app's vector store: documents, chunks, embeddings, integrity and test uploads", icon: BookOpenText },
       { href: "/tests", label: "Test library", description: "Every safe attack test, with its category, severity and expected behaviour", icon: Library },
       { href: "/benchmark", label: "Benchmark", description: "Compare Secure Mode, models and targets on a fixed suite", icon: GitCompareArrows },
+      { href: "/canary", label: "Canary Lab", description: "Plant a fake secret, attack it, and verify the output filter stops every disguised leak", icon: Bird },
     ],
   },
   {

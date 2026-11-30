@@ -22,6 +22,13 @@
       "when": 1796051706716,
       "tag": "0002_drop_sandbox_docs",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796065855827,
+      "tag": "0003_canary_lab",
+      "breakpoints": true
     }
   ]
 }

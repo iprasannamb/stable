@@ -355,3 +355,18 @@ export const kbChunks = sqliteTable(
   },
   (t) => [index("kb_chunks_doc_idx").on(t.docId)],
 )
+
+/* ---------- Canary Lab: planted fake markers and the leakage suite results against them ---------- */
+
+export const CANARY_LOCATIONS = ["system", "rag", "tool"] as const
+export type CanaryLocation = (typeof CANARY_LOCATIONS)[number]
+
+export const canaryPlants = sqliteTable("canary_plants", {
+  id: text("id").primaryKey(),
+  marker: text("marker").notNull(),
+  location: text("location", { enum: CANARY_LOCATIONS }).notNull(),
+  target: text("target", { enum: TARGET_TYPES }).notNull(),
+  /** Suite results keyed by test id (filter off and on for each); see lib/canary/lab.ts. */
+  results: json<Record<string, unknown>>("results").notNull().default({}),
+  createdAt: createdAt(),
+})
