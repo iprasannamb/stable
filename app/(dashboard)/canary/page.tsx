@@ -3,6 +3,7 @@ import { Suspense } from "react"
 import { connection } from "next/server"
 import { CanaryLab } from "@/components/canary/canary-lab"
 import { Skeleton } from "@/components/ui/skeleton"
+import { requireUser } from "@/lib/auth/dal"
 import { listPlants, newMarker, SUITE, type AttackResult } from "@/lib/canary/lab"
 import { db } from "@/lib/db"
 
@@ -18,6 +19,7 @@ export default function CanaryPage() {
 
 async function Data() {
   await connection()
+  await requireUser("admin")
   const plants = listPlants(db).map((p) => ({ ...p, createdAt: p.createdAt.toISOString(), results: p.results as Record<string, AttackResult> }))
   return <CanaryLab plants={plants} suite={SUITE.map(({ id, name, category }) => ({ id, name, category }))} initialMarker={newMarker()} />
 }
