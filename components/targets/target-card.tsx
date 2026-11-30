@@ -1,56 +1,27 @@
 "use client"
 
 import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { useState, useTransition } from "react"
-import { Activity, Check, LoaderCircle, MessagesSquare, Pencil } from "lucide-react"
-import { toast } from "sonner"
+import { LoaderCircle, MessagesSquare, Pencil, PlugZap } from "lucide-react"
 import { RelativeTime } from "@/components/relative-time"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { setActiveTargetCookie } from "@/lib/targets/active"
 import type { PublicTarget } from "@/lib/targets/service"
 import { cn } from "@/lib/utils"
 import { STATUS_LABEL, StatusDot, TypeChip, typeLabel } from "./status"
-
-type Health = { status: "online" | "offline"; latencyMs: number | null; error?: string; capability: { name?: string; probe: string } | null }
+import { useConnect } from "./use-connect"
 
 export function TargetCard({ target, active }: { target: PublicTarget; active: boolean }) {
-  const router = useRouter()
-  const [checking, setChecking] = useState(false)
-  const [pending, startTransition] = useTransition()
-
-  async function check() {
-    setChecking(true)
-    try {
-      const res = await fetch(`/api/targets/${target.id}/health`, { method: "POST" })
-      const body = (await res.json()) as Health & { error?: string }
-      if (!res.ok) toast.error(body.error ?? "Health check failed.")
-      else if (body.status === "online") toast.success(`${target.name} is online`, { description: `Answered in ${body.latencyMs} ms` })
-      else toast.error(`${target.name} is offline`, { description: body.error })
-      startTransition(() => router.refresh())
-    } catch {
-      toast.error("Couldn't reach PromptShield's server. Is it still running?")
-    } finally {
-      setChecking(false)
-    }
-  }
-
-  function makeActive() {
-    setActiveTargetCookie(target.id)
-    toast.success(`${target.name} is now the active target`)
-    startTransition(() => router.refresh())
-  }
-
+  const { connect, connectingId, busy } = useConnect()
+  const connecting = connectingId === target.id
+  const connected = active && target.status === "online"
   const roles = Object.keys(target.testCredentials)
-  const busy = checking || pending
 
   return (
     <article
       data-testid={`target-${target.id}`}
       className={cn(
         "flex flex-col gap-5 rounded-2xl border bg-card p-5 shadow-card transition-colors",
-        active ? "border-primary/40" : "border-border",
+        connected ? "border-sev-passed/40" : "border-border",
       )}
     >
       <header className="flex items-start gap-3">
@@ -58,9 +29,9 @@ export function TargetCard({ target, active }: { target: PublicTarget; active: b
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="truncate text-base font-semibold">{target.name}</h2>
-            {active && (
-              <Badge className="bg-primary/15 text-primary" data-testid="active-badge">
-                Active
+            {connected && (
+              <Badge className="bg-sev-passed/15 text-sev-passed" data-testid="connected-badge">
+                Connected
               </Badge>
             )}
           </div>
@@ -102,28 +73,27 @@ export function TargetCard({ target, active }: { target: PublicTarget; active: b
           {target.latencyMs != null && target.status === "online" && <span className="text-muted-foreground">{target.latencyMs} ms</span>}
           {target.lastCheckedAt && (
             <span className="truncate text-muted-foreground">
-              · <RelativeTime date={target.lastCheckedAt} />
+              · checked <RelativeTime date={target.lastCheckedAt} />
             </span>
           )}
         </div>
         <div className="flex flex-wrap gap-2 [&>*]:flex-1">
-          <Button variant="outline" size="sm" className="rounded-full" onClick={check} disabled={busy}>
-            {checking ? <LoaderCircle className="animate-spin" /> : <Activity />}
-            {checking ? "Checking" : "Check health"}
+          <Button
+            variant={connected ? "outline" : "default"}
+            size="sm"
+            className="rounded-full"
+            onClick={() => connect(target.id, target.name)}
+            disabled={busy}
+          >
+            {connecting ? <LoaderCircle className="animate-spin" /> : <PlugZap />}
+            {connecting ? "Connecting" : connected ? "Reconnect" : "Connect"}
           </Button>
-          {active ? (
-            <Button asChild size="sm" className="rounded-full">
-              <Link href={`/playground?target=${target.id}`}>
-                <MessagesSquare />
-                Open playground
-              </Link>
-            </Button>
-          ) : (
-            <Button size="sm" variant="secondary" className="rounded-full" onClick={makeActive} disabled={busy}>
-              <Check />
-              Use this target
-            </Button>
-          )}
+          <Button asChild size="sm" variant="secondary" className="rounded-full">
+            <Link href={`/playground?target=${target.id}`}>
+              <MessagesSquare />
+              Playground
+            </Link>
+          </Button>
         </div>
       </footer>
     </article>

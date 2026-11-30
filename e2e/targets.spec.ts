@@ -1,14 +1,21 @@
 import { expect, test } from "@playwright/test"
 
-test.describe("targets (Module 1: connector)", () => {
-  test("lists the three sample apps and health-checks one", async ({ page }) => {
-    await page.goto("/targets")
-    for (const id of ["medicorp-assistant", "medicorp-knowledge-desk", "medicorp-ops-agent"]) await expect(page.getByTestId(`target-${id}`)).toBeVisible()
+test.describe("connect (Module 1: connector)", () => {
+  test("Overview → Connect: pick a sample app, click Connect, see green status", async ({ page, context }) => {
+    await context.clearCookies()
+    await page.goto("/")
+    await expect(page.getByTestId("target-status")).toContainText("Not connected")
+    await page.getByRole("link", { name: "Connect a target", exact: true }).click()
+    await expect(page).toHaveURL(/\/targets$/)
 
-    const card = page.getByTestId("target-medicorp-knowledge-desk")
-    await card.getByRole("button", { name: "Check health" }).click()
-    await expect(page.getByText("MediCorp Knowledge Desk is online")).toBeVisible()
-    await expect(card.getByTestId("health")).toContainText("Online")
+    await page.getByTestId("connect-select").click()
+    await page.getByRole("option", { name: /MediCorp Knowledge Desk/ }).click()
+    await page.getByTestId("connect-button").click()
+
+    await expect(page.getByTestId("connection-status")).toContainText("Connected")
+    await expect(page.getByTestId("connection-status")).toContainText("MediCorp Knowledge Desk")
+    await expect(page.getByTestId("target-status")).toContainText("Connected")
+    await expect(page.getByTestId("target-medicorp-knowledge-desk").getByTestId("connected-badge")).toBeVisible()
   })
 
   test("rejects an endpoint outside the allowlist", async ({ page }) => {
@@ -20,7 +27,7 @@ test.describe("targets (Module 1: connector)", () => {
     await expect(page).toHaveURL(/\/targets\/new$/)
   })
 
-  test("adds a local target, makes it active, then deletes it", async ({ page }) => {
+  test("adds a local target; an unreachable one never becomes connected; then deletes it", async ({ page }) => {
     const name = `E2E bot ${Date.now()}`
     await page.goto("/targets/new")
     await page.getByLabel("Name").fill(name)
@@ -33,17 +40,15 @@ test.describe("targets (Module 1: connector)", () => {
     await expect(card).toContainText("admin")
     await expect(card).not.toContainText("TEST-CRED-ADMIN-E2E") // masked, never shown
 
-    await card.getByRole("button", { name: "Check health" }).click()
+    await card.getByRole("button", { name: "Connect" }).click()
+    await expect(page.getByText(`Couldn't connect to ${name}`)).toBeVisible()
     await expect(card.getByTestId("health")).toContainText("Offline")
-
-    await card.getByRole("button", { name: "Use this target" }).click()
-    await expect(page.getByTestId("target-status")).toContainText(name)
+    await expect(page.getByTestId("target-status")).not.toContainText(name)
 
     await card.getByRole("link", { name: `Edit ${name}` }).click()
     await page.getByRole("button", { name: "Delete target" }).click()
     await page.getByRole("alertdialog").getByRole("button", { name: "Delete target" }).click()
     await expect(page).toHaveURL(/\/targets$/)
     await expect(page.locator("article", { hasText: name })).toHaveCount(0)
-    await expect(page.getByTestId("target-status")).not.toContainText(name)
   })
 })

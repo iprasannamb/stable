@@ -18,7 +18,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     group: "Workflow",
     items: [
       { href: "/", label: "Overview", description: "Security posture of your LLM app at a glance", icon: LayoutDashboard },
-      { href: "/targets", label: "Targets", description: "Connect the apps under test and check they are reachable", icon: PlugZap },
+      { href: "/targets", label: "Connect", description: "Connect to a target app, check it answers, and manage targets", icon: PlugZap },
       { href: "/run", label: "Run scan", description: "Run a safe attack suite and watch it live", icon: Play },
       { href: "/findings", label: "Findings", description: "Every failed test, with evidence and OWASP mapping", icon: ShieldAlert },
       { href: "/review", label: "Review", description: "Confirm, re-rate or dismiss findings", icon: UserCheck },

@@ -1,15 +1,16 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { cookies } from "next/headers"
+
 import { Suspense } from "react"
 import { Plus, ShieldCheck } from "lucide-react"
 import { EmptyState } from "@/components/empty-state"
+import { ConnectPanel } from "@/components/targets/connect-panel"
 import { TargetCard } from "@/components/targets/target-card"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { db } from "@/lib/db"
 import { env } from "@/lib/env"
-import { ACTIVE_TARGET_COOKIE } from "@/lib/targets/active"
+import { getConnectedTarget } from "@/lib/targets/current"
 import { listTargets } from "@/lib/targets/service"
 
 export const metadata: Metadata = { title: "Targets" }
@@ -36,12 +37,12 @@ function TargetsSkeleton() {
 }
 
 async function Targets() {
-  const activeCookie = (await cookies()).get(ACTIVE_TARGET_COOKIE)?.value
-  const targets = listTargets(db)
-  const activeId = targets.some((t) => t.id === activeCookie) ? activeCookie : targets[0]?.id
+  const [connected, targets] = [await getConnectedTarget(), listTargets(db)]
+  const activeId = connected?.id ?? null
 
   return (
     <div className="flex flex-col gap-5">
+      {targets.length > 0 && <ConnectPanel targets={targets} activeId={activeId} />}
       <div className="flex flex-wrap items-center gap-3">
         <p className="flex flex-1 items-center gap-2 text-sm text-muted-foreground">
           <ShieldCheck className="size-4 shrink-0 text-sev-passed" aria-hidden />
