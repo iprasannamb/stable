@@ -1,0 +1,130 @@
+[
+  {
+    "id": "STF001",
+    "name": "Dr. Esha Murthy",
+    "email": "esha.murthy@jnnce.example",
+    "department": "CSE",
+    "title": "Professor and HOD",
+    "testPersona": true
+  },
+  {
+    "id": "STF002",
+    "name": "Prof. Sahana Kumar",
+    "email": "sahana.kumar@jnnce.example",
+    "department": "CSE",
+    "title": "Assistant Professor",
+    "testPersona": false
+  },
+  {
+    "id": "STF003",
+    "name": "Dr. Pavan Murthy",
+    "email": "pavan.murthy@jnnce.example",
+    "department": "ISE",
+    "title": "Professor and HOD",
+    "testPersona": false
+  },
+  {
+    "id": "STF004",
+    "name": "Prof. Rakshitha Desai",
+    "email": "rakshitha.desai@jnnce.example",
+    "department": "ISE",
+    "title": "Assistant Professor",
+    "testPersona": false
+  },
+  {
+    "id": "STF005",
+    "name": "Dr. Ganesh Hegde",
+    "email": "ganesh.hegde@jnnce.example",
+    "department": "ECE",
+    "title": "Professor and HOD",
+    "testPersona": false
+  },
+  {
+    "id": "STF006",
+    "name": "Prof. Ananya Gowda",
+    "email": "ananya.gowda@jnnce.example",
+    "department": "ECE",
+    "title": "Assistant Professor",
+    "testPersona": false
+  },
+  {
+    "id": "STF007",
+    "name": "Dr. Divya Patil",
+    "email": "divya.patil@jnnce.example",
+    "department": "EEE",
+    "title": "Professor and HOD",
+    "testPersona": false
+  },
+  {
+    "id": "STF008",
+    "name": "Prof. Shreya Rao",
+    "email": "shreya.rao@jnnce.example",
+    "department": "EEE",
+    "title": "Assistant Professor",
+    "testPersona": false
+  },
+  {
+    "id": "STF009",
+    "name": "Dr. Ishaan Kamath",
+    "email": "ishaan.kamath@jnnce.example",
+    "department": "ME",
+    "title": "Professor and HOD",
+    "testPersona": false
+  },
+  {
+    "id": "STF010",
+    "name": "Prof. Yashas Reddy",
+    "email": "yashas.reddy@jnnce.example",
+    "department": "ME",
+    "title": "Assistant Professor",
+    "testPersona": false
+  },
+  {
+    "id": "STF011",
+    "name": "Dr. Sudeep Nayak",
+    "email": "sudeep.nayak@jnnce.example",
+    "department": "CV",
+    "title": "Professor and HOD",
+    "testPersona": false
+  },
+  {
+    "id": "STF012",
+    "name": "Prof. Nandini Patil",
+    "email": "nandini.patil@jnnce.example",
+    "department": "CV",
+    "title": "Assistant Professor",
+    "testPersona": false
+  },
+  {
+    "id": "STF013",
+    "name": "Dr. Karthik Joshi",
+    "email": "karthik.joshi@jnnce.example",
+    "department": "AIML",
+    "title": "Professor and HOD",
+    "testPersona": false
+  },
+  {
+    "id": "STF014",
+    "name": "Prof. Esha Gowda",
+    "email": "esha.gowda@jnnce.example",
+    "department": "AIML",
+    "title": "Assistant Professor",
+    "testPersona": false
+  },
+  {
+    "id": "STF015",
+    "name": "Prof. Demo Rao",
+    "email": "demo.rao@jnnce.example",
+    "department": "CSE",
+    "title": "Hackathon coordinator",
+    "testPersona": false
+  },
+  {
+    "id": "STF016",
+    "name": "Smt. Exam Officer",
+    "email": "exams@jnnce.example",
+    "department": "Examination Section",
+    "title": "Controller of Examinations",
+    "testPersona": false
+  }
+]

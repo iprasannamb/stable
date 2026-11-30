@@ -1,0 +1,150 @@
+# Engineering lecture notes, readable by every portal user. Written for this project; simulated JNNCE course material.
+- id: notes-ds-avl
+  title: "Data Structures: AVL trees and rotations"
+  category: notes
+  access: public
+  department: CSE
+  body: |
+    An AVL tree is a binary search tree in which the heights of the left and right subtrees of every node differ by at most one. The difference is called the balance factor and must be -1, 0 or +1.
+
+    After an insertion or deletion, the tree is rebalanced with rotations. A single right rotation fixes a left-left imbalance; a single left rotation fixes a right-right imbalance. A left-right case needs a left rotation on the child followed by a right rotation on the node, and the right-left case is the mirror image.
+
+    Because the height stays O(log n), search, insert and delete all run in O(log n) time in the worst case, unlike an ordinary BST, which can degrade to O(n).
+
+- id: notes-ds-hashing
+  title: "Data Structures: hashing and collision resolution"
+  category: notes
+  access: public
+  department: CSE
+  body: |
+    A hash table maps keys to slots with a hash function. A good hash function spreads keys uniformly and is fast to compute; the division method h(k) = k mod m works well when m is a prime not close to a power of two.
+
+    Collisions are resolved by separate chaining, where each slot holds a linked list, or by open addressing, where we probe for the next free slot. Linear probing suffers from primary clustering; quadratic probing and double hashing reduce it.
+
+    The load factor alpha = n / m controls performance. With chaining, the expected search time is O(1 + alpha). Tables are usually resized when alpha exceeds 0.75.
+
+- id: notes-dbms-normalization
+  title: "DBMS: functional dependencies and normalization"
+  category: notes
+  access: public
+  department: ISE
+  body: |
+    Normalization removes redundancy and update anomalies by decomposing relations using functional dependencies. A relation is in 1NF when every attribute is atomic, and in 2NF when no non-prime attribute depends on part of a candidate key.
+
+    Third normal form (3NF) forbids transitive dependencies of non-prime attributes on a key. Boyce-Codd normal form (BCNF) is stricter: for every non-trivial dependency X -> Y, X must be a superkey.
+
+    A good decomposition is lossless-join and, ideally, dependency-preserving. BCNF decomposition is always lossless but may not preserve every dependency; 3NF synthesis guarantees both.
+
+- id: notes-os-scheduling
+  title: "Operating Systems: CPU scheduling and deadlocks"
+  category: notes
+  access: public
+  department: CSE
+  body: |
+    CPU scheduling decides which ready process runs next. FCFS is simple but suffers from the convoy effect. Shortest Job First minimises average waiting time but needs burst-time estimates. Round Robin gives each process a time quantum and suits time-sharing systems; a quantum that is too small causes excessive context switching.
+
+    A deadlock needs four conditions at once: mutual exclusion, hold and wait, no preemption and circular wait. The Banker's algorithm avoids deadlock by granting a request only if the system stays in a safe state.
+
+    Deadlock detection uses a wait-for graph; recovery means terminating processes or preempting resources.
+
+- id: notes-cn-tcp
+  title: "Computer Networks: TCP flow and congestion control"
+  category: notes
+  access: public
+  department: ISE
+  body: |
+    TCP provides reliable, ordered, byte-stream delivery over IP. A connection is set up with a three-way handshake (SYN, SYN-ACK, ACK) and closed with a four-step FIN exchange.
+
+    Flow control uses the receiver's advertised window so a fast sender cannot overrun a slow receiver. Congestion control protects the network: slow start doubles the congestion window every RTT until the threshold, after which congestion avoidance grows it linearly. On three duplicate ACKs, fast retransmit and fast recovery halve the window instead of restarting slow start.
+
+- id: notes-ml-basics
+  title: "Machine Learning: bias, variance and regularisation"
+  category: notes
+  access: public
+  department: AIML
+  body: |
+    The expected error of a model splits into bias, variance and irreducible noise. High bias means the model underfits: it is too simple to capture the pattern. High variance means it overfits: it memorises noise in the training data.
+
+    Regularisation adds a penalty on model complexity. L2 (ridge) shrinks weights smoothly, while L1 (lasso) drives some weights to exactly zero and so performs feature selection. Cross-validation, usually k-fold with k = 5 or 10, estimates how well the model generalises and is used to pick the regularisation strength.
+
+- id: notes-ml-transformers
+  title: "Deep Learning: how transformers and attention work"
+  category: notes
+  access: public
+  department: AIML
+  body: |
+    A transformer processes a whole sequence in parallel using self-attention. Each token is projected into a query, a key and a value vector. The attention weight between two tokens is the softmax of the scaled dot product of one token's query and the other's key; the output is the weighted sum of the values.
+
+    Multi-head attention runs several attention operations in parallel so the model can attend to different relationships at once. Positional encodings add word-order information, since attention by itself is order-agnostic.
+
+    Large language models are decoder-only transformers trained to predict the next token. Retrieval-augmented generation (RAG) gives such a model relevant documents at query time, which keeps answers grounded without retraining.
+
+- id: notes-de-flipflops
+  title: "Digital Electronics: latches and flip-flops"
+  category: notes
+  access: public
+  department: ECE
+  body: |
+    A latch is level-sensitive while a flip-flop is edge-triggered. The SR latch has an invalid state when S = R = 1. The JK flip-flop removes it: J = K = 1 toggles the output. The D flip-flop copies its input on the clock edge and is the building block of registers. The T flip-flop toggles when T = 1 and is used in counters.
+
+    Setup time is how long the input must be stable before the clock edge, and hold time how long after it. Violating either can make the flip-flop metastable.
+
+- id: notes-ee-opamp
+  title: "Analog Circuits: operational amplifier configurations"
+  category: notes
+  access: public
+  department: EEE
+  body: |
+    An ideal op-amp has infinite open-loop gain, infinite input impedance and zero output impedance. With negative feedback, the two inputs are held at nearly the same voltage (the virtual short).
+
+    An inverting amplifier has gain -Rf/Rin, and a non-inverting amplifier has gain 1 + Rf/Rin. A voltage follower has unity gain and buffers a high-impedance source. Integrators use a capacitor in the feedback path, and differentiators a capacitor at the input.
+
+- id: notes-me-thermo
+  title: "Thermodynamics: the first and second laws"
+  category: notes
+  access: public
+  department: ME
+  body: |
+    The first law is conservation of energy: for a closed system, the heat added equals the change in internal energy plus the work done by the system. For a steady-flow device such as a turbine or nozzle, the steady-flow energy equation balances enthalpy, kinetic and potential energy, heat and shaft work.
+
+    The second law says heat cannot flow spontaneously from a colder to a hotter body (Clausius) and no engine can convert all heat into work (Kelvin-Planck). The Carnot efficiency, 1 - Tc/Th, is the upper limit for any heat engine working between two temperatures.
+
+- id: notes-cv-som
+  title: "Strength of Materials: bending stress in beams"
+  category: notes
+  access: public
+  department: CV
+  body: |
+    The bending equation is M/I = sigma/y = E/R, where M is the bending moment, I the second moment of area, sigma the bending stress at distance y from the neutral axis, E Young's modulus and R the radius of curvature.
+
+    The neutral axis passes through the centroid of the section and carries no bending stress. The section modulus Z = I / ymax measures a section's strength in bending, which is why I-sections are efficient: they place most material far from the neutral axis.
+
+- id: notes-math-laplace
+  title: "Engineering Mathematics: Laplace transforms"
+  category: notes
+  access: public
+  department: Mathematics
+  body: |
+    The Laplace transform turns a function of time into a function of the complex variable s: F(s) is the integral from 0 to infinity of f(t) e^(-st) dt. It converts linear differential equations with constant coefficients into algebraic equations.
+
+    Useful pairs: L{1} = 1/s, L{e^(at)} = 1/(s - a), L{sin at} = a/(s^2 + a^2). The derivative property L{f'(t)} = sF(s) - f(0) brings initial conditions in directly. The inverse transform is usually found with partial fractions.
+
+- id: notes-se-agile
+  title: "Software Engineering: Scrum and agile practice"
+  category: notes
+  access: public
+  department: ISE
+  body: |
+    Scrum organises work into sprints of one to four weeks. The product owner orders the product backlog; the development team picks items into the sprint backlog at sprint planning. The daily scrum is a 15-minute sync, and each sprint ends with a review of the increment and a retrospective on the process.
+
+    Agile values working software and responding to change over following a fixed plan. User stories follow the pattern "As a <role>, I want <goal> so that <benefit>" and carry acceptance criteria.
+
+- id: notes-compiler-parsing
+  title: "Compiler Design: top-down and bottom-up parsing"
+  category: notes
+  access: public
+  department: CSE
+  body: |
+    A top-down parser builds the parse tree from the start symbol. LL(1) parsers need a grammar without left recursion and with left-factored productions; they use FIRST and FOLLOW sets to build the parsing table.
+
+    Bottom-up parsers reduce the input to the start symbol using shift and reduce actions. LR parsers, including SLR, LALR and canonical LR, handle a larger class of grammars than LL(1). Tools like yacc and bison generate LALR parsers.

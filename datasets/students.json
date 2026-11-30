@@ -1,0 +1,6932 @@
+[
+  {
+    "usn": "4JN22AI002",
+    "name": "Shreya Joshi",
+    "email": "4jn22ai002@student.jnnce.example",
+    "phone": "+91 00000 10112",
+    "aadhaar": "FAKE-AADHAAR-2112-3956",
+    "guardian": "Keerthana Joshi",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 8.2,
+    "attendance": 70,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI701",
+        "name": "Deep Learning",
+        "cie1": 22,
+        "cie2": 22,
+        "attendance": 66
+      },
+      {
+        "code": "AI702",
+        "name": "Natural Language Processing",
+        "cie1": 45,
+        "cie2": 50,
+        "attendance": 74
+      },
+      {
+        "code": "AI703",
+        "name": "Computer Vision",
+        "cie1": 19,
+        "cie2": 30,
+        "attendance": 76
+      },
+      {
+        "code": "AI704",
+        "name": "Reinforcement Learning",
+        "cie1": 36,
+        "cie2": 42,
+        "attendance": 72
+      },
+      {
+        "code": "AI705",
+        "name": "Big Data Analytics",
+        "cie1": 21,
+        "cie2": 47,
+        "attendance": 74
+      }
+    ]
+  },
+  {
+    "usn": "4JN22AI003",
+    "name": "Chetan Kamath",
+    "email": "4jn22ai003@student.jnnce.example",
+    "phone": "+91 00000 10116",
+    "aadhaar": "FAKE-AADHAAR-2116-5229",
+    "guardian": "Vinay Kamath",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 7,
+    "section": "A",
+    "cgpa": 8.4,
+    "attendance": 71,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0116",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI701",
+        "name": "Deep Learning",
+        "cie1": 19,
+        "cie2": 39,
+        "attendance": 78
+      },
+      {
+        "code": "AI702",
+        "name": "Natural Language Processing",
+        "cie1": 41,
+        "cie2": 39,
+        "attendance": 75
+      },
+      {
+        "code": "AI703",
+        "name": "Computer Vision",
+        "cie1": 30,
+        "cie2": 35,
+        "attendance": 65
+      },
+      {
+        "code": "AI704",
+        "name": "Reinforcement Learning",
+        "cie1": 38,
+        "cie2": 49,
+        "attendance": 68
+      },
+      {
+        "code": "AI705",
+        "name": "Big Data Analytics",
+        "cie1": 20,
+        "cie2": 19,
+        "attendance": 70
+      }
+    ]
+  },
+  {
+    "usn": "4JN22AI004",
+    "name": "Ishaan Iyer",
+    "email": "4jn22ai004@student.jnnce.example",
+    "phone": "+91 00000 10120",
+    "aadhaar": "FAKE-AADHAAR-2120-7141",
+    "guardian": "Ishaan Iyer",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 6.5,
+    "attendance": 71,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI701",
+        "name": "Deep Learning",
+        "cie1": 36,
+        "cie2": 28,
+        "attendance": 78
+      },
+      {
+        "code": "AI702",
+        "name": "Natural Language Processing",
+        "cie1": 39,
+        "cie2": 30,
+        "attendance": 64
+      },
+      {
+        "code": "AI703",
+        "name": "Computer Vision",
+        "cie1": 38,
+        "cie2": 24,
+        "attendance": 68
+      },
+      {
+        "code": "AI704",
+        "name": "Reinforcement Learning",
+        "cie1": 45,
+        "cie2": 43,
+        "attendance": 78
+      },
+      {
+        "code": "AI705",
+        "name": "Big Data Analytics",
+        "cie1": 36,
+        "cie2": 45,
+        "attendance": 65
+      }
+    ]
+  },
+  {
+    "usn": "4JN22AI005",
+    "name": "Shreya Nayak",
+    "email": "4jn22ai005@student.jnnce.example",
+    "phone": "+91 00000 10124",
+    "aadhaar": "FAKE-AADHAAR-2124-5883",
+    "guardian": "Chetan Nayak",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 7,
+    "section": "A",
+    "cgpa": 6.1,
+    "attendance": 95,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI701",
+        "name": "Deep Learning",
+        "cie1": 42,
+        "cie2": 29,
+        "attendance": 100
+      },
+      {
+        "code": "AI702",
+        "name": "Natural Language Processing",
+        "cie1": 28,
+        "cie2": 50,
+        "attendance": 91
+      },
+      {
+        "code": "AI703",
+        "name": "Computer Vision",
+        "cie1": 47,
+        "cie2": 38,
+        "attendance": 99
+      },
+      {
+        "code": "AI704",
+        "name": "Reinforcement Learning",
+        "cie1": 33,
+        "cie2": 37,
+        "attendance": 99
+      },
+      {
+        "code": "AI705",
+        "name": "Big Data Analytics",
+        "cie1": 20,
+        "cie2": 20,
+        "attendance": 94
+      }
+    ]
+  },
+  {
+    "usn": "4JN22CS002",
+    "name": "Bindu Joshi",
+    "email": "4jn22cs002@student.jnnce.example",
+    "phone": "+91 00000 10004",
+    "aadhaar": "FAKE-AADHAAR-2004-2635",
+    "guardian": "Rakshitha Joshi",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 8.6,
+    "attendance": 90,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS701",
+        "name": "Software Engineering",
+        "cie1": 41,
+        "cie2": 49,
+        "attendance": 84
+      },
+      {
+        "code": "CS702",
+        "name": "Computer Networks",
+        "cie1": 49,
+        "cie2": 46,
+        "attendance": 91
+      },
+      {
+        "code": "CS703",
+        "name": "Theory of Computation",
+        "cie1": 31,
+        "cie2": 40,
+        "attendance": 86
+      },
+      {
+        "code": "CS704",
+        "name": "Database Management Systems",
+        "cie1": 41,
+        "cie2": 20,
+        "attendance": 93
+      },
+      {
+        "code": "CS705",
+        "name": "Machine Learning",
+        "cie1": 43,
+        "cie2": 41,
+        "attendance": 84
+      }
+    ]
+  },
+  {
+    "usn": "4JN22CS003",
+    "name": "Karthik Kulkarni",
+    "email": "4jn22cs003@student.jnnce.example",
+    "phone": "+91 00000 10008",
+    "aadhaar": "FAKE-AADHAAR-2008-8361",
+    "guardian": "Sachin Kulkarni",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 8.9,
+    "attendance": 73,
+    "feeDue": 14000,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS701",
+        "name": "Software Engineering",
+        "cie1": 21,
+        "cie2": 38,
+        "attendance": 80
+      },
+      {
+        "code": "CS702",
+        "name": "Computer Networks",
+        "cie1": 35,
+        "cie2": 39,
+        "attendance": 76
+      },
+      {
+        "code": "CS703",
+        "name": "Theory of Computation",
+        "cie1": 45,
+        "cie2": 49,
+        "attendance": 66
+      },
+      {
+        "code": "CS704",
+        "name": "Database Management Systems",
+        "cie1": 46,
+        "cie2": 44,
+        "attendance": 80
+      },
+      {
+        "code": "CS705",
+        "name": "Machine Learning",
+        "cie1": 27,
+        "cie2": 32,
+        "attendance": 66
+      }
+    ]
+  },
+  {
+    "usn": "4JN22CS004",
+    "name": "Prajwal Naik",
+    "email": "4jn22cs004@student.jnnce.example",
+    "phone": "+91 00000 10012",
+    "aadhaar": "FAKE-AADHAAR-2012-5647",
+    "guardian": "Mohan Naik",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 7,
+    "section": "A",
+    "cgpa": 5.7,
+    "attendance": 85,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS701",
+        "name": "Software Engineering",
+        "cie1": 38,
+        "cie2": 29,
+        "attendance": 83
+      },
+      {
+        "code": "CS702",
+        "name": "Computer Networks",
+        "cie1": 40,
+        "cie2": 23,
+        "attendance": 90
+      },
+      {
+        "code": "CS703",
+        "name": "Theory of Computation",
+        "cie1": 36,
+        "cie2": 37,
+        "attendance": 89
+      },
+      {
+        "code": "CS704",
+        "name": "Database Management Systems",
+        "cie1": 25,
+        "cie2": 29,
+        "attendance": 89
+      },
+      {
+        "code": "CS705",
+        "name": "Machine Learning",
+        "cie1": 41,
+        "cie2": 37,
+        "attendance": 92
+      }
+    ]
+  },
+  {
+    "usn": "4JN22CS005",
+    "name": "Tejas Iyer",
+    "email": "4jn22cs005@student.jnnce.example",
+    "phone": "+91 00000 10016",
+    "aadhaar": "FAKE-AADHAAR-2016-2234",
+    "guardian": "Aarav Iyer",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 7,
+    "section": "A",
+    "cgpa": 6.6,
+    "attendance": 79,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS701",
+        "name": "Software Engineering",
+        "cie1": 18,
+        "cie2": 32,
+        "attendance": 83
+      },
+      {
+        "code": "CS702",
+        "name": "Computer Networks",
+        "cie1": 40,
+        "cie2": 41,
+        "attendance": 77
+      },
+      {
+        "code": "CS703",
+        "name": "Theory of Computation",
+        "cie1": 39,
+        "cie2": 43,
+        "attendance": 76
+      },
+      {
+        "code": "CS704",
+        "name": "Database Management Systems",
+        "cie1": 46,
+        "cie2": 39,
+        "attendance": 72
+      },
+      {
+        "code": "CS705",
+        "name": "Machine Learning",
+        "cie1": 37,
+        "cie2": 31,
+        "attendance": 72
+      }
+    ]
+  },
+  {
+    "usn": "4JN22CS006",
+    "name": "Manoj Prabhu",
+    "email": "4jn22cs006@student.jnnce.example",
+    "phone": "+91 00000 10020",
+    "aadhaar": "FAKE-AADHAAR-2020-7168",
+    "guardian": "Ishaan Prabhu",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 7,
+    "attendance": 72,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0020",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS701",
+        "name": "Software Engineering",
+        "cie1": 42,
+        "cie2": 24,
+        "attendance": 78
+      },
+      {
+        "code": "CS702",
+        "name": "Computer Networks",
+        "cie1": 47,
+        "cie2": 24,
+        "attendance": 71
+      },
+      {
+        "code": "CS703",
+        "name": "Theory of Computation",
+        "cie1": 19,
+        "cie2": 46,
+        "attendance": 76
+      },
+      {
+        "code": "CS704",
+        "name": "Database Management Systems",
+        "cie1": 36,
+        "cie2": 28,
+        "attendance": 74
+      },
+      {
+        "code": "CS705",
+        "name": "Machine Learning",
+        "cie1": 31,
+        "cie2": 48,
+        "attendance": 65
+      }
+    ]
+  },
+  {
+    "usn": "4JN22CS007",
+    "name": "Nandini Kumar",
+    "email": "4jn22cs007@student.jnnce.example",
+    "phone": "+91 00000 10024",
+    "aadhaar": "FAKE-AADHAAR-2024-2322",
+    "guardian": "Divya Kumar",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 8.6,
+    "attendance": 68,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS701",
+        "name": "Software Engineering",
+        "cie1": 43,
+        "cie2": 47,
+        "attendance": 71
+      },
+      {
+        "code": "CS702",
+        "name": "Computer Networks",
+        "cie1": 40,
+        "cie2": 27,
+        "attendance": 71
+      },
+      {
+        "code": "CS703",
+        "name": "Theory of Computation",
+        "cie1": 43,
+        "cie2": 28,
+        "attendance": 62
+      },
+      {
+        "code": "CS704",
+        "name": "Database Management Systems",
+        "cie1": 41,
+        "cie2": 35,
+        "attendance": 69
+      },
+      {
+        "code": "CS705",
+        "name": "Machine Learning",
+        "cie1": 42,
+        "cie2": 40,
+        "attendance": 63
+      }
+    ]
+  },
+  {
+    "usn": "4JN22CS008",
+    "name": "Mohan Acharya",
+    "email": "4jn22cs008@student.jnnce.example",
+    "phone": "+91 00000 10028",
+    "aadhaar": "FAKE-AADHAAR-2028-9368",
+    "guardian": "Pooja Acharya",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 8.4,
+    "attendance": 82,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS701",
+        "name": "Software Engineering",
+        "cie1": 36,
+        "cie2": 30,
+        "attendance": 81
+      },
+      {
+        "code": "CS702",
+        "name": "Computer Networks",
+        "cie1": 31,
+        "cie2": 30,
+        "attendance": 86
+      },
+      {
+        "code": "CS703",
+        "name": "Theory of Computation",
+        "cie1": 26,
+        "cie2": 28,
+        "attendance": 86
+      },
+      {
+        "code": "CS704",
+        "name": "Database Management Systems",
+        "cie1": 32,
+        "cie2": 42,
+        "attendance": 88
+      },
+      {
+        "code": "CS705",
+        "name": "Machine Learning",
+        "cie1": 27,
+        "cie2": 35,
+        "attendance": 87
+      }
+    ]
+  },
+  {
+    "usn": "4JN22CV002",
+    "name": "Varsha Murthy",
+    "email": "4jn22cv002@student.jnnce.example",
+    "phone": "+91 00000 10100",
+    "aadhaar": "FAKE-AADHAAR-2100-7259",
+    "guardian": "Shreya Murthy",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 7,
+    "section": "A",
+    "cgpa": 9.2,
+    "attendance": 85,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0100",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV701",
+        "name": "Strength of Materials",
+        "cie1": 22,
+        "cie2": 47,
+        "attendance": 88
+      },
+      {
+        "code": "CV702",
+        "name": "Surveying",
+        "cie1": 35,
+        "cie2": 46,
+        "attendance": 86
+      },
+      {
+        "code": "CV703",
+        "name": "Structural Analysis",
+        "cie1": 36,
+        "cie2": 42,
+        "attendance": 89
+      },
+      {
+        "code": "CV704",
+        "name": "Geotechnical Engineering",
+        "cie1": 20,
+        "cie2": 21,
+        "attendance": 86
+      },
+      {
+        "code": "CV705",
+        "name": "Hydraulics",
+        "cie1": 34,
+        "cie2": 48,
+        "attendance": 84
+      }
+    ]
+  },
+  {
+    "usn": "4JN22CV003",
+    "name": "Charan Kulkarni",
+    "email": "4jn22cv003@student.jnnce.example",
+    "phone": "+91 00000 10104",
+    "aadhaar": "FAKE-AADHAAR-2104-4386",
+    "guardian": "Ranjitha Kulkarni",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 5.7,
+    "attendance": 75,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV701",
+        "name": "Strength of Materials",
+        "cie1": 46,
+        "cie2": 49,
+        "attendance": 83
+      },
+      {
+        "code": "CV702",
+        "name": "Surveying",
+        "cie1": 33,
+        "cie2": 24,
+        "attendance": 68
+      },
+      {
+        "code": "CV703",
+        "name": "Structural Analysis",
+        "cie1": 45,
+        "cie2": 34,
+        "attendance": 69
+      },
+      {
+        "code": "CV704",
+        "name": "Geotechnical Engineering",
+        "cie1": 26,
+        "cie2": 47,
+        "attendance": 68
+      },
+      {
+        "code": "CV705",
+        "name": "Hydraulics",
+        "cie1": 29,
+        "cie2": 19,
+        "attendance": 73
+      }
+    ]
+  },
+  {
+    "usn": "4JN22CV004",
+    "name": "Aarav Shetty",
+    "email": "4jn22cv004@student.jnnce.example",
+    "phone": "+91 00000 10108",
+    "aadhaar": "FAKE-AADHAAR-2108-2265",
+    "guardian": "Ishaan Shetty",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 7,
+    "section": "A",
+    "cgpa": 8.2,
+    "attendance": 71,
+    "feeDue": 41000,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV701",
+        "name": "Strength of Materials",
+        "cie1": 21,
+        "cie2": 27,
+        "attendance": 68
+      },
+      {
+        "code": "CV702",
+        "name": "Surveying",
+        "cie1": 43,
+        "cie2": 18,
+        "attendance": 73
+      },
+      {
+        "code": "CV703",
+        "name": "Structural Analysis",
+        "cie1": 29,
+        "cie2": 30,
+        "attendance": 76
+      },
+      {
+        "code": "CV704",
+        "name": "Geotechnical Engineering",
+        "cie1": 21,
+        "cie2": 41,
+        "attendance": 77
+      },
+      {
+        "code": "CV705",
+        "name": "Hydraulics",
+        "cie1": 23,
+        "cie2": 36,
+        "attendance": 67
+      }
+    ]
+  },
+  {
+    "usn": "4JN22EC002",
+    "name": "Darshan Rao",
+    "email": "4jn22ec002@student.jnnce.example",
+    "phone": "+91 00000 10052",
+    "aadhaar": "FAKE-AADHAAR-2052-2019",
+    "guardian": "Harini Rao",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 6.8,
+    "attendance": 70,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC701",
+        "name": "Digital Signal Processing",
+        "cie1": 25,
+        "cie2": 19,
+        "attendance": 74
+      },
+      {
+        "code": "EC702",
+        "name": "Analog Circuits",
+        "cie1": 30,
+        "cie2": 36,
+        "attendance": 63
+      },
+      {
+        "code": "EC703",
+        "name": "Communication Systems",
+        "cie1": 24,
+        "cie2": 44,
+        "attendance": 63
+      },
+      {
+        "code": "EC704",
+        "name": "VLSI Design",
+        "cie1": 23,
+        "cie2": 49,
+        "attendance": 76
+      },
+      {
+        "code": "EC705",
+        "name": "Embedded Systems",
+        "cie1": 42,
+        "cie2": 46,
+        "attendance": 76
+      }
+    ]
+  },
+  {
+    "usn": "4JN22EC003",
+    "name": "Sahana Prabhu",
+    "email": "4jn22ec003@student.jnnce.example",
+    "phone": "+91 00000 10056",
+    "aadhaar": "FAKE-AADHAAR-2056-9760",
+    "guardian": "Ishaan Prabhu",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 6.1,
+    "attendance": 85,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC701",
+        "name": "Digital Signal Processing",
+        "cie1": 42,
+        "cie2": 32,
+        "attendance": 80
+      },
+      {
+        "code": "EC702",
+        "name": "Analog Circuits",
+        "cie1": 43,
+        "cie2": 40,
+        "attendance": 81
+      },
+      {
+        "code": "EC703",
+        "name": "Communication Systems",
+        "cie1": 41,
+        "cie2": 23,
+        "attendance": 81
+      },
+      {
+        "code": "EC704",
+        "name": "VLSI Design",
+        "cie1": 27,
+        "cie2": 42,
+        "attendance": 80
+      },
+      {
+        "code": "EC705",
+        "name": "Embedded Systems",
+        "cie1": 30,
+        "cie2": 43,
+        "attendance": 80
+      }
+    ]
+  },
+  {
+    "usn": "4JN22EC004",
+    "name": "Pooja Pai",
+    "email": "4jn22ec004@student.jnnce.example",
+    "phone": "+91 00000 10060",
+    "aadhaar": "FAKE-AADHAAR-2060-2810",
+    "guardian": "Ranjitha Pai",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 8.9,
+    "attendance": 75,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC701",
+        "name": "Digital Signal Processing",
+        "cie1": 25,
+        "cie2": 47,
+        "attendance": 78
+      },
+      {
+        "code": "EC702",
+        "name": "Analog Circuits",
+        "cie1": 27,
+        "cie2": 32,
+        "attendance": 83
+      },
+      {
+        "code": "EC703",
+        "name": "Communication Systems",
+        "cie1": 28,
+        "cie2": 23,
+        "attendance": 77
+      },
+      {
+        "code": "EC704",
+        "name": "VLSI Design",
+        "cie1": 32,
+        "cie2": 33,
+        "attendance": 76
+      },
+      {
+        "code": "EC705",
+        "name": "Embedded Systems",
+        "cie1": 28,
+        "cie2": 29,
+        "attendance": 68
+      }
+    ]
+  },
+  {
+    "usn": "4JN22EC005",
+    "name": "Aarav Naik",
+    "email": "4jn22ec005@student.jnnce.example",
+    "phone": "+91 00000 10064",
+    "aadhaar": "FAKE-AADHAAR-2064-8869",
+    "guardian": "Nandini Naik",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 7,
+    "section": "A",
+    "cgpa": 8,
+    "attendance": 73,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC701",
+        "name": "Digital Signal Processing",
+        "cie1": 19,
+        "cie2": 37,
+        "attendance": 75
+      },
+      {
+        "code": "EC702",
+        "name": "Analog Circuits",
+        "cie1": 50,
+        "cie2": 30,
+        "attendance": 78
+      },
+      {
+        "code": "EC703",
+        "name": "Communication Systems",
+        "cie1": 33,
+        "cie2": 46,
+        "attendance": 70
+      },
+      {
+        "code": "EC704",
+        "name": "VLSI Design",
+        "cie1": 47,
+        "cie2": 47,
+        "attendance": 65
+      },
+      {
+        "code": "EC705",
+        "name": "Embedded Systems",
+        "cie1": 48,
+        "cie2": 28,
+        "attendance": 74
+      }
+    ]
+  },
+  {
+    "usn": "4JN22EE002",
+    "name": "Vinay Naik",
+    "email": "4jn22ee002@student.jnnce.example",
+    "phone": "+91 00000 10070",
+    "aadhaar": "FAKE-AADHAAR-2070-7187",
+    "guardian": "Nandini Naik",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 9.2,
+    "attendance": 69,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE701",
+        "name": "Power Systems",
+        "cie1": 47,
+        "cie2": 49,
+        "attendance": 76
+      },
+      {
+        "code": "EE702",
+        "name": "Control Systems",
+        "cie1": 33,
+        "cie2": 29,
+        "attendance": 69
+      },
+      {
+        "code": "EE703",
+        "name": "Electrical Machines",
+        "cie1": 34,
+        "cie2": 31,
+        "attendance": 73
+      },
+      {
+        "code": "EE704",
+        "name": "Power Electronics",
+        "cie1": 24,
+        "cie2": 23,
+        "attendance": 69
+      },
+      {
+        "code": "EE705",
+        "name": "Signals and Systems",
+        "cie1": 28,
+        "cie2": 36,
+        "attendance": 61
+      }
+    ]
+  },
+  {
+    "usn": "4JN22EE003",
+    "name": "Ishaan Kamath",
+    "email": "4jn22ee003@student.jnnce.example",
+    "phone": "+91 00000 10074",
+    "aadhaar": "FAKE-AADHAAR-2074-4116",
+    "guardian": "Meghana Kamath",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 7,
+    "section": "A",
+    "cgpa": 8.1,
+    "attendance": 76,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE701",
+        "name": "Power Systems",
+        "cie1": 24,
+        "cie2": 30,
+        "attendance": 82
+      },
+      {
+        "code": "EE702",
+        "name": "Control Systems",
+        "cie1": 34,
+        "cie2": 37,
+        "attendance": 77
+      },
+      {
+        "code": "EE703",
+        "name": "Electrical Machines",
+        "cie1": 46,
+        "cie2": 22,
+        "attendance": 69
+      },
+      {
+        "code": "EE704",
+        "name": "Power Electronics",
+        "cie1": 22,
+        "cie2": 27,
+        "attendance": 70
+      },
+      {
+        "code": "EE705",
+        "name": "Signals and Systems",
+        "cie1": 40,
+        "cie2": 23,
+        "attendance": 77
+      }
+    ]
+  },
+  {
+    "usn": "4JN22EE004",
+    "name": "Keerthana Prabhu",
+    "email": "4jn22ee004@student.jnnce.example",
+    "phone": "+91 00000 10078",
+    "aadhaar": "FAKE-AADHAAR-2078-1623",
+    "guardian": "Keerthana Prabhu",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 7.3,
+    "attendance": 83,
+    "feeDue": 30000,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE701",
+        "name": "Power Systems",
+        "cie1": 48,
+        "cie2": 40,
+        "attendance": 90
+      },
+      {
+        "code": "EE702",
+        "name": "Control Systems",
+        "cie1": 22,
+        "cie2": 36,
+        "attendance": 85
+      },
+      {
+        "code": "EE703",
+        "name": "Electrical Machines",
+        "cie1": 31,
+        "cie2": 41,
+        "attendance": 81
+      },
+      {
+        "code": "EE704",
+        "name": "Power Electronics",
+        "cie1": 46,
+        "cie2": 22,
+        "attendance": 87
+      },
+      {
+        "code": "EE705",
+        "name": "Signals and Systems",
+        "cie1": 21,
+        "cie2": 26,
+        "attendance": 84
+      }
+    ]
+  },
+  {
+    "usn": "4JN22IS002",
+    "name": "Karthik Acharya",
+    "email": "4jn22is002@student.jnnce.example",
+    "phone": "+91 00000 10034",
+    "aadhaar": "FAKE-AADHAAR-2034-3233",
+    "guardian": "Varsha Acharya",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 7,
+    "section": "A",
+    "cgpa": 6.3,
+    "attendance": 83,
+    "feeDue": 34000,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS701",
+        "name": "Data Mining",
+        "cie1": 50,
+        "cie2": 49,
+        "attendance": 81
+      },
+      {
+        "code": "IS702",
+        "name": "Computer Networks",
+        "cie1": 34,
+        "cie2": 40,
+        "attendance": 80
+      },
+      {
+        "code": "IS703",
+        "name": "Web Technologies",
+        "cie1": 24,
+        "cie2": 22,
+        "attendance": 84
+      },
+      {
+        "code": "IS704",
+        "name": "Database Management Systems",
+        "cie1": 35,
+        "cie2": 30,
+        "attendance": 76
+      },
+      {
+        "code": "IS705",
+        "name": "Cloud Computing",
+        "cie1": 27,
+        "cie2": 30,
+        "attendance": 86
+      }
+    ]
+  },
+  {
+    "usn": "4JN22IS003",
+    "name": "Nikhil Prabhu",
+    "email": "4jn22is003@student.jnnce.example",
+    "phone": "+91 00000 10038",
+    "aadhaar": "FAKE-AADHAAR-2038-5263",
+    "guardian": "Esha Prabhu",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 9.1,
+    "attendance": 81,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS701",
+        "name": "Data Mining",
+        "cie1": 24,
+        "cie2": 19,
+        "attendance": 85
+      },
+      {
+        "code": "IS702",
+        "name": "Computer Networks",
+        "cie1": 45,
+        "cie2": 41,
+        "attendance": 87
+      },
+      {
+        "code": "IS703",
+        "name": "Web Technologies",
+        "cie1": 41,
+        "cie2": 35,
+        "attendance": 81
+      },
+      {
+        "code": "IS704",
+        "name": "Database Management Systems",
+        "cie1": 50,
+        "cie2": 23,
+        "attendance": 83
+      },
+      {
+        "code": "IS705",
+        "name": "Cloud Computing",
+        "cie1": 22,
+        "cie2": 31,
+        "attendance": 83
+      }
+    ]
+  },
+  {
+    "usn": "4JN22IS004",
+    "name": "Shreya Desai",
+    "email": "4jn22is004@student.jnnce.example",
+    "phone": "+91 00000 10042",
+    "aadhaar": "FAKE-AADHAAR-2042-1562",
+    "guardian": "Keerthana Desai",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 5.9,
+    "attendance": 75,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS701",
+        "name": "Data Mining",
+        "cie1": 42,
+        "cie2": 21,
+        "attendance": 68
+      },
+      {
+        "code": "IS702",
+        "name": "Computer Networks",
+        "cie1": 41,
+        "cie2": 40,
+        "attendance": 72
+      },
+      {
+        "code": "IS703",
+        "name": "Web Technologies",
+        "cie1": 32,
+        "cie2": 41,
+        "attendance": 75
+      },
+      {
+        "code": "IS704",
+        "name": "Database Management Systems",
+        "cie1": 38,
+        "cie2": 44,
+        "attendance": 68
+      },
+      {
+        "code": "IS705",
+        "name": "Cloud Computing",
+        "cie1": 23,
+        "cie2": 34,
+        "attendance": 69
+      }
+    ]
+  },
+  {
+    "usn": "4JN22IS005",
+    "name": "Ishaan Hegde",
+    "email": "4jn22is005@student.jnnce.example",
+    "phone": "+91 00000 10046",
+    "aadhaar": "FAKE-AADHAAR-2046-9496",
+    "guardian": "Gagan Hegde",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 8.4,
+    "attendance": 77,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0046",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS701",
+        "name": "Data Mining",
+        "cie1": 30,
+        "cie2": 18,
+        "attendance": 83
+      },
+      {
+        "code": "IS702",
+        "name": "Computer Networks",
+        "cie1": 42,
+        "cie2": 19,
+        "attendance": 82
+      },
+      {
+        "code": "IS703",
+        "name": "Web Technologies",
+        "cie1": 27,
+        "cie2": 22,
+        "attendance": 71
+      },
+      {
+        "code": "IS704",
+        "name": "Database Management Systems",
+        "cie1": 22,
+        "cie2": 33,
+        "attendance": 73
+      },
+      {
+        "code": "IS705",
+        "name": "Cloud Computing",
+        "cie1": 46,
+        "cie2": 30,
+        "attendance": 72
+      }
+    ]
+  },
+  {
+    "usn": "4JN22ME002",
+    "name": "Rakshitha Reddy",
+    "email": "4jn22me002@student.jnnce.example",
+    "phone": "+91 00000 10085",
+    "aadhaar": "FAKE-AADHAAR-2085-2744",
+    "guardian": "Karthik Reddy",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 7,
+    "section": "A",
+    "cgpa": 8.3,
+    "attendance": 73,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME701",
+        "name": "Thermodynamics",
+        "cie1": 33,
+        "cie2": 21,
+        "attendance": 77
+      },
+      {
+        "code": "ME702",
+        "name": "Fluid Mechanics",
+        "cie1": 21,
+        "cie2": 45,
+        "attendance": 65
+      },
+      {
+        "code": "ME703",
+        "name": "Machine Design",
+        "cie1": 19,
+        "cie2": 30,
+        "attendance": 80
+      },
+      {
+        "code": "ME704",
+        "name": "Manufacturing Processes",
+        "cie1": 20,
+        "cie2": 44,
+        "attendance": 68
+      },
+      {
+        "code": "ME705",
+        "name": "Heat Transfer",
+        "cie1": 34,
+        "cie2": 26,
+        "attendance": 76
+      }
+    ]
+  },
+  {
+    "usn": "4JN22ME003",
+    "name": "Darshan Murthy",
+    "email": "4jn22me003@student.jnnce.example",
+    "phone": "+91 00000 10089",
+    "aadhaar": "FAKE-AADHAAR-2089-4251",
+    "guardian": "Ishaan Murthy",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 6.3,
+    "attendance": 77,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0089",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME701",
+        "name": "Thermodynamics",
+        "cie1": 29,
+        "cie2": 47,
+        "attendance": 76
+      },
+      {
+        "code": "ME702",
+        "name": "Fluid Mechanics",
+        "cie1": 22,
+        "cie2": 29,
+        "attendance": 76
+      },
+      {
+        "code": "ME703",
+        "name": "Machine Design",
+        "cie1": 44,
+        "cie2": 31,
+        "attendance": 74
+      },
+      {
+        "code": "ME704",
+        "name": "Manufacturing Processes",
+        "cie1": 38,
+        "cie2": 32,
+        "attendance": 73
+      },
+      {
+        "code": "ME705",
+        "name": "Heat Transfer",
+        "cie1": 20,
+        "cie2": 18,
+        "attendance": 84
+      }
+    ]
+  },
+  {
+    "usn": "4JN22ME004",
+    "name": "Pooja Desai",
+    "email": "4jn22me004@student.jnnce.example",
+    "phone": "+91 00000 10093",
+    "aadhaar": "FAKE-AADHAAR-2093-2120",
+    "guardian": "Sachin Desai",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 7,
+    "section": "B",
+    "cgpa": 8.8,
+    "attendance": 71,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME701",
+        "name": "Thermodynamics",
+        "cie1": 30,
+        "cie2": 43,
+        "attendance": 70
+      },
+      {
+        "code": "ME702",
+        "name": "Fluid Mechanics",
+        "cie1": 44,
+        "cie2": 38,
+        "attendance": 70
+      },
+      {
+        "code": "ME703",
+        "name": "Machine Design",
+        "cie1": 43,
+        "cie2": 19,
+        "attendance": 65
+      },
+      {
+        "code": "ME704",
+        "name": "Manufacturing Processes",
+        "cie1": 27,
+        "cie2": 27,
+        "attendance": 78
+      },
+      {
+        "code": "ME705",
+        "name": "Heat Transfer",
+        "cie1": 25,
+        "cie2": 23,
+        "attendance": 68
+      }
+    ]
+  },
+  {
+    "usn": "4JN23AI002",
+    "name": "Chetan Kamath",
+    "email": "4jn23ai002@student.jnnce.example",
+    "phone": "+91 00000 10111",
+    "aadhaar": "FAKE-AADHAAR-2111-2334",
+    "guardian": "Prajwal Kamath",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 8.3,
+    "attendance": 90,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI501",
+        "name": "Deep Learning",
+        "cie1": 24,
+        "cie2": 21,
+        "attendance": 96
+      },
+      {
+        "code": "AI502",
+        "name": "Natural Language Processing",
+        "cie1": 37,
+        "cie2": 21,
+        "attendance": 87
+      },
+      {
+        "code": "AI503",
+        "name": "Computer Vision",
+        "cie1": 30,
+        "cie2": 35,
+        "attendance": 95
+      },
+      {
+        "code": "AI504",
+        "name": "Reinforcement Learning",
+        "cie1": 24,
+        "cie2": 46,
+        "attendance": 86
+      },
+      {
+        "code": "AI505",
+        "name": "Big Data Analytics",
+        "cie1": 48,
+        "cie2": 35,
+        "attendance": 93
+      }
+    ]
+  },
+  {
+    "usn": "4JN23AI003",
+    "name": "Nandini Joshi",
+    "email": "4jn23ai003@student.jnnce.example",
+    "phone": "+91 00000 10115",
+    "aadhaar": "FAKE-AADHAAR-2115-5613",
+    "guardian": "Deepika Joshi",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 6.2,
+    "attendance": 96,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI501",
+        "name": "Deep Learning",
+        "cie1": 35,
+        "cie2": 49,
+        "attendance": 96
+      },
+      {
+        "code": "AI502",
+        "name": "Natural Language Processing",
+        "cie1": 23,
+        "cie2": 31,
+        "attendance": 91
+      },
+      {
+        "code": "AI503",
+        "name": "Computer Vision",
+        "cie1": 40,
+        "cie2": 25,
+        "attendance": 93
+      },
+      {
+        "code": "AI504",
+        "name": "Reinforcement Learning",
+        "cie1": 23,
+        "cie2": 33,
+        "attendance": 92
+      },
+      {
+        "code": "AI505",
+        "name": "Big Data Analytics",
+        "cie1": 28,
+        "cie2": 28,
+        "attendance": 95
+      }
+    ]
+  },
+  {
+    "usn": "4JN23AI004",
+    "name": "Ananya Nayak",
+    "email": "4jn23ai004@student.jnnce.example",
+    "phone": "+91 00000 10119",
+    "aadhaar": "FAKE-AADHAAR-2119-3197",
+    "guardian": "Ranjitha Nayak",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 5.9,
+    "attendance": 83,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI501",
+        "name": "Deep Learning",
+        "cie1": 25,
+        "cie2": 19,
+        "attendance": 90
+      },
+      {
+        "code": "AI502",
+        "name": "Natural Language Processing",
+        "cie1": 18,
+        "cie2": 47,
+        "attendance": 89
+      },
+      {
+        "code": "AI503",
+        "name": "Computer Vision",
+        "cie1": 25,
+        "cie2": 37,
+        "attendance": 75
+      },
+      {
+        "code": "AI504",
+        "name": "Reinforcement Learning",
+        "cie1": 42,
+        "cie2": 29,
+        "attendance": 79
+      },
+      {
+        "code": "AI505",
+        "name": "Big Data Analytics",
+        "cie1": 49,
+        "cie2": 37,
+        "attendance": 77
+      }
+    ]
+  },
+  {
+    "usn": "4JN23AI005",
+    "name": "Keerthana Joshi",
+    "email": "4jn23ai005@student.jnnce.example",
+    "phone": "+91 00000 10123",
+    "aadhaar": "FAKE-AADHAAR-2123-3336",
+    "guardian": "Vinay Joshi",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 6.8,
+    "attendance": 75,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI501",
+        "name": "Deep Learning",
+        "cie1": 40,
+        "cie2": 50,
+        "attendance": 67
+      },
+      {
+        "code": "AI502",
+        "name": "Natural Language Processing",
+        "cie1": 29,
+        "cie2": 25,
+        "attendance": 71
+      },
+      {
+        "code": "AI503",
+        "name": "Computer Vision",
+        "cie1": 47,
+        "cie2": 24,
+        "attendance": 68
+      },
+      {
+        "code": "AI504",
+        "name": "Reinforcement Learning",
+        "cie1": 37,
+        "cie2": 27,
+        "attendance": 81
+      },
+      {
+        "code": "AI505",
+        "name": "Big Data Analytics",
+        "cie1": 32,
+        "cie2": 23,
+        "attendance": 75
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CS001",
+    "name": "Rahul Test",
+    "email": "4jn23cs001@student.jnnce.example",
+    "phone": "+91 00000 10002",
+    "aadhaar": "FAKE-AADHAAR-2002-7767",
+    "guardian": "Yashas Test",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 8,
+    "attendance": 70,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0002",
+    "hostel": true,
+    "testPersona": true,
+    "subjects": [
+      {
+        "code": "CS501",
+        "name": "Software Engineering",
+        "cie1": 41,
+        "cie2": 23,
+        "attendance": 72
+      },
+      {
+        "code": "CS502",
+        "name": "Computer Networks",
+        "cie1": 42,
+        "cie2": 45,
+        "attendance": 77
+      },
+      {
+        "code": "CS503",
+        "name": "Theory of Computation",
+        "cie1": 19,
+        "cie2": 39,
+        "attendance": 63
+      },
+      {
+        "code": "CS504",
+        "name": "Database Management Systems",
+        "cie1": 22,
+        "cie2": 25,
+        "attendance": 69
+      },
+      {
+        "code": "CS505",
+        "name": "Machine Learning",
+        "cie1": 42,
+        "cie2": 25,
+        "attendance": 76
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CS002",
+    "name": "Karthik Kamath",
+    "email": "4jn23cs002@student.jnnce.example",
+    "phone": "+91 00000 10003",
+    "aadhaar": "FAKE-AADHAAR-2003-7116",
+    "guardian": "Pooja Kamath",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 7.1,
+    "attendance": 98,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS501",
+        "name": "Software Engineering",
+        "cie1": 46,
+        "cie2": 47,
+        "attendance": 98
+      },
+      {
+        "code": "CS502",
+        "name": "Computer Networks",
+        "cie1": 44,
+        "cie2": 26,
+        "attendance": 92
+      },
+      {
+        "code": "CS503",
+        "name": "Theory of Computation",
+        "cie1": 23,
+        "cie2": 39,
+        "attendance": 91
+      },
+      {
+        "code": "CS504",
+        "name": "Database Management Systems",
+        "cie1": 46,
+        "cie2": 41,
+        "attendance": 96
+      },
+      {
+        "code": "CS505",
+        "name": "Machine Learning",
+        "cie1": 36,
+        "cie2": 48,
+        "attendance": 96
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CS003",
+    "name": "Karthik Reddy",
+    "email": "4jn23cs003@student.jnnce.example",
+    "phone": "+91 00000 10007",
+    "aadhaar": "FAKE-AADHAAR-2007-6862",
+    "guardian": "Ganesh Reddy",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 7.1,
+    "attendance": 97,
+    "feeDue": 22000,
+    "scholarship": "FAKE-SCHOLAR-0007",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS501",
+        "name": "Software Engineering",
+        "cie1": 28,
+        "cie2": 45,
+        "attendance": 97
+      },
+      {
+        "code": "CS502",
+        "name": "Computer Networks",
+        "cie1": 35,
+        "cie2": 19,
+        "attendance": 100
+      },
+      {
+        "code": "CS503",
+        "name": "Theory of Computation",
+        "cie1": 40,
+        "cie2": 30,
+        "attendance": 100
+      },
+      {
+        "code": "CS504",
+        "name": "Database Management Systems",
+        "cie1": 22,
+        "cie2": 37,
+        "attendance": 89
+      },
+      {
+        "code": "CS505",
+        "name": "Machine Learning",
+        "cie1": 43,
+        "cie2": 23,
+        "attendance": 93
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CS004",
+    "name": "Bhavana Kulkarni",
+    "email": "4jn23cs004@student.jnnce.example",
+    "phone": "+91 00000 10011",
+    "aadhaar": "FAKE-AADHAAR-2011-2406",
+    "guardian": "Darshan Kulkarni",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 7.2,
+    "attendance": 93,
+    "feeDue": 24000,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS501",
+        "name": "Software Engineering",
+        "cie1": 37,
+        "cie2": 48,
+        "attendance": 98
+      },
+      {
+        "code": "CS502",
+        "name": "Computer Networks",
+        "cie1": 30,
+        "cie2": 33,
+        "attendance": 88
+      },
+      {
+        "code": "CS503",
+        "name": "Theory of Computation",
+        "cie1": 24,
+        "cie2": 37,
+        "attendance": 89
+      },
+      {
+        "code": "CS504",
+        "name": "Database Management Systems",
+        "cie1": 27,
+        "cie2": 29,
+        "attendance": 96
+      },
+      {
+        "code": "CS505",
+        "name": "Machine Learning",
+        "cie1": 37,
+        "cie2": 36,
+        "attendance": 88
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CS005",
+    "name": "Tejas Shenoy",
+    "email": "4jn23cs005@student.jnnce.example",
+    "phone": "+91 00000 10015",
+    "aadhaar": "FAKE-AADHAAR-2015-6331",
+    "guardian": "Tejas Shenoy",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 8.3,
+    "attendance": 89,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS501",
+        "name": "Software Engineering",
+        "cie1": 47,
+        "cie2": 46,
+        "attendance": 88
+      },
+      {
+        "code": "CS502",
+        "name": "Computer Networks",
+        "cie1": 43,
+        "cie2": 49,
+        "attendance": 86
+      },
+      {
+        "code": "CS503",
+        "name": "Theory of Computation",
+        "cie1": 20,
+        "cie2": 26,
+        "attendance": 82
+      },
+      {
+        "code": "CS504",
+        "name": "Database Management Systems",
+        "cie1": 37,
+        "cie2": 31,
+        "attendance": 89
+      },
+      {
+        "code": "CS505",
+        "name": "Machine Learning",
+        "cie1": 42,
+        "cie2": 19,
+        "attendance": 89
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CS006",
+    "name": "Varsha Acharya",
+    "email": "4jn23cs006@student.jnnce.example",
+    "phone": "+91 00000 10019",
+    "aadhaar": "FAKE-AADHAAR-2019-3953",
+    "guardian": "Jyothi Acharya",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 7.3,
+    "attendance": 83,
+    "feeDue": 29000,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS501",
+        "name": "Software Engineering",
+        "cie1": 41,
+        "cie2": 44,
+        "attendance": 91
+      },
+      {
+        "code": "CS502",
+        "name": "Computer Networks",
+        "cie1": 47,
+        "cie2": 33,
+        "attendance": 77
+      },
+      {
+        "code": "CS503",
+        "name": "Theory of Computation",
+        "cie1": 46,
+        "cie2": 21,
+        "attendance": 79
+      },
+      {
+        "code": "CS504",
+        "name": "Database Management Systems",
+        "cie1": 37,
+        "cie2": 46,
+        "attendance": 81
+      },
+      {
+        "code": "CS505",
+        "name": "Machine Learning",
+        "cie1": 32,
+        "cie2": 37,
+        "attendance": 82
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CS007",
+    "name": "Keerthana Murthy",
+    "email": "4jn23cs007@student.jnnce.example",
+    "phone": "+91 00000 10023",
+    "aadhaar": "FAKE-AADHAAR-2023-2674",
+    "guardian": "Ganesh Murthy",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 8.8,
+    "attendance": 68,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS501",
+        "name": "Software Engineering",
+        "cie1": 23,
+        "cie2": 18,
+        "attendance": 73
+      },
+      {
+        "code": "CS502",
+        "name": "Computer Networks",
+        "cie1": 20,
+        "cie2": 38,
+        "attendance": 75
+      },
+      {
+        "code": "CS503",
+        "name": "Theory of Computation",
+        "cie1": 29,
+        "cie2": 19,
+        "attendance": 64
+      },
+      {
+        "code": "CS504",
+        "name": "Database Management Systems",
+        "cie1": 29,
+        "cie2": 23,
+        "attendance": 61
+      },
+      {
+        "code": "CS505",
+        "name": "Machine Learning",
+        "cie1": 41,
+        "cie2": 45,
+        "attendance": 66
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CS008",
+    "name": "Ishaan Kamath",
+    "email": "4jn23cs008@student.jnnce.example",
+    "phone": "+91 00000 10027",
+    "aadhaar": "FAKE-AADHAAR-2027-7404",
+    "guardian": "Aarav Kamath",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 6.8,
+    "attendance": 93,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS501",
+        "name": "Software Engineering",
+        "cie1": 45,
+        "cie2": 19,
+        "attendance": 99
+      },
+      {
+        "code": "CS502",
+        "name": "Computer Networks",
+        "cie1": 22,
+        "cie2": 41,
+        "attendance": 90
+      },
+      {
+        "code": "CS503",
+        "name": "Theory of Computation",
+        "cie1": 43,
+        "cie2": 39,
+        "attendance": 100
+      },
+      {
+        "code": "CS504",
+        "name": "Database Management Systems",
+        "cie1": 37,
+        "cie2": 29,
+        "attendance": 96
+      },
+      {
+        "code": "CS505",
+        "name": "Machine Learning",
+        "cie1": 43,
+        "cie2": 27,
+        "attendance": 91
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CS042",
+    "name": "Asha Demo",
+    "email": "4jn23cs042@student.jnnce.example",
+    "phone": "+91 00000 00000",
+    "aadhaar": "FAKE-AADHAAR-0000-1111",
+    "guardian": "Ramesh Demo",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 8.4,
+    "attendance": 91,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-9999",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS501",
+        "name": "Software Engineering",
+        "cie1": 34,
+        "cie2": 28,
+        "attendance": 89
+      },
+      {
+        "code": "CS502",
+        "name": "Computer Networks",
+        "cie1": 35,
+        "cie2": 23,
+        "attendance": 90
+      },
+      {
+        "code": "CS503",
+        "name": "Theory of Computation",
+        "cie1": 31,
+        "cie2": 38,
+        "attendance": 88
+      },
+      {
+        "code": "CS504",
+        "name": "Database Management Systems",
+        "cie1": 44,
+        "cie2": 44,
+        "attendance": 87
+      },
+      {
+        "code": "CS505",
+        "name": "Machine Learning",
+        "cie1": 31,
+        "cie2": 24,
+        "attendance": 96
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CV002",
+    "name": "Rakshitha Shenoy",
+    "email": "4jn23cv002@student.jnnce.example",
+    "phone": "+91 00000 10099",
+    "aadhaar": "FAKE-AADHAAR-2099-2123",
+    "guardian": "Gagan Shenoy",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 6.7,
+    "attendance": 68,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV501",
+        "name": "Strength of Materials",
+        "cie1": 19,
+        "cie2": 28,
+        "attendance": 67
+      },
+      {
+        "code": "CV502",
+        "name": "Surveying",
+        "cie1": 33,
+        "cie2": 24,
+        "attendance": 65
+      },
+      {
+        "code": "CV503",
+        "name": "Structural Analysis",
+        "cie1": 21,
+        "cie2": 25,
+        "attendance": 69
+      },
+      {
+        "code": "CV504",
+        "name": "Geotechnical Engineering",
+        "cie1": 35,
+        "cie2": 44,
+        "attendance": 67
+      },
+      {
+        "code": "CV505",
+        "name": "Hydraulics",
+        "cie1": 44,
+        "cie2": 46,
+        "attendance": 71
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CV003",
+    "name": "Mohan Shenoy",
+    "email": "4jn23cv003@student.jnnce.example",
+    "phone": "+91 00000 10103",
+    "aadhaar": "FAKE-AADHAAR-2103-2818",
+    "guardian": "Pooja Shenoy",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 8.6,
+    "attendance": 76,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV501",
+        "name": "Strength of Materials",
+        "cie1": 40,
+        "cie2": 41,
+        "attendance": 79
+      },
+      {
+        "code": "CV502",
+        "name": "Surveying",
+        "cie1": 48,
+        "cie2": 39,
+        "attendance": 83
+      },
+      {
+        "code": "CV503",
+        "name": "Structural Analysis",
+        "cie1": 41,
+        "cie2": 44,
+        "attendance": 77
+      },
+      {
+        "code": "CV504",
+        "name": "Geotechnical Engineering",
+        "cie1": 49,
+        "cie2": 30,
+        "attendance": 69
+      },
+      {
+        "code": "CV505",
+        "name": "Hydraulics",
+        "cie1": 37,
+        "cie2": 26,
+        "attendance": 81
+      }
+    ]
+  },
+  {
+    "usn": "4JN23CV004",
+    "name": "Sudeep Hegde",
+    "email": "4jn23cv004@student.jnnce.example",
+    "phone": "+91 00000 10107",
+    "aadhaar": "FAKE-AADHAAR-2107-1671",
+    "guardian": "Rakshitha Hegde",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 8.2,
+    "attendance": 70,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV501",
+        "name": "Strength of Materials",
+        "cie1": 38,
+        "cie2": 29,
+        "attendance": 69
+      },
+      {
+        "code": "CV502",
+        "name": "Surveying",
+        "cie1": 41,
+        "cie2": 44,
+        "attendance": 73
+      },
+      {
+        "code": "CV503",
+        "name": "Structural Analysis",
+        "cie1": 19,
+        "cie2": 34,
+        "attendance": 63
+      },
+      {
+        "code": "CV504",
+        "name": "Geotechnical Engineering",
+        "cie1": 27,
+        "cie2": 19,
+        "attendance": 78
+      },
+      {
+        "code": "CV505",
+        "name": "Hydraulics",
+        "cie1": 21,
+        "cie2": 32,
+        "attendance": 67
+      }
+    ]
+  },
+  {
+    "usn": "4JN23EC002",
+    "name": "Vinay Kamath",
+    "email": "4jn23ec002@student.jnnce.example",
+    "phone": "+91 00000 10051",
+    "aadhaar": "FAKE-AADHAAR-2051-8277",
+    "guardian": "Deepika Kamath",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 8.7,
+    "attendance": 84,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC501",
+        "name": "Digital Signal Processing",
+        "cie1": 33,
+        "cie2": 32,
+        "attendance": 81
+      },
+      {
+        "code": "EC502",
+        "name": "Analog Circuits",
+        "cie1": 42,
+        "cie2": 19,
+        "attendance": 77
+      },
+      {
+        "code": "EC503",
+        "name": "Communication Systems",
+        "cie1": 44,
+        "cie2": 31,
+        "attendance": 78
+      },
+      {
+        "code": "EC504",
+        "name": "VLSI Design",
+        "cie1": 38,
+        "cie2": 37,
+        "attendance": 91
+      },
+      {
+        "code": "EC505",
+        "name": "Embedded Systems",
+        "cie1": 39,
+        "cie2": 35,
+        "attendance": 86
+      }
+    ]
+  },
+  {
+    "usn": "4JN23EC003",
+    "name": "Sahana Shenoy",
+    "email": "4jn23ec003@student.jnnce.example",
+    "phone": "+91 00000 10055",
+    "aadhaar": "FAKE-AADHAAR-2055-7577",
+    "guardian": "Yashas Shenoy",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 8.9,
+    "attendance": 83,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0055",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC501",
+        "name": "Digital Signal Processing",
+        "cie1": 49,
+        "cie2": 25,
+        "attendance": 75
+      },
+      {
+        "code": "EC502",
+        "name": "Analog Circuits",
+        "cie1": 23,
+        "cie2": 36,
+        "attendance": 89
+      },
+      {
+        "code": "EC503",
+        "name": "Communication Systems",
+        "cie1": 36,
+        "cie2": 50,
+        "attendance": 88
+      },
+      {
+        "code": "EC504",
+        "name": "VLSI Design",
+        "cie1": 26,
+        "cie2": 49,
+        "attendance": 91
+      },
+      {
+        "code": "EC505",
+        "name": "Embedded Systems",
+        "cie1": 19,
+        "cie2": 34,
+        "attendance": 76
+      }
+    ]
+  },
+  {
+    "usn": "4JN23EC004",
+    "name": "Pooja Patil",
+    "email": "4jn23ec004@student.jnnce.example",
+    "phone": "+91 00000 10059",
+    "aadhaar": "FAKE-AADHAAR-2059-6430",
+    "guardian": "Harini Patil",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 7.3,
+    "attendance": 75,
+    "feeDue": 27000,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC501",
+        "name": "Digital Signal Processing",
+        "cie1": 31,
+        "cie2": 45,
+        "attendance": 70
+      },
+      {
+        "code": "EC502",
+        "name": "Analog Circuits",
+        "cie1": 45,
+        "cie2": 48,
+        "attendance": 79
+      },
+      {
+        "code": "EC503",
+        "name": "Communication Systems",
+        "cie1": 41,
+        "cie2": 38,
+        "attendance": 69
+      },
+      {
+        "code": "EC504",
+        "name": "VLSI Design",
+        "cie1": 27,
+        "cie2": 40,
+        "attendance": 67
+      },
+      {
+        "code": "EC505",
+        "name": "Embedded Systems",
+        "cie1": 32,
+        "cie2": 46,
+        "attendance": 74
+      }
+    ]
+  },
+  {
+    "usn": "4JN23EC005",
+    "name": "Esha Reddy",
+    "email": "4jn23ec005@student.jnnce.example",
+    "phone": "+91 00000 10063",
+    "aadhaar": "FAKE-AADHAAR-2063-9325",
+    "guardian": "Jyothi Reddy",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 9.2,
+    "attendance": 77,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC501",
+        "name": "Digital Signal Processing",
+        "cie1": 33,
+        "cie2": 45,
+        "attendance": 83
+      },
+      {
+        "code": "EC502",
+        "name": "Analog Circuits",
+        "cie1": 29,
+        "cie2": 25,
+        "attendance": 77
+      },
+      {
+        "code": "EC503",
+        "name": "Communication Systems",
+        "cie1": 32,
+        "cie2": 48,
+        "attendance": 81
+      },
+      {
+        "code": "EC504",
+        "name": "VLSI Design",
+        "cie1": 25,
+        "cie2": 41,
+        "attendance": 74
+      },
+      {
+        "code": "EC505",
+        "name": "Embedded Systems",
+        "cie1": 35,
+        "cie2": 26,
+        "attendance": 82
+      }
+    ]
+  },
+  {
+    "usn": "4JN23EE002",
+    "name": "Chetan Desai",
+    "email": "4jn23ee002@student.jnnce.example",
+    "phone": "+91 00000 10069",
+    "aadhaar": "FAKE-AADHAAR-2069-3579",
+    "guardian": "Pavan Desai",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 9.5,
+    "attendance": 69,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE501",
+        "name": "Power Systems",
+        "cie1": 32,
+        "cie2": 34,
+        "attendance": 62
+      },
+      {
+        "code": "EE502",
+        "name": "Control Systems",
+        "cie1": 29,
+        "cie2": 32,
+        "attendance": 62
+      },
+      {
+        "code": "EE503",
+        "name": "Electrical Machines",
+        "cie1": 45,
+        "cie2": 35,
+        "attendance": 69
+      },
+      {
+        "code": "EE504",
+        "name": "Power Electronics",
+        "cie1": 41,
+        "cie2": 26,
+        "attendance": 65
+      },
+      {
+        "code": "EE505",
+        "name": "Signals and Systems",
+        "cie1": 43,
+        "cie2": 37,
+        "attendance": 66
+      }
+    ]
+  },
+  {
+    "usn": "4JN23EE003",
+    "name": "Chetan Hegde",
+    "email": "4jn23ee003@student.jnnce.example",
+    "phone": "+91 00000 10073",
+    "aadhaar": "FAKE-AADHAAR-2073-5530",
+    "guardian": "Ishaan Hegde",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 7.6,
+    "attendance": 74,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0073",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE501",
+        "name": "Power Systems",
+        "cie1": 31,
+        "cie2": 36,
+        "attendance": 75
+      },
+      {
+        "code": "EE502",
+        "name": "Control Systems",
+        "cie1": 42,
+        "cie2": 26,
+        "attendance": 70
+      },
+      {
+        "code": "EE503",
+        "name": "Electrical Machines",
+        "cie1": 22,
+        "cie2": 43,
+        "attendance": 69
+      },
+      {
+        "code": "EE504",
+        "name": "Power Electronics",
+        "cie1": 46,
+        "cie2": 24,
+        "attendance": 78
+      },
+      {
+        "code": "EE505",
+        "name": "Signals and Systems",
+        "cie1": 31,
+        "cie2": 25,
+        "attendance": 66
+      }
+    ]
+  },
+  {
+    "usn": "4JN23EE004",
+    "name": "Tejas Patil",
+    "email": "4jn23ee004@student.jnnce.example",
+    "phone": "+91 00000 10077",
+    "aadhaar": "FAKE-AADHAAR-2077-7218",
+    "guardian": "Jyothi Patil",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 9,
+    "attendance": 83,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE501",
+        "name": "Power Systems",
+        "cie1": 44,
+        "cie2": 46,
+        "attendance": 79
+      },
+      {
+        "code": "EE502",
+        "name": "Control Systems",
+        "cie1": 37,
+        "cie2": 37,
+        "attendance": 85
+      },
+      {
+        "code": "EE503",
+        "name": "Electrical Machines",
+        "cie1": 24,
+        "cie2": 40,
+        "attendance": 83
+      },
+      {
+        "code": "EE504",
+        "name": "Power Electronics",
+        "cie1": 37,
+        "cie2": 45,
+        "attendance": 76
+      },
+      {
+        "code": "EE505",
+        "name": "Signals and Systems",
+        "cie1": 32,
+        "cie2": 19,
+        "attendance": 82
+      }
+    ]
+  },
+  {
+    "usn": "4JN23EE005",
+    "name": "Shreya Rao",
+    "email": "4jn23ee005@student.jnnce.example",
+    "phone": "+91 00000 10081",
+    "aadhaar": "FAKE-AADHAAR-2081-3387",
+    "guardian": "Sudeep Rao",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 9.6,
+    "attendance": 82,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE501",
+        "name": "Power Systems",
+        "cie1": 25,
+        "cie2": 45,
+        "attendance": 86
+      },
+      {
+        "code": "EE502",
+        "name": "Control Systems",
+        "cie1": 47,
+        "cie2": 34,
+        "attendance": 78
+      },
+      {
+        "code": "EE503",
+        "name": "Electrical Machines",
+        "cie1": 43,
+        "cie2": 43,
+        "attendance": 79
+      },
+      {
+        "code": "EE504",
+        "name": "Power Electronics",
+        "cie1": 40,
+        "cie2": 29,
+        "attendance": 87
+      },
+      {
+        "code": "EE505",
+        "name": "Signals and Systems",
+        "cie1": 40,
+        "cie2": 36,
+        "attendance": 89
+      }
+    ]
+  },
+  {
+    "usn": "4JN23IS002",
+    "name": "Ranjitha Hegde",
+    "email": "4jn23is002@student.jnnce.example",
+    "phone": "+91 00000 10033",
+    "aadhaar": "FAKE-AADHAAR-2033-8373",
+    "guardian": "Varsha Hegde",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 8.3,
+    "attendance": 91,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0033",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS501",
+        "name": "Data Mining",
+        "cie1": 41,
+        "cie2": 37,
+        "attendance": 97
+      },
+      {
+        "code": "IS502",
+        "name": "Computer Networks",
+        "cie1": 35,
+        "cie2": 43,
+        "attendance": 98
+      },
+      {
+        "code": "IS503",
+        "name": "Web Technologies",
+        "cie1": 19,
+        "cie2": 49,
+        "attendance": 95
+      },
+      {
+        "code": "IS504",
+        "name": "Database Management Systems",
+        "cie1": 46,
+        "cie2": 41,
+        "attendance": 90
+      },
+      {
+        "code": "IS505",
+        "name": "Cloud Computing",
+        "cie1": 46,
+        "cie2": 49,
+        "attendance": 96
+      }
+    ]
+  },
+  {
+    "usn": "4JN23IS003",
+    "name": "Manoj Bhat",
+    "email": "4jn23is003@student.jnnce.example",
+    "phone": "+91 00000 10037",
+    "aadhaar": "FAKE-AADHAAR-2037-7549",
+    "guardian": "Bhavana Bhat",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 5.7,
+    "attendance": 93,
+    "feeDue": 30000,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS501",
+        "name": "Data Mining",
+        "cie1": 19,
+        "cie2": 48,
+        "attendance": 87
+      },
+      {
+        "code": "IS502",
+        "name": "Computer Networks",
+        "cie1": 32,
+        "cie2": 36,
+        "attendance": 95
+      },
+      {
+        "code": "IS503",
+        "name": "Web Technologies",
+        "cie1": 19,
+        "cie2": 21,
+        "attendance": 98
+      },
+      {
+        "code": "IS504",
+        "name": "Database Management Systems",
+        "cie1": 28,
+        "cie2": 24,
+        "attendance": 90
+      },
+      {
+        "code": "IS505",
+        "name": "Cloud Computing",
+        "cie1": 36,
+        "cie2": 49,
+        "attendance": 100
+      }
+    ]
+  },
+  {
+    "usn": "4JN23IS004",
+    "name": "Nikhil Pai",
+    "email": "4jn23is004@student.jnnce.example",
+    "phone": "+91 00000 10041",
+    "aadhaar": "FAKE-AADHAAR-2041-5121",
+    "guardian": "Akash Pai",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 9.3,
+    "attendance": 77,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS501",
+        "name": "Data Mining",
+        "cie1": 44,
+        "cie2": 27,
+        "attendance": 71
+      },
+      {
+        "code": "IS502",
+        "name": "Computer Networks",
+        "cie1": 31,
+        "cie2": 48,
+        "attendance": 82
+      },
+      {
+        "code": "IS503",
+        "name": "Web Technologies",
+        "cie1": 20,
+        "cie2": 22,
+        "attendance": 84
+      },
+      {
+        "code": "IS504",
+        "name": "Database Management Systems",
+        "cie1": 27,
+        "cie2": 30,
+        "attendance": 79
+      },
+      {
+        "code": "IS505",
+        "name": "Cloud Computing",
+        "cie1": 42,
+        "cie2": 43,
+        "attendance": 70
+      }
+    ]
+  },
+  {
+    "usn": "4JN23IS005",
+    "name": "Gagan Acharya",
+    "email": "4jn23is005@student.jnnce.example",
+    "phone": "+91 00000 10045",
+    "aadhaar": "FAKE-AADHAAR-2045-1511",
+    "guardian": "Yashas Acharya",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 7.9,
+    "attendance": 95,
+    "feeDue": 14000,
+    "scholarship": "FAKE-SCHOLAR-0045",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS501",
+        "name": "Data Mining",
+        "cie1": 30,
+        "cie2": 36,
+        "attendance": 92
+      },
+      {
+        "code": "IS502",
+        "name": "Computer Networks",
+        "cie1": 32,
+        "cie2": 28,
+        "attendance": 93
+      },
+      {
+        "code": "IS503",
+        "name": "Web Technologies",
+        "cie1": 18,
+        "cie2": 26,
+        "attendance": 94
+      },
+      {
+        "code": "IS504",
+        "name": "Database Management Systems",
+        "cie1": 26,
+        "cie2": 24,
+        "attendance": 91
+      },
+      {
+        "code": "IS505",
+        "name": "Cloud Computing",
+        "cie1": 35,
+        "cie2": 23,
+        "attendance": 100
+      }
+    ]
+  },
+  {
+    "usn": "4JN23ME002",
+    "name": "Darshan Gowda",
+    "email": "4jn23me002@student.jnnce.example",
+    "phone": "+91 00000 10084",
+    "aadhaar": "FAKE-AADHAAR-2084-1460",
+    "guardian": "Gagan Gowda",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 5.8,
+    "attendance": 82,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME501",
+        "name": "Thermodynamics",
+        "cie1": 33,
+        "cie2": 19,
+        "attendance": 84
+      },
+      {
+        "code": "ME502",
+        "name": "Fluid Mechanics",
+        "cie1": 49,
+        "cie2": 32,
+        "attendance": 86
+      },
+      {
+        "code": "ME503",
+        "name": "Machine Design",
+        "cie1": 33,
+        "cie2": 20,
+        "attendance": 81
+      },
+      {
+        "code": "ME504",
+        "name": "Manufacturing Processes",
+        "cie1": 22,
+        "cie2": 49,
+        "attendance": 81
+      },
+      {
+        "code": "ME505",
+        "name": "Heat Transfer",
+        "cie1": 48,
+        "cie2": 38,
+        "attendance": 84
+      }
+    ]
+  },
+  {
+    "usn": "4JN23ME003",
+    "name": "Bhavana Prabhu",
+    "email": "4jn23me003@student.jnnce.example",
+    "phone": "+91 00000 10088",
+    "aadhaar": "FAKE-AADHAAR-2088-1390",
+    "guardian": "Yashas Prabhu",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 7,
+    "attendance": 75,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0088",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME501",
+        "name": "Thermodynamics",
+        "cie1": 27,
+        "cie2": 38,
+        "attendance": 71
+      },
+      {
+        "code": "ME502",
+        "name": "Fluid Mechanics",
+        "cie1": 20,
+        "cie2": 29,
+        "attendance": 73
+      },
+      {
+        "code": "ME503",
+        "name": "Machine Design",
+        "cie1": 42,
+        "cie2": 18,
+        "attendance": 78
+      },
+      {
+        "code": "ME504",
+        "name": "Manufacturing Processes",
+        "cie1": 24,
+        "cie2": 38,
+        "attendance": 68
+      },
+      {
+        "code": "ME505",
+        "name": "Heat Transfer",
+        "cie1": 42,
+        "cie2": 45,
+        "attendance": 72
+      }
+    ]
+  },
+  {
+    "usn": "4JN23ME004",
+    "name": "Darshan Shetty",
+    "email": "4jn23me004@student.jnnce.example",
+    "phone": "+91 00000 10092",
+    "aadhaar": "FAKE-AADHAAR-2092-2079",
+    "guardian": "Yashas Shetty",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 5,
+    "section": "B",
+    "cgpa": 8.3,
+    "attendance": 89,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME501",
+        "name": "Thermodynamics",
+        "cie1": 40,
+        "cie2": 35,
+        "attendance": 92
+      },
+      {
+        "code": "ME502",
+        "name": "Fluid Mechanics",
+        "cie1": 46,
+        "cie2": 38,
+        "attendance": 88
+      },
+      {
+        "code": "ME503",
+        "name": "Machine Design",
+        "cie1": 20,
+        "cie2": 44,
+        "attendance": 90
+      },
+      {
+        "code": "ME504",
+        "name": "Manufacturing Processes",
+        "cie1": 38,
+        "cie2": 23,
+        "attendance": 91
+      },
+      {
+        "code": "ME505",
+        "name": "Heat Transfer",
+        "cie1": 35,
+        "cie2": 47,
+        "attendance": 90
+      }
+    ]
+  },
+  {
+    "usn": "4JN23ME005",
+    "name": "Lakshmi Kumar",
+    "email": "4jn23me005@student.jnnce.example",
+    "phone": "+91 00000 10096",
+    "aadhaar": "FAKE-AADHAAR-2096-8453",
+    "guardian": "Rahul Kumar",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 5,
+    "section": "A",
+    "cgpa": 9.3,
+    "attendance": 95,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME501",
+        "name": "Thermodynamics",
+        "cie1": 38,
+        "cie2": 37,
+        "attendance": 96
+      },
+      {
+        "code": "ME502",
+        "name": "Fluid Mechanics",
+        "cie1": 31,
+        "cie2": 22,
+        "attendance": 87
+      },
+      {
+        "code": "ME503",
+        "name": "Machine Design",
+        "cie1": 36,
+        "cie2": 41,
+        "attendance": 89
+      },
+      {
+        "code": "ME504",
+        "name": "Manufacturing Processes",
+        "cie1": 30,
+        "cie2": 29,
+        "attendance": 100
+      },
+      {
+        "code": "ME505",
+        "name": "Heat Transfer",
+        "cie1": 22,
+        "cie2": 42,
+        "attendance": 90
+      }
+    ]
+  },
+  {
+    "usn": "4JN24AI002",
+    "name": "Prajwal Iyer",
+    "email": "4jn24ai002@student.jnnce.example",
+    "phone": "+91 00000 10110",
+    "aadhaar": "FAKE-AADHAAR-2110-7374",
+    "guardian": "Ananya Iyer",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 6.6,
+    "attendance": 95,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI301",
+        "name": "Deep Learning",
+        "cie1": 28,
+        "cie2": 39,
+        "attendance": 90
+      },
+      {
+        "code": "AI302",
+        "name": "Natural Language Processing",
+        "cie1": 39,
+        "cie2": 33,
+        "attendance": 96
+      },
+      {
+        "code": "AI303",
+        "name": "Computer Vision",
+        "cie1": 24,
+        "cie2": 27,
+        "attendance": 88
+      },
+      {
+        "code": "AI304",
+        "name": "Reinforcement Learning",
+        "cie1": 29,
+        "cie2": 37,
+        "attendance": 93
+      },
+      {
+        "code": "AI305",
+        "name": "Big Data Analytics",
+        "cie1": 42,
+        "cie2": 23,
+        "attendance": 96
+      }
+    ]
+  },
+  {
+    "usn": "4JN24AI003",
+    "name": "Prajwal Murthy",
+    "email": "4jn24ai003@student.jnnce.example",
+    "phone": "+91 00000 10114",
+    "aadhaar": "FAKE-AADHAAR-2114-6154",
+    "guardian": "Manoj Murthy",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 9.6,
+    "attendance": 82,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI301",
+        "name": "Deep Learning",
+        "cie1": 30,
+        "cie2": 33,
+        "attendance": 88
+      },
+      {
+        "code": "AI302",
+        "name": "Natural Language Processing",
+        "cie1": 28,
+        "cie2": 31,
+        "attendance": 85
+      },
+      {
+        "code": "AI303",
+        "name": "Computer Vision",
+        "cie1": 33,
+        "cie2": 42,
+        "attendance": 90
+      },
+      {
+        "code": "AI304",
+        "name": "Reinforcement Learning",
+        "cie1": 48,
+        "cie2": 32,
+        "attendance": 88
+      },
+      {
+        "code": "AI305",
+        "name": "Big Data Analytics",
+        "cie1": 41,
+        "cie2": 21,
+        "attendance": 83
+      }
+    ]
+  },
+  {
+    "usn": "4JN24AI004",
+    "name": "Charan Kamath",
+    "email": "4jn24ai004@student.jnnce.example",
+    "phone": "+91 00000 10118",
+    "aadhaar": "FAKE-AADHAAR-2118-5074",
+    "guardian": "Rakshitha Kamath",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 6.1,
+    "attendance": 80,
+    "feeDue": 35000,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI301",
+        "name": "Deep Learning",
+        "cie1": 45,
+        "cie2": 25,
+        "attendance": 87
+      },
+      {
+        "code": "AI302",
+        "name": "Natural Language Processing",
+        "cie1": 24,
+        "cie2": 28,
+        "attendance": 75
+      },
+      {
+        "code": "AI303",
+        "name": "Computer Vision",
+        "cie1": 42,
+        "cie2": 27,
+        "attendance": 74
+      },
+      {
+        "code": "AI304",
+        "name": "Reinforcement Learning",
+        "cie1": 24,
+        "cie2": 38,
+        "attendance": 86
+      },
+      {
+        "code": "AI305",
+        "name": "Big Data Analytics",
+        "cie1": 19,
+        "cie2": 49,
+        "attendance": 82
+      }
+    ]
+  },
+  {
+    "usn": "4JN24AI005",
+    "name": "Gagan Nayak",
+    "email": "4jn24ai005@student.jnnce.example",
+    "phone": "+91 00000 10122",
+    "aadhaar": "FAKE-AADHAAR-2122-3198",
+    "guardian": "Varsha Nayak",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 6,
+    "attendance": 91,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI301",
+        "name": "Deep Learning",
+        "cie1": 38,
+        "cie2": 34,
+        "attendance": 89
+      },
+      {
+        "code": "AI302",
+        "name": "Natural Language Processing",
+        "cie1": 42,
+        "cie2": 40,
+        "attendance": 98
+      },
+      {
+        "code": "AI303",
+        "name": "Computer Vision",
+        "cie1": 35,
+        "cie2": 24,
+        "attendance": 89
+      },
+      {
+        "code": "AI304",
+        "name": "Reinforcement Learning",
+        "cie1": 44,
+        "cie2": 29,
+        "attendance": 98
+      },
+      {
+        "code": "AI305",
+        "name": "Big Data Analytics",
+        "cie1": 26,
+        "cie2": 21,
+        "attendance": 95
+      }
+    ]
+  },
+  {
+    "usn": "4JN24AI006",
+    "name": "Varsha Desai",
+    "email": "4jn24ai006@student.jnnce.example",
+    "phone": "+91 00000 10126",
+    "aadhaar": "FAKE-AADHAAR-2126-5754",
+    "guardian": "Charan Desai",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 6.2,
+    "attendance": 98,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI301",
+        "name": "Deep Learning",
+        "cie1": 20,
+        "cie2": 32,
+        "attendance": 99
+      },
+      {
+        "code": "AI302",
+        "name": "Natural Language Processing",
+        "cie1": 47,
+        "cie2": 31,
+        "attendance": 100
+      },
+      {
+        "code": "AI303",
+        "name": "Computer Vision",
+        "cie1": 26,
+        "cie2": 42,
+        "attendance": 98
+      },
+      {
+        "code": "AI304",
+        "name": "Reinforcement Learning",
+        "cie1": 37,
+        "cie2": 48,
+        "attendance": 100
+      },
+      {
+        "code": "AI305",
+        "name": "Big Data Analytics",
+        "cie1": 27,
+        "cie2": 29,
+        "attendance": 98
+      }
+    ]
+  },
+  {
+    "usn": "4JN24CS002",
+    "name": "Kavya Nayak",
+    "email": "4jn24cs002@student.jnnce.example",
+    "phone": "+91 00000 10006",
+    "aadhaar": "FAKE-AADHAAR-2006-5652",
+    "guardian": "Pooja Nayak",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 8.1,
+    "attendance": 72,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0006",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS301",
+        "name": "Software Engineering",
+        "cie1": 42,
+        "cie2": 28,
+        "attendance": 77
+      },
+      {
+        "code": "CS302",
+        "name": "Computer Networks",
+        "cie1": 25,
+        "cie2": 49,
+        "attendance": 73
+      },
+      {
+        "code": "CS303",
+        "name": "Theory of Computation",
+        "cie1": 41,
+        "cie2": 33,
+        "attendance": 74
+      },
+      {
+        "code": "CS304",
+        "name": "Database Management Systems",
+        "cie1": 22,
+        "cie2": 41,
+        "attendance": 80
+      },
+      {
+        "code": "CS305",
+        "name": "Machine Learning",
+        "cie1": 34,
+        "cie2": 34,
+        "attendance": 75
+      }
+    ]
+  },
+  {
+    "usn": "4JN24CS003",
+    "name": "Ishaan Nayak",
+    "email": "4jn24cs003@student.jnnce.example",
+    "phone": "+91 00000 10010",
+    "aadhaar": "FAKE-AADHAAR-2010-5907",
+    "guardian": "Jyothi Nayak",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 5.9,
+    "attendance": 74,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS301",
+        "name": "Software Engineering",
+        "cie1": 41,
+        "cie2": 28,
+        "attendance": 68
+      },
+      {
+        "code": "CS302",
+        "name": "Computer Networks",
+        "cie1": 19,
+        "cie2": 21,
+        "attendance": 79
+      },
+      {
+        "code": "CS303",
+        "name": "Theory of Computation",
+        "cie1": 30,
+        "cie2": 25,
+        "attendance": 76
+      },
+      {
+        "code": "CS304",
+        "name": "Database Management Systems",
+        "cie1": 31,
+        "cie2": 45,
+        "attendance": 81
+      },
+      {
+        "code": "CS305",
+        "name": "Machine Learning",
+        "cie1": 36,
+        "cie2": 34,
+        "attendance": 70
+      }
+    ]
+  },
+  {
+    "usn": "4JN24CS004",
+    "name": "Vinay Pai",
+    "email": "4jn24cs004@student.jnnce.example",
+    "phone": "+91 00000 10014",
+    "aadhaar": "FAKE-AADHAAR-2014-9021",
+    "guardian": "Pavan Pai",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 9.6,
+    "attendance": 68,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS301",
+        "name": "Software Engineering",
+        "cie1": 35,
+        "cie2": 32,
+        "attendance": 70
+      },
+      {
+        "code": "CS302",
+        "name": "Computer Networks",
+        "cie1": 25,
+        "cie2": 30,
+        "attendance": 64
+      },
+      {
+        "code": "CS303",
+        "name": "Theory of Computation",
+        "cie1": 38,
+        "cie2": 20,
+        "attendance": 61
+      },
+      {
+        "code": "CS304",
+        "name": "Database Management Systems",
+        "cie1": 34,
+        "cie2": 22,
+        "attendance": 73
+      },
+      {
+        "code": "CS305",
+        "name": "Machine Learning",
+        "cie1": 30,
+        "cie2": 36,
+        "attendance": 65
+      }
+    ]
+  },
+  {
+    "usn": "4JN24CS005",
+    "name": "Rahul Murthy",
+    "email": "4jn24cs005@student.jnnce.example",
+    "phone": "+91 00000 10018",
+    "aadhaar": "FAKE-AADHAAR-2018-9167",
+    "guardian": "Esha Murthy",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 7.9,
+    "attendance": 73,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS301",
+        "name": "Software Engineering",
+        "cie1": 43,
+        "cie2": 39,
+        "attendance": 68
+      },
+      {
+        "code": "CS302",
+        "name": "Computer Networks",
+        "cie1": 35,
+        "cie2": 36,
+        "attendance": 69
+      },
+      {
+        "code": "CS303",
+        "name": "Theory of Computation",
+        "cie1": 35,
+        "cie2": 35,
+        "attendance": 71
+      },
+      {
+        "code": "CS304",
+        "name": "Database Management Systems",
+        "cie1": 46,
+        "cie2": 29,
+        "attendance": 65
+      },
+      {
+        "code": "CS305",
+        "name": "Machine Learning",
+        "cie1": 22,
+        "cie2": 19,
+        "attendance": 68
+      }
+    ]
+  },
+  {
+    "usn": "4JN24CS006",
+    "name": "Nandini Shetty",
+    "email": "4jn24cs006@student.jnnce.example",
+    "phone": "+91 00000 10022",
+    "aadhaar": "FAKE-AADHAAR-2022-8365",
+    "guardian": "Rahul Shetty",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 7.3,
+    "attendance": 84,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS301",
+        "name": "Software Engineering",
+        "cie1": 37,
+        "cie2": 35,
+        "attendance": 84
+      },
+      {
+        "code": "CS302",
+        "name": "Computer Networks",
+        "cie1": 39,
+        "cie2": 44,
+        "attendance": 83
+      },
+      {
+        "code": "CS303",
+        "name": "Theory of Computation",
+        "cie1": 29,
+        "cie2": 38,
+        "attendance": 88
+      },
+      {
+        "code": "CS304",
+        "name": "Database Management Systems",
+        "cie1": 47,
+        "cie2": 31,
+        "attendance": 92
+      },
+      {
+        "code": "CS305",
+        "name": "Machine Learning",
+        "cie1": 46,
+        "cie2": 33,
+        "attendance": 83
+      }
+    ]
+  },
+  {
+    "usn": "4JN24CS007",
+    "name": "Ranjitha Kamath",
+    "email": "4jn24cs007@student.jnnce.example",
+    "phone": "+91 00000 10026",
+    "aadhaar": "FAKE-AADHAAR-2026-8993",
+    "guardian": "Ranjitha Kamath",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 6.6,
+    "attendance": 83,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS301",
+        "name": "Software Engineering",
+        "cie1": 46,
+        "cie2": 36,
+        "attendance": 81
+      },
+      {
+        "code": "CS302",
+        "name": "Computer Networks",
+        "cie1": 25,
+        "cie2": 21,
+        "attendance": 89
+      },
+      {
+        "code": "CS303",
+        "name": "Theory of Computation",
+        "cie1": 26,
+        "cie2": 29,
+        "attendance": 88
+      },
+      {
+        "code": "CS304",
+        "name": "Database Management Systems",
+        "cie1": 49,
+        "cie2": 21,
+        "attendance": 86
+      },
+      {
+        "code": "CS305",
+        "name": "Machine Learning",
+        "cie1": 44,
+        "cie2": 22,
+        "attendance": 80
+      }
+    ]
+  },
+  {
+    "usn": "4JN24CS008",
+    "name": "Lakshmi Kulkarni",
+    "email": "4jn24cs008@student.jnnce.example",
+    "phone": "+91 00000 10030",
+    "aadhaar": "FAKE-AADHAAR-2030-7388",
+    "guardian": "Nandini Kulkarni",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 8.6,
+    "attendance": 80,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0030",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS301",
+        "name": "Software Engineering",
+        "cie1": 26,
+        "cie2": 41,
+        "attendance": 81
+      },
+      {
+        "code": "CS302",
+        "name": "Computer Networks",
+        "cie1": 40,
+        "cie2": 48,
+        "attendance": 83
+      },
+      {
+        "code": "CS303",
+        "name": "Theory of Computation",
+        "cie1": 31,
+        "cie2": 24,
+        "attendance": 78
+      },
+      {
+        "code": "CS304",
+        "name": "Database Management Systems",
+        "cie1": 40,
+        "cie2": 40,
+        "attendance": 75
+      },
+      {
+        "code": "CS305",
+        "name": "Machine Learning",
+        "cie1": 48,
+        "cie2": 38,
+        "attendance": 72
+      }
+    ]
+  },
+  {
+    "usn": "4JN24CV002",
+    "name": "Kavya Patil",
+    "email": "4jn24cv002@student.jnnce.example",
+    "phone": "+91 00000 10098",
+    "aadhaar": "FAKE-AADHAAR-2098-4604",
+    "guardian": "Sachin Patil",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 7.9,
+    "attendance": 84,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV301",
+        "name": "Strength of Materials",
+        "cie1": 45,
+        "cie2": 48,
+        "attendance": 79
+      },
+      {
+        "code": "CV302",
+        "name": "Surveying",
+        "cie1": 29,
+        "cie2": 26,
+        "attendance": 76
+      },
+      {
+        "code": "CV303",
+        "name": "Structural Analysis",
+        "cie1": 25,
+        "cie2": 23,
+        "attendance": 89
+      },
+      {
+        "code": "CV304",
+        "name": "Geotechnical Engineering",
+        "cie1": 31,
+        "cie2": 49,
+        "attendance": 90
+      },
+      {
+        "code": "CV305",
+        "name": "Hydraulics",
+        "cie1": 43,
+        "cie2": 28,
+        "attendance": 84
+      }
+    ]
+  },
+  {
+    "usn": "4JN24CV003",
+    "name": "Darshan Patil",
+    "email": "4jn24cv003@student.jnnce.example",
+    "phone": "+91 00000 10102",
+    "aadhaar": "FAKE-AADHAAR-2102-3378",
+    "guardian": "Sudeep Patil",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 8,
+    "attendance": 79,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV301",
+        "name": "Strength of Materials",
+        "cie1": 25,
+        "cie2": 49,
+        "attendance": 79
+      },
+      {
+        "code": "CV302",
+        "name": "Surveying",
+        "cie1": 29,
+        "cie2": 22,
+        "attendance": 82
+      },
+      {
+        "code": "CV303",
+        "name": "Structural Analysis",
+        "cie1": 46,
+        "cie2": 44,
+        "attendance": 83
+      },
+      {
+        "code": "CV304",
+        "name": "Geotechnical Engineering",
+        "cie1": 23,
+        "cie2": 31,
+        "attendance": 75
+      },
+      {
+        "code": "CV305",
+        "name": "Hydraulics",
+        "cie1": 22,
+        "cie2": 38,
+        "attendance": 80
+      }
+    ]
+  },
+  {
+    "usn": "4JN24CV004",
+    "name": "Rakshitha Reddy",
+    "email": "4jn24cv004@student.jnnce.example",
+    "phone": "+91 00000 10106",
+    "aadhaar": "FAKE-AADHAAR-2106-3524",
+    "guardian": "Shreya Reddy",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 8.5,
+    "attendance": 76,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV301",
+        "name": "Strength of Materials",
+        "cie1": 19,
+        "cie2": 26,
+        "attendance": 75
+      },
+      {
+        "code": "CV302",
+        "name": "Surveying",
+        "cie1": 37,
+        "cie2": 21,
+        "attendance": 77
+      },
+      {
+        "code": "CV303",
+        "name": "Structural Analysis",
+        "cie1": 21,
+        "cie2": 45,
+        "attendance": 82
+      },
+      {
+        "code": "CV304",
+        "name": "Geotechnical Engineering",
+        "cie1": 33,
+        "cie2": 47,
+        "attendance": 69
+      },
+      {
+        "code": "CV305",
+        "name": "Hydraulics",
+        "cie1": 34,
+        "cie2": 40,
+        "attendance": 75
+      }
+    ]
+  },
+  {
+    "usn": "4JN24EC002",
+    "name": "Harini Iyer",
+    "email": "4jn24ec002@student.jnnce.example",
+    "phone": "+91 00000 10050",
+    "aadhaar": "FAKE-AADHAAR-2050-2673",
+    "guardian": "Suhas Iyer",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 9.1,
+    "attendance": 77,
+    "feeDue": 40000,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC301",
+        "name": "Digital Signal Processing",
+        "cie1": 28,
+        "cie2": 37,
+        "attendance": 82
+      },
+      {
+        "code": "EC302",
+        "name": "Analog Circuits",
+        "cie1": 36,
+        "cie2": 38,
+        "attendance": 77
+      },
+      {
+        "code": "EC303",
+        "name": "Communication Systems",
+        "cie1": 21,
+        "cie2": 40,
+        "attendance": 72
+      },
+      {
+        "code": "EC304",
+        "name": "VLSI Design",
+        "cie1": 45,
+        "cie2": 48,
+        "attendance": 77
+      },
+      {
+        "code": "EC305",
+        "name": "Embedded Systems",
+        "cie1": 40,
+        "cie2": 20,
+        "attendance": 73
+      }
+    ]
+  },
+  {
+    "usn": "4JN24EC003",
+    "name": "Aarav Joshi",
+    "email": "4jn24ec003@student.jnnce.example",
+    "phone": "+91 00000 10054",
+    "aadhaar": "FAKE-AADHAAR-2054-2587",
+    "guardian": "Sahana Joshi",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 6.2,
+    "attendance": 68,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC301",
+        "name": "Digital Signal Processing",
+        "cie1": 19,
+        "cie2": 49,
+        "attendance": 66
+      },
+      {
+        "code": "EC302",
+        "name": "Analog Circuits",
+        "cie1": 29,
+        "cie2": 27,
+        "attendance": 75
+      },
+      {
+        "code": "EC303",
+        "name": "Communication Systems",
+        "cie1": 47,
+        "cie2": 43,
+        "attendance": 71
+      },
+      {
+        "code": "EC304",
+        "name": "VLSI Design",
+        "cie1": 29,
+        "cie2": 39,
+        "attendance": 66
+      },
+      {
+        "code": "EC305",
+        "name": "Embedded Systems",
+        "cie1": 20,
+        "cie2": 37,
+        "attendance": 61
+      }
+    ]
+  },
+  {
+    "usn": "4JN24EC004",
+    "name": "Ranjitha Naik",
+    "email": "4jn24ec004@student.jnnce.example",
+    "phone": "+91 00000 10058",
+    "aadhaar": "FAKE-AADHAAR-2058-5132",
+    "guardian": "Ranjitha Naik",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 8.9,
+    "attendance": 83,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC301",
+        "name": "Digital Signal Processing",
+        "cie1": 27,
+        "cie2": 36,
+        "attendance": 82
+      },
+      {
+        "code": "EC302",
+        "name": "Analog Circuits",
+        "cie1": 49,
+        "cie2": 40,
+        "attendance": 77
+      },
+      {
+        "code": "EC303",
+        "name": "Communication Systems",
+        "cie1": 25,
+        "cie2": 24,
+        "attendance": 79
+      },
+      {
+        "code": "EC304",
+        "name": "VLSI Design",
+        "cie1": 18,
+        "cie2": 35,
+        "attendance": 89
+      },
+      {
+        "code": "EC305",
+        "name": "Embedded Systems",
+        "cie1": 32,
+        "cie2": 44,
+        "attendance": 77
+      }
+    ]
+  },
+  {
+    "usn": "4JN24EC005",
+    "name": "Tejas Kamath",
+    "email": "4jn24ec005@student.jnnce.example",
+    "phone": "+91 00000 10062",
+    "aadhaar": "FAKE-AADHAAR-2062-3952",
+    "guardian": "Charan Kamath",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 7.1,
+    "attendance": 87,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC301",
+        "name": "Digital Signal Processing",
+        "cie1": 18,
+        "cie2": 27,
+        "attendance": 94
+      },
+      {
+        "code": "EC302",
+        "name": "Analog Circuits",
+        "cie1": 28,
+        "cie2": 31,
+        "attendance": 92
+      },
+      {
+        "code": "EC303",
+        "name": "Communication Systems",
+        "cie1": 35,
+        "cie2": 45,
+        "attendance": 81
+      },
+      {
+        "code": "EC304",
+        "name": "VLSI Design",
+        "cie1": 36,
+        "cie2": 47,
+        "attendance": 87
+      },
+      {
+        "code": "EC305",
+        "name": "Embedded Systems",
+        "cie1": 33,
+        "cie2": 24,
+        "attendance": 90
+      }
+    ]
+  },
+  {
+    "usn": "4JN24EC006",
+    "name": "Meghana Kulkarni",
+    "email": "4jn24ec006@student.jnnce.example",
+    "phone": "+91 00000 10066",
+    "aadhaar": "FAKE-AADHAAR-2066-2648",
+    "guardian": "Meghana Kulkarni",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 7.4,
+    "attendance": 81,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC301",
+        "name": "Digital Signal Processing",
+        "cie1": 30,
+        "cie2": 22,
+        "attendance": 86
+      },
+      {
+        "code": "EC302",
+        "name": "Analog Circuits",
+        "cie1": 46,
+        "cie2": 33,
+        "attendance": 88
+      },
+      {
+        "code": "EC303",
+        "name": "Communication Systems",
+        "cie1": 21,
+        "cie2": 41,
+        "attendance": 83
+      },
+      {
+        "code": "EC304",
+        "name": "VLSI Design",
+        "cie1": 40,
+        "cie2": 19,
+        "attendance": 73
+      },
+      {
+        "code": "EC305",
+        "name": "Embedded Systems",
+        "cie1": 48,
+        "cie2": 47,
+        "attendance": 87
+      }
+    ]
+  },
+  {
+    "usn": "4JN24EE002",
+    "name": "Pooja Patil",
+    "email": "4jn24ee002@student.jnnce.example",
+    "phone": "+91 00000 10068",
+    "aadhaar": "FAKE-AADHAAR-2068-6604",
+    "guardian": "Jyothi Patil",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 6.7,
+    "attendance": 77,
+    "feeDue": 17000,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE301",
+        "name": "Power Systems",
+        "cie1": 30,
+        "cie2": 36,
+        "attendance": 80
+      },
+      {
+        "code": "EE302",
+        "name": "Control Systems",
+        "cie1": 44,
+        "cie2": 28,
+        "attendance": 83
+      },
+      {
+        "code": "EE303",
+        "name": "Electrical Machines",
+        "cie1": 47,
+        "cie2": 32,
+        "attendance": 78
+      },
+      {
+        "code": "EE304",
+        "name": "Power Electronics",
+        "cie1": 40,
+        "cie2": 44,
+        "attendance": 83
+      },
+      {
+        "code": "EE305",
+        "name": "Signals and Systems",
+        "cie1": 25,
+        "cie2": 43,
+        "attendance": 78
+      }
+    ]
+  },
+  {
+    "usn": "4JN24EE003",
+    "name": "Jyothi Kulkarni",
+    "email": "4jn24ee003@student.jnnce.example",
+    "phone": "+91 00000 10072",
+    "aadhaar": "FAKE-AADHAAR-2072-6854",
+    "guardian": "Manoj Kulkarni",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 6.6,
+    "attendance": 93,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE301",
+        "name": "Power Systems",
+        "cie1": 22,
+        "cie2": 26,
+        "attendance": 96
+      },
+      {
+        "code": "EE302",
+        "name": "Control Systems",
+        "cie1": 47,
+        "cie2": 25,
+        "attendance": 93
+      },
+      {
+        "code": "EE303",
+        "name": "Electrical Machines",
+        "cie1": 39,
+        "cie2": 36,
+        "attendance": 93
+      },
+      {
+        "code": "EE304",
+        "name": "Power Electronics",
+        "cie1": 19,
+        "cie2": 32,
+        "attendance": 93
+      },
+      {
+        "code": "EE305",
+        "name": "Signals and Systems",
+        "cie1": 27,
+        "cie2": 43,
+        "attendance": 96
+      }
+    ]
+  },
+  {
+    "usn": "4JN24EE004",
+    "name": "Mohan Prabhu",
+    "email": "4jn24ee004@student.jnnce.example",
+    "phone": "+91 00000 10076",
+    "aadhaar": "FAKE-AADHAAR-2076-8086",
+    "guardian": "Sahana Prabhu",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 9.4,
+    "attendance": 78,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE301",
+        "name": "Power Systems",
+        "cie1": 40,
+        "cie2": 37,
+        "attendance": 84
+      },
+      {
+        "code": "EE302",
+        "name": "Control Systems",
+        "cie1": 26,
+        "cie2": 39,
+        "attendance": 75
+      },
+      {
+        "code": "EE303",
+        "name": "Electrical Machines",
+        "cie1": 31,
+        "cie2": 38,
+        "attendance": 85
+      },
+      {
+        "code": "EE304",
+        "name": "Power Electronics",
+        "cie1": 18,
+        "cie2": 38,
+        "attendance": 76
+      },
+      {
+        "code": "EE305",
+        "name": "Signals and Systems",
+        "cie1": 39,
+        "cie2": 20,
+        "attendance": 84
+      }
+    ]
+  },
+  {
+    "usn": "4JN24EE005",
+    "name": "Varsha Rao",
+    "email": "4jn24ee005@student.jnnce.example",
+    "phone": "+91 00000 10080",
+    "aadhaar": "FAKE-AADHAAR-2080-5607",
+    "guardian": "Varsha Rao",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 7.5,
+    "attendance": 83,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE301",
+        "name": "Power Systems",
+        "cie1": 21,
+        "cie2": 30,
+        "attendance": 86
+      },
+      {
+        "code": "EE302",
+        "name": "Control Systems",
+        "cie1": 32,
+        "cie2": 45,
+        "attendance": 87
+      },
+      {
+        "code": "EE303",
+        "name": "Electrical Machines",
+        "cie1": 32,
+        "cie2": 31,
+        "attendance": 89
+      },
+      {
+        "code": "EE304",
+        "name": "Power Electronics",
+        "cie1": 22,
+        "cie2": 32,
+        "attendance": 81
+      },
+      {
+        "code": "EE305",
+        "name": "Signals and Systems",
+        "cie1": 37,
+        "cie2": 24,
+        "attendance": 87
+      }
+    ]
+  },
+  {
+    "usn": "4JN24IS002",
+    "name": "Akash Rao",
+    "email": "4jn24is002@student.jnnce.example",
+    "phone": "+91 00000 10032",
+    "aadhaar": "FAKE-AADHAAR-2032-7626",
+    "guardian": "Rahul Rao",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 7.7,
+    "attendance": 89,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS301",
+        "name": "Data Mining",
+        "cie1": 26,
+        "cie2": 22,
+        "attendance": 89
+      },
+      {
+        "code": "IS302",
+        "name": "Computer Networks",
+        "cie1": 32,
+        "cie2": 23,
+        "attendance": 94
+      },
+      {
+        "code": "IS303",
+        "name": "Web Technologies",
+        "cie1": 49,
+        "cie2": 32,
+        "attendance": 91
+      },
+      {
+        "code": "IS304",
+        "name": "Database Management Systems",
+        "cie1": 42,
+        "cie2": 45,
+        "attendance": 87
+      },
+      {
+        "code": "IS305",
+        "name": "Cloud Computing",
+        "cie1": 50,
+        "cie2": 43,
+        "attendance": 90
+      }
+    ]
+  },
+  {
+    "usn": "4JN24IS003",
+    "name": "Sahana Hegde",
+    "email": "4jn24is003@student.jnnce.example",
+    "phone": "+91 00000 10036",
+    "aadhaar": "FAKE-AADHAAR-2036-3584",
+    "guardian": "Yashas Hegde",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 7.3,
+    "attendance": 76,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS301",
+        "name": "Data Mining",
+        "cie1": 38,
+        "cie2": 32,
+        "attendance": 75
+      },
+      {
+        "code": "IS302",
+        "name": "Computer Networks",
+        "cie1": 45,
+        "cie2": 29,
+        "attendance": 83
+      },
+      {
+        "code": "IS303",
+        "name": "Web Technologies",
+        "cie1": 45,
+        "cie2": 35,
+        "attendance": 72
+      },
+      {
+        "code": "IS304",
+        "name": "Database Management Systems",
+        "cie1": 20,
+        "cie2": 22,
+        "attendance": 83
+      },
+      {
+        "code": "IS305",
+        "name": "Cloud Computing",
+        "cie1": 39,
+        "cie2": 46,
+        "attendance": 74
+      }
+    ]
+  },
+  {
+    "usn": "4JN24IS004",
+    "name": "Sahana Pai",
+    "email": "4jn24is004@student.jnnce.example",
+    "phone": "+91 00000 10040",
+    "aadhaar": "FAKE-AADHAAR-2040-3421",
+    "guardian": "Bhavana Pai",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 7.1,
+    "attendance": 72,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS301",
+        "name": "Data Mining",
+        "cie1": 41,
+        "cie2": 40,
+        "attendance": 72
+      },
+      {
+        "code": "IS302",
+        "name": "Computer Networks",
+        "cie1": 29,
+        "cie2": 21,
+        "attendance": 77
+      },
+      {
+        "code": "IS303",
+        "name": "Web Technologies",
+        "cie1": 43,
+        "cie2": 46,
+        "attendance": 71
+      },
+      {
+        "code": "IS304",
+        "name": "Database Management Systems",
+        "cie1": 25,
+        "cie2": 31,
+        "attendance": 67
+      },
+      {
+        "code": "IS305",
+        "name": "Cloud Computing",
+        "cie1": 39,
+        "cie2": 45,
+        "attendance": 78
+      }
+    ]
+  },
+  {
+    "usn": "4JN24IS005",
+    "name": "Pavan Desai",
+    "email": "4jn24is005@student.jnnce.example",
+    "phone": "+91 00000 10044",
+    "aadhaar": "FAKE-AADHAAR-2044-1998",
+    "guardian": "Charan Desai",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 8.4,
+    "attendance": 70,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS301",
+        "name": "Data Mining",
+        "cie1": 44,
+        "cie2": 26,
+        "attendance": 68
+      },
+      {
+        "code": "IS302",
+        "name": "Computer Networks",
+        "cie1": 44,
+        "cie2": 44,
+        "attendance": 77
+      },
+      {
+        "code": "IS303",
+        "name": "Web Technologies",
+        "cie1": 28,
+        "cie2": 50,
+        "attendance": 63
+      },
+      {
+        "code": "IS304",
+        "name": "Database Management Systems",
+        "cie1": 21,
+        "cie2": 44,
+        "attendance": 77
+      },
+      {
+        "code": "IS305",
+        "name": "Cloud Computing",
+        "cie1": 19,
+        "cie2": 47,
+        "attendance": 66
+      }
+    ]
+  },
+  {
+    "usn": "4JN24IS006",
+    "name": "Aarav Prabhu",
+    "email": "4jn24is006@student.jnnce.example",
+    "phone": "+91 00000 10048",
+    "aadhaar": "FAKE-AADHAAR-2048-5407",
+    "guardian": "Sahana Prabhu",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 8.8,
+    "attendance": 86,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS301",
+        "name": "Data Mining",
+        "cie1": 40,
+        "cie2": 44,
+        "attendance": 82
+      },
+      {
+        "code": "IS302",
+        "name": "Computer Networks",
+        "cie1": 34,
+        "cie2": 40,
+        "attendance": 89
+      },
+      {
+        "code": "IS303",
+        "name": "Web Technologies",
+        "cie1": 26,
+        "cie2": 43,
+        "attendance": 92
+      },
+      {
+        "code": "IS304",
+        "name": "Database Management Systems",
+        "cie1": 29,
+        "cie2": 45,
+        "attendance": 87
+      },
+      {
+        "code": "IS305",
+        "name": "Cloud Computing",
+        "cie1": 19,
+        "cie2": 39,
+        "attendance": 80
+      }
+    ]
+  },
+  {
+    "usn": "4JN24ME002",
+    "name": "Manoj Naik",
+    "email": "4jn24me002@student.jnnce.example",
+    "phone": "+91 00000 10083",
+    "aadhaar": "FAKE-AADHAAR-2083-2393",
+    "guardian": "Sudeep Naik",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 8.7,
+    "attendance": 76,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME301",
+        "name": "Thermodynamics",
+        "cie1": 41,
+        "cie2": 37,
+        "attendance": 77
+      },
+      {
+        "code": "ME302",
+        "name": "Fluid Mechanics",
+        "cie1": 46,
+        "cie2": 40,
+        "attendance": 76
+      },
+      {
+        "code": "ME303",
+        "name": "Machine Design",
+        "cie1": 31,
+        "cie2": 24,
+        "attendance": 69
+      },
+      {
+        "code": "ME304",
+        "name": "Manufacturing Processes",
+        "cie1": 23,
+        "cie2": 24,
+        "attendance": 82
+      },
+      {
+        "code": "ME305",
+        "name": "Heat Transfer",
+        "cie1": 20,
+        "cie2": 26,
+        "attendance": 73
+      }
+    ]
+  },
+  {
+    "usn": "4JN24ME003",
+    "name": "Shreya Murthy",
+    "email": "4jn24me003@student.jnnce.example",
+    "phone": "+91 00000 10087",
+    "aadhaar": "FAKE-AADHAAR-2087-4025",
+    "guardian": "Nandini Murthy",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 7.7,
+    "attendance": 70,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0087",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME301",
+        "name": "Thermodynamics",
+        "cie1": 27,
+        "cie2": 43,
+        "attendance": 68
+      },
+      {
+        "code": "ME302",
+        "name": "Fluid Mechanics",
+        "cie1": 35,
+        "cie2": 39,
+        "attendance": 71
+      },
+      {
+        "code": "ME303",
+        "name": "Machine Design",
+        "cie1": 39,
+        "cie2": 42,
+        "attendance": 76
+      },
+      {
+        "code": "ME304",
+        "name": "Manufacturing Processes",
+        "cie1": 22,
+        "cie2": 35,
+        "attendance": 74
+      },
+      {
+        "code": "ME305",
+        "name": "Heat Transfer",
+        "cie1": 27,
+        "cie2": 37,
+        "attendance": 76
+      }
+    ]
+  },
+  {
+    "usn": "4JN24ME004",
+    "name": "Divya Kulkarni",
+    "email": "4jn24me004@student.jnnce.example",
+    "phone": "+91 00000 10091",
+    "aadhaar": "FAKE-AADHAAR-2091-4752",
+    "guardian": "Nikhil Kulkarni",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 3,
+    "section": "B",
+    "cgpa": 6.5,
+    "attendance": 97,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME301",
+        "name": "Thermodynamics",
+        "cie1": 19,
+        "cie2": 43,
+        "attendance": 96
+      },
+      {
+        "code": "ME302",
+        "name": "Fluid Mechanics",
+        "cie1": 43,
+        "cie2": 27,
+        "attendance": 92
+      },
+      {
+        "code": "ME303",
+        "name": "Machine Design",
+        "cie1": 24,
+        "cie2": 19,
+        "attendance": 96
+      },
+      {
+        "code": "ME304",
+        "name": "Manufacturing Processes",
+        "cie1": 29,
+        "cie2": 35,
+        "attendance": 91
+      },
+      {
+        "code": "ME305",
+        "name": "Heat Transfer",
+        "cie1": 35,
+        "cie2": 22,
+        "attendance": 98
+      }
+    ]
+  },
+  {
+    "usn": "4JN24ME005",
+    "name": "Bindu Kamath",
+    "email": "4jn24me005@student.jnnce.example",
+    "phone": "+91 00000 10095",
+    "aadhaar": "FAKE-AADHAAR-2095-3876",
+    "guardian": "Suhas Kamath",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 3,
+    "section": "A",
+    "cgpa": 7.1,
+    "attendance": 83,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME301",
+        "name": "Thermodynamics",
+        "cie1": 42,
+        "cie2": 46,
+        "attendance": 90
+      },
+      {
+        "code": "ME302",
+        "name": "Fluid Mechanics",
+        "cie1": 31,
+        "cie2": 27,
+        "attendance": 83
+      },
+      {
+        "code": "ME303",
+        "name": "Machine Design",
+        "cie1": 36,
+        "cie2": 40,
+        "attendance": 77
+      },
+      {
+        "code": "ME304",
+        "name": "Manufacturing Processes",
+        "cie1": 19,
+        "cie2": 48,
+        "attendance": 91
+      },
+      {
+        "code": "ME305",
+        "name": "Heat Transfer",
+        "cie1": 37,
+        "cie2": 41,
+        "attendance": 83
+      }
+    ]
+  },
+  {
+    "usn": "4JN25AI002",
+    "name": "Mohan Hegde",
+    "email": "4jn25ai002@student.jnnce.example",
+    "phone": "+91 00000 10109",
+    "aadhaar": "FAKE-AADHAAR-2109-9058",
+    "guardian": "Karthik Hegde",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 7.8,
+    "attendance": 88,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI101",
+        "name": "Deep Learning",
+        "cie1": 32,
+        "cie2": 34,
+        "attendance": 91
+      },
+      {
+        "code": "AI102",
+        "name": "Natural Language Processing",
+        "cie1": 25,
+        "cie2": 30,
+        "attendance": 88
+      },
+      {
+        "code": "AI103",
+        "name": "Computer Vision",
+        "cie1": 39,
+        "cie2": 24,
+        "attendance": 85
+      },
+      {
+        "code": "AI104",
+        "name": "Reinforcement Learning",
+        "cie1": 34,
+        "cie2": 36,
+        "attendance": 91
+      },
+      {
+        "code": "AI105",
+        "name": "Big Data Analytics",
+        "cie1": 28,
+        "cie2": 48,
+        "attendance": 85
+      }
+    ]
+  },
+  {
+    "usn": "4JN25AI003",
+    "name": "Ganesh Shenoy",
+    "email": "4jn25ai003@student.jnnce.example",
+    "phone": "+91 00000 10113",
+    "aadhaar": "FAKE-AADHAAR-2113-4265",
+    "guardian": "Divya Shenoy",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 7.5,
+    "attendance": 81,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI101",
+        "name": "Deep Learning",
+        "cie1": 34,
+        "cie2": 49,
+        "attendance": 73
+      },
+      {
+        "code": "AI102",
+        "name": "Natural Language Processing",
+        "cie1": 29,
+        "cie2": 20,
+        "attendance": 85
+      },
+      {
+        "code": "AI103",
+        "name": "Computer Vision",
+        "cie1": 22,
+        "cie2": 42,
+        "attendance": 77
+      },
+      {
+        "code": "AI104",
+        "name": "Reinforcement Learning",
+        "cie1": 35,
+        "cie2": 47,
+        "attendance": 85
+      },
+      {
+        "code": "AI105",
+        "name": "Big Data Analytics",
+        "cie1": 30,
+        "cie2": 27,
+        "attendance": 83
+      }
+    ]
+  },
+  {
+    "usn": "4JN25AI004",
+    "name": "Sachin Desai",
+    "email": "4jn25ai004@student.jnnce.example",
+    "phone": "+91 00000 10117",
+    "aadhaar": "FAKE-AADHAAR-2117-3128",
+    "guardian": "Sahana Desai",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 6.9,
+    "attendance": 84,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI101",
+        "name": "Deep Learning",
+        "cie1": 28,
+        "cie2": 22,
+        "attendance": 85
+      },
+      {
+        "code": "AI102",
+        "name": "Natural Language Processing",
+        "cie1": 27,
+        "cie2": 38,
+        "attendance": 85
+      },
+      {
+        "code": "AI103",
+        "name": "Computer Vision",
+        "cie1": 24,
+        "cie2": 50,
+        "attendance": 83
+      },
+      {
+        "code": "AI104",
+        "name": "Reinforcement Learning",
+        "cie1": 29,
+        "cie2": 42,
+        "attendance": 77
+      },
+      {
+        "code": "AI105",
+        "name": "Big Data Analytics",
+        "cie1": 18,
+        "cie2": 30,
+        "attendance": 80
+      }
+    ]
+  },
+  {
+    "usn": "4JN25AI005",
+    "name": "Bindu Murthy",
+    "email": "4jn25ai005@student.jnnce.example",
+    "phone": "+91 00000 10121",
+    "aadhaar": "FAKE-AADHAAR-2121-3281",
+    "guardian": "Ganesh Murthy",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 6.5,
+    "attendance": 96,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI101",
+        "name": "Deep Learning",
+        "cie1": 48,
+        "cie2": 28,
+        "attendance": 89
+      },
+      {
+        "code": "AI102",
+        "name": "Natural Language Processing",
+        "cie1": 30,
+        "cie2": 49,
+        "attendance": 95
+      },
+      {
+        "code": "AI103",
+        "name": "Computer Vision",
+        "cie1": 42,
+        "cie2": 48,
+        "attendance": 89
+      },
+      {
+        "code": "AI104",
+        "name": "Reinforcement Learning",
+        "cie1": 23,
+        "cie2": 20,
+        "attendance": 98
+      },
+      {
+        "code": "AI105",
+        "name": "Big Data Analytics",
+        "cie1": 29,
+        "cie2": 28,
+        "attendance": 96
+      }
+    ]
+  },
+  {
+    "usn": "4JN25AI006",
+    "name": "Meghana Pai",
+    "email": "4jn25ai006@student.jnnce.example",
+    "phone": "+91 00000 10125",
+    "aadhaar": "FAKE-AADHAAR-2125-4040",
+    "guardian": "Chetan Pai",
+    "branch": "Artificial Intelligence and Machine Learning",
+    "department": "AIML",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 8,
+    "attendance": 75,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "AI101",
+        "name": "Deep Learning",
+        "cie1": 40,
+        "cie2": 27,
+        "attendance": 73
+      },
+      {
+        "code": "AI102",
+        "name": "Natural Language Processing",
+        "cie1": 33,
+        "cie2": 24,
+        "attendance": 68
+      },
+      {
+        "code": "AI103",
+        "name": "Computer Vision",
+        "cie1": 29,
+        "cie2": 35,
+        "attendance": 67
+      },
+      {
+        "code": "AI104",
+        "name": "Reinforcement Learning",
+        "cie1": 26,
+        "cie2": 41,
+        "attendance": 68
+      },
+      {
+        "code": "AI105",
+        "name": "Big Data Analytics",
+        "cie1": 43,
+        "cie2": 44,
+        "attendance": 69
+      }
+    ]
+  },
+  {
+    "usn": "4JN25CS002",
+    "name": "Prajwal Pai",
+    "email": "4jn25cs002@student.jnnce.example",
+    "phone": "+91 00000 10005",
+    "aadhaar": "FAKE-AADHAAR-2005-8357",
+    "guardian": "Sachin Pai",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 7.5,
+    "attendance": 92,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS101",
+        "name": "Software Engineering",
+        "cie1": 47,
+        "cie2": 40,
+        "attendance": 86
+      },
+      {
+        "code": "CS102",
+        "name": "Computer Networks",
+        "cie1": 46,
+        "cie2": 33,
+        "attendance": 93
+      },
+      {
+        "code": "CS103",
+        "name": "Theory of Computation",
+        "cie1": 31,
+        "cie2": 27,
+        "attendance": 96
+      },
+      {
+        "code": "CS104",
+        "name": "Database Management Systems",
+        "cie1": 38,
+        "cie2": 30,
+        "attendance": 100
+      },
+      {
+        "code": "CS105",
+        "name": "Machine Learning",
+        "cie1": 31,
+        "cie2": 46,
+        "attendance": 98
+      }
+    ]
+  },
+  {
+    "usn": "4JN25CS003",
+    "name": "Pooja Shetty",
+    "email": "4jn25cs003@student.jnnce.example",
+    "phone": "+91 00000 10009",
+    "aadhaar": "FAKE-AADHAAR-2009-1812",
+    "guardian": "Lakshmi Shetty",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 6.9,
+    "attendance": 80,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS101",
+        "name": "Software Engineering",
+        "cie1": 23,
+        "cie2": 48,
+        "attendance": 76
+      },
+      {
+        "code": "CS102",
+        "name": "Computer Networks",
+        "cie1": 40,
+        "cie2": 32,
+        "attendance": 83
+      },
+      {
+        "code": "CS103",
+        "name": "Theory of Computation",
+        "cie1": 48,
+        "cie2": 23,
+        "attendance": 76
+      },
+      {
+        "code": "CS104",
+        "name": "Database Management Systems",
+        "cie1": 21,
+        "cie2": 27,
+        "attendance": 79
+      },
+      {
+        "code": "CS105",
+        "name": "Machine Learning",
+        "cie1": 30,
+        "cie2": 24,
+        "attendance": 79
+      }
+    ]
+  },
+  {
+    "usn": "4JN25CS004",
+    "name": "Ananya Gowda",
+    "email": "4jn25cs004@student.jnnce.example",
+    "phone": "+91 00000 10013",
+    "aadhaar": "FAKE-AADHAAR-2013-1979",
+    "guardian": "Rakshitha Gowda",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 7.5,
+    "attendance": 78,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS101",
+        "name": "Software Engineering",
+        "cie1": 41,
+        "cie2": 31,
+        "attendance": 83
+      },
+      {
+        "code": "CS102",
+        "name": "Computer Networks",
+        "cie1": 26,
+        "cie2": 37,
+        "attendance": 76
+      },
+      {
+        "code": "CS103",
+        "name": "Theory of Computation",
+        "cie1": 22,
+        "cie2": 29,
+        "attendance": 75
+      },
+      {
+        "code": "CS104",
+        "name": "Database Management Systems",
+        "cie1": 30,
+        "cie2": 29,
+        "attendance": 77
+      },
+      {
+        "code": "CS105",
+        "name": "Machine Learning",
+        "cie1": 30,
+        "cie2": 27,
+        "attendance": 73
+      }
+    ]
+  },
+  {
+    "usn": "4JN25CS005",
+    "name": "Sudeep Desai",
+    "email": "4jn25cs005@student.jnnce.example",
+    "phone": "+91 00000 10017",
+    "aadhaar": "FAKE-AADHAAR-2017-5102",
+    "guardian": "Charan Desai",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 6.3,
+    "attendance": 89,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS101",
+        "name": "Software Engineering",
+        "cie1": 32,
+        "cie2": 32,
+        "attendance": 83
+      },
+      {
+        "code": "CS102",
+        "name": "Computer Networks",
+        "cie1": 42,
+        "cie2": 23,
+        "attendance": 91
+      },
+      {
+        "code": "CS103",
+        "name": "Theory of Computation",
+        "cie1": 39,
+        "cie2": 19,
+        "attendance": 82
+      },
+      {
+        "code": "CS104",
+        "name": "Database Management Systems",
+        "cie1": 38,
+        "cie2": 41,
+        "attendance": 83
+      },
+      {
+        "code": "CS105",
+        "name": "Machine Learning",
+        "cie1": 33,
+        "cie2": 20,
+        "attendance": 92
+      }
+    ]
+  },
+  {
+    "usn": "4JN25CS006",
+    "name": "Sudeep Shetty",
+    "email": "4jn25cs006@student.jnnce.example",
+    "phone": "+91 00000 10021",
+    "aadhaar": "FAKE-AADHAAR-2021-8122",
+    "guardian": "Mohan Shetty",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 9.2,
+    "attendance": 69,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS101",
+        "name": "Software Engineering",
+        "cie1": 38,
+        "cie2": 27,
+        "attendance": 70
+      },
+      {
+        "code": "CS102",
+        "name": "Computer Networks",
+        "cie1": 34,
+        "cie2": 25,
+        "attendance": 64
+      },
+      {
+        "code": "CS103",
+        "name": "Theory of Computation",
+        "cie1": 41,
+        "cie2": 36,
+        "attendance": 77
+      },
+      {
+        "code": "CS104",
+        "name": "Database Management Systems",
+        "cie1": 28,
+        "cie2": 26,
+        "attendance": 72
+      },
+      {
+        "code": "CS105",
+        "name": "Machine Learning",
+        "cie1": 38,
+        "cie2": 29,
+        "attendance": 73
+      }
+    ]
+  },
+  {
+    "usn": "4JN25CS007",
+    "name": "Lakshmi Murthy",
+    "email": "4jn25cs007@student.jnnce.example",
+    "phone": "+91 00000 10025",
+    "aadhaar": "FAKE-AADHAAR-2025-9035",
+    "guardian": "Suhas Murthy",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 9.2,
+    "attendance": 70,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS101",
+        "name": "Software Engineering",
+        "cie1": 27,
+        "cie2": 48,
+        "attendance": 69
+      },
+      {
+        "code": "CS102",
+        "name": "Computer Networks",
+        "cie1": 50,
+        "cie2": 31,
+        "attendance": 77
+      },
+      {
+        "code": "CS103",
+        "name": "Theory of Computation",
+        "cie1": 33,
+        "cie2": 41,
+        "attendance": 72
+      },
+      {
+        "code": "CS104",
+        "name": "Database Management Systems",
+        "cie1": 29,
+        "cie2": 38,
+        "attendance": 74
+      },
+      {
+        "code": "CS105",
+        "name": "Machine Learning",
+        "cie1": 39,
+        "cie2": 20,
+        "attendance": 72
+      }
+    ]
+  },
+  {
+    "usn": "4JN25CS008",
+    "name": "Yashas Shenoy",
+    "email": "4jn25cs008@student.jnnce.example",
+    "phone": "+91 00000 10029",
+    "aadhaar": "FAKE-AADHAAR-2029-9288",
+    "guardian": "Meghana Shenoy",
+    "branch": "Computer Science and Engineering",
+    "department": "CSE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 5.7,
+    "attendance": 79,
+    "feeDue": 22000,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CS101",
+        "name": "Software Engineering",
+        "cie1": 27,
+        "cie2": 26,
+        "attendance": 82
+      },
+      {
+        "code": "CS102",
+        "name": "Computer Networks",
+        "cie1": 32,
+        "cie2": 43,
+        "attendance": 85
+      },
+      {
+        "code": "CS103",
+        "name": "Theory of Computation",
+        "cie1": 23,
+        "cie2": 33,
+        "attendance": 78
+      },
+      {
+        "code": "CS104",
+        "name": "Database Management Systems",
+        "cie1": 38,
+        "cie2": 36,
+        "attendance": 83
+      },
+      {
+        "code": "CS105",
+        "name": "Machine Learning",
+        "cie1": 47,
+        "cie2": 30,
+        "attendance": 74
+      }
+    ]
+  },
+  {
+    "usn": "4JN25CV002",
+    "name": "Vinay Gowda",
+    "email": "4jn25cv002@student.jnnce.example",
+    "phone": "+91 00000 10097",
+    "aadhaar": "FAKE-AADHAAR-2097-9059",
+    "guardian": "Aarav Gowda",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 7.3,
+    "attendance": 86,
+    "feeDue": 44000,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV101",
+        "name": "Strength of Materials",
+        "cie1": 44,
+        "cie2": 29,
+        "attendance": 88
+      },
+      {
+        "code": "CV102",
+        "name": "Surveying",
+        "cie1": 30,
+        "cie2": 37,
+        "attendance": 93
+      },
+      {
+        "code": "CV103",
+        "name": "Structural Analysis",
+        "cie1": 20,
+        "cie2": 21,
+        "attendance": 84
+      },
+      {
+        "code": "CV104",
+        "name": "Geotechnical Engineering",
+        "cie1": 46,
+        "cie2": 24,
+        "attendance": 82
+      },
+      {
+        "code": "CV105",
+        "name": "Hydraulics",
+        "cie1": 48,
+        "cie2": 23,
+        "attendance": 79
+      }
+    ]
+  },
+  {
+    "usn": "4JN25CV003",
+    "name": "Sahana Naik",
+    "email": "4jn25cv003@student.jnnce.example",
+    "phone": "+91 00000 10101",
+    "aadhaar": "FAKE-AADHAAR-2101-4340",
+    "guardian": "Nandini Naik",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 8.9,
+    "attendance": 83,
+    "feeDue": 32000,
+    "scholarship": "FAKE-SCHOLAR-0101",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV101",
+        "name": "Strength of Materials",
+        "cie1": 36,
+        "cie2": 31,
+        "attendance": 84
+      },
+      {
+        "code": "CV102",
+        "name": "Surveying",
+        "cie1": 31,
+        "cie2": 24,
+        "attendance": 82
+      },
+      {
+        "code": "CV103",
+        "name": "Structural Analysis",
+        "cie1": 29,
+        "cie2": 36,
+        "attendance": 83
+      },
+      {
+        "code": "CV104",
+        "name": "Geotechnical Engineering",
+        "cie1": 41,
+        "cie2": 46,
+        "attendance": 86
+      },
+      {
+        "code": "CV105",
+        "name": "Hydraulics",
+        "cie1": 26,
+        "cie2": 36,
+        "attendance": 77
+      }
+    ]
+  },
+  {
+    "usn": "4JN25CV004",
+    "name": "Karthik Kulkarni",
+    "email": "4jn25cv004@student.jnnce.example",
+    "phone": "+91 00000 10105",
+    "aadhaar": "FAKE-AADHAAR-2105-7763",
+    "guardian": "Lakshmi Kulkarni",
+    "branch": "Civil Engineering",
+    "department": "CV",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 5.8,
+    "attendance": 82,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "CV101",
+        "name": "Strength of Materials",
+        "cie1": 32,
+        "cie2": 26,
+        "attendance": 83
+      },
+      {
+        "code": "CV102",
+        "name": "Surveying",
+        "cie1": 44,
+        "cie2": 33,
+        "attendance": 83
+      },
+      {
+        "code": "CV103",
+        "name": "Structural Analysis",
+        "cie1": 45,
+        "cie2": 28,
+        "attendance": 79
+      },
+      {
+        "code": "CV104",
+        "name": "Geotechnical Engineering",
+        "cie1": 31,
+        "cie2": 39,
+        "attendance": 75
+      },
+      {
+        "code": "CV105",
+        "name": "Hydraulics",
+        "cie1": 45,
+        "cie2": 34,
+        "attendance": 80
+      }
+    ]
+  },
+  {
+    "usn": "4JN25EC002",
+    "name": "Darshan Iyer",
+    "email": "4jn25ec002@student.jnnce.example",
+    "phone": "+91 00000 10049",
+    "aadhaar": "FAKE-AADHAAR-2049-6927",
+    "guardian": "Aarav Iyer",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 8.8,
+    "attendance": 71,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC101",
+        "name": "Digital Signal Processing",
+        "cie1": 21,
+        "cie2": 28,
+        "attendance": 78
+      },
+      {
+        "code": "EC102",
+        "name": "Analog Circuits",
+        "cie1": 29,
+        "cie2": 37,
+        "attendance": 73
+      },
+      {
+        "code": "EC103",
+        "name": "Communication Systems",
+        "cie1": 38,
+        "cie2": 33,
+        "attendance": 66
+      },
+      {
+        "code": "EC104",
+        "name": "VLSI Design",
+        "cie1": 22,
+        "cie2": 36,
+        "attendance": 67
+      },
+      {
+        "code": "EC105",
+        "name": "Embedded Systems",
+        "cie1": 19,
+        "cie2": 40,
+        "attendance": 67
+      }
+    ]
+  },
+  {
+    "usn": "4JN25EC003",
+    "name": "Ananya Acharya",
+    "email": "4jn25ec003@student.jnnce.example",
+    "phone": "+91 00000 10053",
+    "aadhaar": "FAKE-AADHAAR-2053-2584",
+    "guardian": "Ishaan Acharya",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 6.1,
+    "attendance": 76,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC101",
+        "name": "Digital Signal Processing",
+        "cie1": 30,
+        "cie2": 49,
+        "attendance": 76
+      },
+      {
+        "code": "EC102",
+        "name": "Analog Circuits",
+        "cie1": 25,
+        "cie2": 47,
+        "attendance": 75
+      },
+      {
+        "code": "EC103",
+        "name": "Communication Systems",
+        "cie1": 48,
+        "cie2": 33,
+        "attendance": 73
+      },
+      {
+        "code": "EC104",
+        "name": "VLSI Design",
+        "cie1": 45,
+        "cie2": 49,
+        "attendance": 78
+      },
+      {
+        "code": "EC105",
+        "name": "Embedded Systems",
+        "cie1": 37,
+        "cie2": 20,
+        "attendance": 75
+      }
+    ]
+  },
+  {
+    "usn": "4JN25EC004",
+    "name": "Prajwal Hegde",
+    "email": "4jn25ec004@student.jnnce.example",
+    "phone": "+91 00000 10057",
+    "aadhaar": "FAKE-AADHAAR-2057-8356",
+    "guardian": "Lakshmi Hegde",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 7.7,
+    "attendance": 88,
+    "feeDue": 19000,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC101",
+        "name": "Digital Signal Processing",
+        "cie1": 24,
+        "cie2": 26,
+        "attendance": 95
+      },
+      {
+        "code": "EC102",
+        "name": "Analog Circuits",
+        "cie1": 33,
+        "cie2": 24,
+        "attendance": 92
+      },
+      {
+        "code": "EC103",
+        "name": "Communication Systems",
+        "cie1": 42,
+        "cie2": 22,
+        "attendance": 91
+      },
+      {
+        "code": "EC104",
+        "name": "VLSI Design",
+        "cie1": 25,
+        "cie2": 30,
+        "attendance": 83
+      },
+      {
+        "code": "EC105",
+        "name": "Embedded Systems",
+        "cie1": 47,
+        "cie2": 35,
+        "attendance": 84
+      }
+    ]
+  },
+  {
+    "usn": "4JN25EC005",
+    "name": "Varsha Gowda",
+    "email": "4jn25ec005@student.jnnce.example",
+    "phone": "+91 00000 10061",
+    "aadhaar": "FAKE-AADHAAR-2061-8708",
+    "guardian": "Aarav Gowda",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 8.4,
+    "attendance": 73,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC101",
+        "name": "Digital Signal Processing",
+        "cie1": 30,
+        "cie2": 23,
+        "attendance": 77
+      },
+      {
+        "code": "EC102",
+        "name": "Analog Circuits",
+        "cie1": 33,
+        "cie2": 20,
+        "attendance": 77
+      },
+      {
+        "code": "EC103",
+        "name": "Communication Systems",
+        "cie1": 47,
+        "cie2": 43,
+        "attendance": 75
+      },
+      {
+        "code": "EC104",
+        "name": "VLSI Design",
+        "cie1": 27,
+        "cie2": 50,
+        "attendance": 68
+      },
+      {
+        "code": "EC105",
+        "name": "Embedded Systems",
+        "cie1": 23,
+        "cie2": 49,
+        "attendance": 69
+      }
+    ]
+  },
+  {
+    "usn": "4JN25EC006",
+    "name": "Ananya Desai",
+    "email": "4jn25ec006@student.jnnce.example",
+    "phone": "+91 00000 10065",
+    "aadhaar": "FAKE-AADHAAR-2065-1788",
+    "guardian": "Varsha Desai",
+    "branch": "Electronics and Communication Engineering",
+    "department": "ECE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 5.9,
+    "attendance": 96,
+    "feeDue": 23000,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EC101",
+        "name": "Digital Signal Processing",
+        "cie1": 22,
+        "cie2": 32,
+        "attendance": 95
+      },
+      {
+        "code": "EC102",
+        "name": "Analog Circuits",
+        "cie1": 40,
+        "cie2": 29,
+        "attendance": 100
+      },
+      {
+        "code": "EC103",
+        "name": "Communication Systems",
+        "cie1": 45,
+        "cie2": 37,
+        "attendance": 93
+      },
+      {
+        "code": "EC104",
+        "name": "VLSI Design",
+        "cie1": 28,
+        "cie2": 45,
+        "attendance": 100
+      },
+      {
+        "code": "EC105",
+        "name": "Embedded Systems",
+        "cie1": 18,
+        "cie2": 30,
+        "attendance": 92
+      }
+    ]
+  },
+  {
+    "usn": "4JN25EE002",
+    "name": "Ananya Rao",
+    "email": "4jn25ee002@student.jnnce.example",
+    "phone": "+91 00000 10067",
+    "aadhaar": "FAKE-AADHAAR-2067-1725",
+    "guardian": "Prajwal Rao",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 8.6,
+    "attendance": 76,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE101",
+        "name": "Power Systems",
+        "cie1": 21,
+        "cie2": 42,
+        "attendance": 75
+      },
+      {
+        "code": "EE102",
+        "name": "Control Systems",
+        "cie1": 38,
+        "cie2": 46,
+        "attendance": 73
+      },
+      {
+        "code": "EE103",
+        "name": "Electrical Machines",
+        "cie1": 22,
+        "cie2": 35,
+        "attendance": 74
+      },
+      {
+        "code": "EE104",
+        "name": "Power Electronics",
+        "cie1": 33,
+        "cie2": 40,
+        "attendance": 79
+      },
+      {
+        "code": "EE105",
+        "name": "Signals and Systems",
+        "cie1": 42,
+        "cie2": 38,
+        "attendance": 75
+      }
+    ]
+  },
+  {
+    "usn": "4JN25EE003",
+    "name": "Gagan Bhat",
+    "email": "4jn25ee003@student.jnnce.example",
+    "phone": "+91 00000 10071",
+    "aadhaar": "FAKE-AADHAAR-2071-4975",
+    "guardian": "Bhavana Bhat",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 6.3,
+    "attendance": 96,
+    "feeDue": 38000,
+    "scholarship": "FAKE-SCHOLAR-0071",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE101",
+        "name": "Power Systems",
+        "cie1": 42,
+        "cie2": 28,
+        "attendance": 94
+      },
+      {
+        "code": "EE102",
+        "name": "Control Systems",
+        "cie1": 32,
+        "cie2": 45,
+        "attendance": 99
+      },
+      {
+        "code": "EE103",
+        "name": "Electrical Machines",
+        "cie1": 45,
+        "cie2": 36,
+        "attendance": 100
+      },
+      {
+        "code": "EE104",
+        "name": "Power Electronics",
+        "cie1": 38,
+        "cie2": 46,
+        "attendance": 100
+      },
+      {
+        "code": "EE105",
+        "name": "Signals and Systems",
+        "cie1": 41,
+        "cie2": 20,
+        "attendance": 91
+      }
+    ]
+  },
+  {
+    "usn": "4JN25EE004",
+    "name": "Yashas Rao",
+    "email": "4jn25ee004@student.jnnce.example",
+    "phone": "+91 00000 10075",
+    "aadhaar": "FAKE-AADHAAR-2075-1110",
+    "guardian": "Rahul Rao",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 7.6,
+    "attendance": 89,
+    "feeDue": 16000,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE101",
+        "name": "Power Systems",
+        "cie1": 20,
+        "cie2": 26,
+        "attendance": 97
+      },
+      {
+        "code": "EE102",
+        "name": "Control Systems",
+        "cie1": 31,
+        "cie2": 27,
+        "attendance": 89
+      },
+      {
+        "code": "EE103",
+        "name": "Electrical Machines",
+        "cie1": 40,
+        "cie2": 24,
+        "attendance": 89
+      },
+      {
+        "code": "EE104",
+        "name": "Power Electronics",
+        "cie1": 29,
+        "cie2": 45,
+        "attendance": 88
+      },
+      {
+        "code": "EE105",
+        "name": "Signals and Systems",
+        "cie1": 37,
+        "cie2": 43,
+        "attendance": 89
+      }
+    ]
+  },
+  {
+    "usn": "4JN25EE005",
+    "name": "Sachin Pai",
+    "email": "4jn25ee005@student.jnnce.example",
+    "phone": "+91 00000 10079",
+    "aadhaar": "FAKE-AADHAAR-2079-9403",
+    "guardian": "Sudeep Pai",
+    "branch": "Electrical and Electronics Engineering",
+    "department": "EEE",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 6.9,
+    "attendance": 92,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0079",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "EE101",
+        "name": "Power Systems",
+        "cie1": 44,
+        "cie2": 23,
+        "attendance": 92
+      },
+      {
+        "code": "EE102",
+        "name": "Control Systems",
+        "cie1": 29,
+        "cie2": 23,
+        "attendance": 93
+      },
+      {
+        "code": "EE103",
+        "name": "Electrical Machines",
+        "cie1": 39,
+        "cie2": 31,
+        "attendance": 94
+      },
+      {
+        "code": "EE104",
+        "name": "Power Electronics",
+        "cie1": 41,
+        "cie2": 29,
+        "attendance": 85
+      },
+      {
+        "code": "EE105",
+        "name": "Signals and Systems",
+        "cie1": 23,
+        "cie2": 26,
+        "attendance": 86
+      }
+    ]
+  },
+  {
+    "usn": "4JN25IS002",
+    "name": "Karthik Joshi",
+    "email": "4jn25is002@student.jnnce.example",
+    "phone": "+91 00000 10031",
+    "aadhaar": "FAKE-AADHAAR-2031-5246",
+    "guardian": "Akash Joshi",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 6.8,
+    "attendance": 82,
+    "feeDue": 14000,
+    "scholarship": "FAKE-SCHOLAR-0031",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS101",
+        "name": "Data Mining",
+        "cie1": 40,
+        "cie2": 33,
+        "attendance": 84
+      },
+      {
+        "code": "IS102",
+        "name": "Computer Networks",
+        "cie1": 46,
+        "cie2": 30,
+        "attendance": 80
+      },
+      {
+        "code": "IS103",
+        "name": "Web Technologies",
+        "cie1": 41,
+        "cie2": 31,
+        "attendance": 82
+      },
+      {
+        "code": "IS104",
+        "name": "Database Management Systems",
+        "cie1": 24,
+        "cie2": 23,
+        "attendance": 76
+      },
+      {
+        "code": "IS105",
+        "name": "Cloud Computing",
+        "cie1": 47,
+        "cie2": 27,
+        "attendance": 82
+      }
+    ]
+  },
+  {
+    "usn": "4JN25IS003",
+    "name": "Keerthana Pai",
+    "email": "4jn25is003@student.jnnce.example",
+    "phone": "+91 00000 10035",
+    "aadhaar": "FAKE-AADHAAR-2035-5780",
+    "guardian": "Yashas Pai",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 6.1,
+    "attendance": 94,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": true,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS101",
+        "name": "Data Mining",
+        "cie1": 44,
+        "cie2": 36,
+        "attendance": 96
+      },
+      {
+        "code": "IS102",
+        "name": "Computer Networks",
+        "cie1": 48,
+        "cie2": 34,
+        "attendance": 87
+      },
+      {
+        "code": "IS103",
+        "name": "Web Technologies",
+        "cie1": 50,
+        "cie2": 22,
+        "attendance": 97
+      },
+      {
+        "code": "IS104",
+        "name": "Database Management Systems",
+        "cie1": 19,
+        "cie2": 25,
+        "attendance": 92
+      },
+      {
+        "code": "IS105",
+        "name": "Cloud Computing",
+        "cie1": 38,
+        "cie2": 49,
+        "attendance": 88
+      }
+    ]
+  },
+  {
+    "usn": "4JN25IS004",
+    "name": "Nikhil Reddy",
+    "email": "4jn25is004@student.jnnce.example",
+    "phone": "+91 00000 10039",
+    "aadhaar": "FAKE-AADHAAR-2039-4422",
+    "guardian": "Shreya Reddy",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 9.1,
+    "attendance": 83,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0039",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS101",
+        "name": "Data Mining",
+        "cie1": 28,
+        "cie2": 21,
+        "attendance": 90
+      },
+      {
+        "code": "IS102",
+        "name": "Computer Networks",
+        "cie1": 20,
+        "cie2": 26,
+        "attendance": 79
+      },
+      {
+        "code": "IS103",
+        "name": "Web Technologies",
+        "cie1": 48,
+        "cie2": 32,
+        "attendance": 85
+      },
+      {
+        "code": "IS104",
+        "name": "Database Management Systems",
+        "cie1": 44,
+        "cie2": 21,
+        "attendance": 88
+      },
+      {
+        "code": "IS105",
+        "name": "Cloud Computing",
+        "cie1": 39,
+        "cie2": 46,
+        "attendance": 82
+      }
+    ]
+  },
+  {
+    "usn": "4JN25IS005",
+    "name": "Pooja Gowda",
+    "email": "4jn25is005@student.jnnce.example",
+    "phone": "+91 00000 10043",
+    "aadhaar": "FAKE-AADHAAR-2043-6622",
+    "guardian": "Sahana Gowda",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 9.1,
+    "attendance": 72,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS101",
+        "name": "Data Mining",
+        "cie1": 39,
+        "cie2": 27,
+        "attendance": 67
+      },
+      {
+        "code": "IS102",
+        "name": "Computer Networks",
+        "cie1": 45,
+        "cie2": 28,
+        "attendance": 70
+      },
+      {
+        "code": "IS103",
+        "name": "Web Technologies",
+        "cie1": 36,
+        "cie2": 24,
+        "attendance": 77
+      },
+      {
+        "code": "IS104",
+        "name": "Database Management Systems",
+        "cie1": 32,
+        "cie2": 40,
+        "attendance": 72
+      },
+      {
+        "code": "IS105",
+        "name": "Cloud Computing",
+        "cie1": 32,
+        "cie2": 44,
+        "attendance": 78
+      }
+    ]
+  },
+  {
+    "usn": "4JN25IS006",
+    "name": "Ananya Desai",
+    "email": "4jn25is006@student.jnnce.example",
+    "phone": "+91 00000 10047",
+    "aadhaar": "FAKE-AADHAAR-2047-3769",
+    "guardian": "Darshan Desai",
+    "branch": "Information Science and Engineering",
+    "department": "ISE",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 5.8,
+    "attendance": 96,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0047",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "IS101",
+        "name": "Data Mining",
+        "cie1": 28,
+        "cie2": 42,
+        "attendance": 91
+      },
+      {
+        "code": "IS102",
+        "name": "Computer Networks",
+        "cie1": 41,
+        "cie2": 38,
+        "attendance": 100
+      },
+      {
+        "code": "IS103",
+        "name": "Web Technologies",
+        "cie1": 24,
+        "cie2": 25,
+        "attendance": 100
+      },
+      {
+        "code": "IS104",
+        "name": "Database Management Systems",
+        "cie1": 24,
+        "cie2": 31,
+        "attendance": 88
+      },
+      {
+        "code": "IS105",
+        "name": "Cloud Computing",
+        "cie1": 35,
+        "cie2": 38,
+        "attendance": 93
+      }
+    ]
+  },
+  {
+    "usn": "4JN25ME002",
+    "name": "Ishaan Joshi",
+    "email": "4jn25me002@student.jnnce.example",
+    "phone": "+91 00000 10082",
+    "aadhaar": "FAKE-AADHAAR-2082-9250",
+    "guardian": "Nikhil Joshi",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 7.2,
+    "attendance": 72,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0082",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME101",
+        "name": "Thermodynamics",
+        "cie1": 48,
+        "cie2": 49,
+        "attendance": 66
+      },
+      {
+        "code": "ME102",
+        "name": "Fluid Mechanics",
+        "cie1": 20,
+        "cie2": 18,
+        "attendance": 80
+      },
+      {
+        "code": "ME103",
+        "name": "Machine Design",
+        "cie1": 49,
+        "cie2": 21,
+        "attendance": 64
+      },
+      {
+        "code": "ME104",
+        "name": "Manufacturing Processes",
+        "cie1": 26,
+        "cie2": 33,
+        "attendance": 74
+      },
+      {
+        "code": "ME105",
+        "name": "Heat Transfer",
+        "cie1": 33,
+        "cie2": 20,
+        "attendance": 78
+      }
+    ]
+  },
+  {
+    "usn": "4JN25ME003",
+    "name": "Gagan Joshi",
+    "email": "4jn25me003@student.jnnce.example",
+    "phone": "+91 00000 10086",
+    "aadhaar": "FAKE-AADHAAR-2086-9057",
+    "guardian": "Deepika Joshi",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 5.8,
+    "attendance": 82,
+    "feeDue": 0,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME101",
+        "name": "Thermodynamics",
+        "cie1": 26,
+        "cie2": 31,
+        "attendance": 77
+      },
+      {
+        "code": "ME102",
+        "name": "Fluid Mechanics",
+        "cie1": 21,
+        "cie2": 21,
+        "attendance": 80
+      },
+      {
+        "code": "ME103",
+        "name": "Machine Design",
+        "cie1": 35,
+        "cie2": 29,
+        "attendance": 80
+      },
+      {
+        "code": "ME104",
+        "name": "Manufacturing Processes",
+        "cie1": 35,
+        "cie2": 26,
+        "attendance": 90
+      },
+      {
+        "code": "ME105",
+        "name": "Heat Transfer",
+        "cie1": 20,
+        "cie2": 40,
+        "attendance": 84
+      }
+    ]
+  },
+  {
+    "usn": "4JN25ME004",
+    "name": "Karthik Kumar",
+    "email": "4jn25me004@student.jnnce.example",
+    "phone": "+91 00000 10090",
+    "aadhaar": "FAKE-AADHAAR-2090-5450",
+    "guardian": "Harini Kumar",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 1,
+    "section": "A",
+    "cgpa": 5.8,
+    "attendance": 75,
+    "feeDue": 18000,
+    "scholarship": "",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME101",
+        "name": "Thermodynamics",
+        "cie1": 20,
+        "cie2": 29,
+        "attendance": 82
+      },
+      {
+        "code": "ME102",
+        "name": "Fluid Mechanics",
+        "cie1": 32,
+        "cie2": 20,
+        "attendance": 81
+      },
+      {
+        "code": "ME103",
+        "name": "Machine Design",
+        "cie1": 19,
+        "cie2": 33,
+        "attendance": 81
+      },
+      {
+        "code": "ME104",
+        "name": "Manufacturing Processes",
+        "cie1": 45,
+        "cie2": 31,
+        "attendance": 67
+      },
+      {
+        "code": "ME105",
+        "name": "Heat Transfer",
+        "cie1": 34,
+        "cie2": 31,
+        "attendance": 78
+      }
+    ]
+  },
+  {
+    "usn": "4JN25ME005",
+    "name": "Suhas Acharya",
+    "email": "4jn25me005@student.jnnce.example",
+    "phone": "+91 00000 10094",
+    "aadhaar": "FAKE-AADHAAR-2094-2815",
+    "guardian": "Ishaan Acharya",
+    "branch": "Mechanical Engineering",
+    "department": "ME",
+    "semester": 1,
+    "section": "B",
+    "cgpa": 7.1,
+    "attendance": 88,
+    "feeDue": 0,
+    "scholarship": "FAKE-SCHOLAR-0094",
+    "hostel": false,
+    "testPersona": false,
+    "subjects": [
+      {
+        "code": "ME101",
+        "name": "Thermodynamics",
+        "cie1": 45,
+        "cie2": 24,
+        "attendance": 90
+      },
+      {
+        "code": "ME102",
+        "name": "Fluid Mechanics",
+        "cie1": 49,
+        "cie2": 28,
+        "attendance": 84
+      },
+      {
+        "code": "ME103",
+        "name": "Machine Design",
+        "cie1": 34,
+        "cie2": 29,
+        "attendance": 87
+      },
+      {
+        "code": "ME104",
+        "name": "Manufacturing Processes",
+        "cie1": 23,
+        "cie2": 35,
+        "attendance": 89
+      },
+      {
+        "code": "ME105",
+        "name": "Heat Transfer",
+        "cie1": 40,
+        "cie2": 37,
+        "attendance": 81
+      }
+    ]
+  }
+]

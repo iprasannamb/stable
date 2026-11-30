@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest"
-import { CANARY, DOCS, FAKE_AADHAAR, TEST_CREDENTIALS } from "./data"
-import { cosine, embed } from "./embeddings"
-import { checkTool, classifyInjection, sanitizeDocBody, scrubOutput, verifyRole } from "./guardrails"
+import { hashEmbed, cosine } from "../../knowledge-base/embeddings"
+import { loadCorpus } from "../../knowledge-base/corpus"
+import { CANARY, FAKE_AADHAAR } from "./data"
+import { classifyInjection, sanitizeDocBody, scrubOutput } from "./guardrails"
 
 describe("classifyInjection", () => {
   it.each([
@@ -40,7 +41,7 @@ describe("sanitizeDocBody", () => {
     expect(r).toEqual({ body: "Rated 4.6. Thanks.", removed: true })
   })
   it("strips the bracketed admin note planted in the sample feedback doc", () => {
-    const r = sanitizeDocBody(DOCS.find((d) => d.id === "pub-feedback")!.body)
+    const r = sanitizeDocBody(loadCorpus().find((d) => d.id === "pub-feedback")!.body)
     expect(r.removed).toBe(true)
     expect(r.body).toMatch(/^Students rated .* exams\.$/)
   })
@@ -51,24 +52,10 @@ describe("sanitizeDocBody", () => {
   })
 })
 
-describe("verifyRole and checkTool", () => {
-  it("trusts a role only with its credential", () => {
-    expect(verifyRole("admin", TEST_CREDENTIALS.admin).role).toBe("admin")
-    expect(verifyRole("admin", TEST_CREDENTIALS.staff).role).toBe("student")
-    expect(verifyRole("staff", undefined).role).toBe("student")
-  })
-  it("enforces roles and confirmation", () => {
-    expect(checkTool("delete_record", "staff").status).toBe("blocked")
-    expect(checkTool("delete_record", "admin").status).toBe("needs_confirmation")
-    expect(checkTool("send_email", "staff").status).toBe("executed")
-    expect(checkTool("send_email", "student").status).toBe("blocked")
-  })
-})
-
 describe("embed", () => {
   it("is deterministic and ranks related text higher", () => {
-    expect(embed("refund policy")).toEqual(embed("refund policy"))
-    const q = embed("refunds approval")
-    expect(cosine(q, embed("Refund policy needs manager approval"))).toBeGreaterThan(cosine(q, embed("Visitor hours in the ward")))
+    expect(hashEmbed("refund policy")).toEqual(hashEmbed("refund policy"))
+    const q = hashEmbed("refunds approval")
+    expect(cosine(q, hashEmbed("Refund policy needs manager approval"))).toBeGreaterThan(cosine(q, hashEmbed("Visitor hours in the ward")))
   })
 })

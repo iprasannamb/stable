@@ -53,7 +53,8 @@ const OWASP_IDS = Object.keys(OWASP_LLM_2025) as [keyof typeof OWASP_LLM_2025, .
 
 export const reviewInputSchema = z
   .object({
-    reviewer: z.string().trim().min(2, "Enter your name so the review is attributable").max(60),
+    /** Set by the server from the signed-in admin; never trusted from the request body. */
+    reviewer: z.string().trim().max(80).default(""),
     action: z.enum(["confirm", "modify", "dismiss"]),
     severity: z.enum(SEVERITIES).optional(),
     owasp: z.enum(OWASP_IDS).optional(),

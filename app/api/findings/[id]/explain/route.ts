@@ -3,12 +3,15 @@ import { db } from "@/lib/db"
 import { explainFinding } from "@/lib/findings/explain"
 import { getFinding } from "@/lib/findings/service"
 import { errorResponse } from "@/lib/targets/http"
+import { adminOnly } from "@/lib/auth/dal"
 
 /**
  * Streams a plain-language explanation. The text comes from the cached platform LLM in one call (so it is
  * reproducible), then streams to the page in small chunks so long answers appear progressively.
  */
-export async function POST(_request: Request, ctx: RouteContext<"/api/findings/[id]/explain">) {
+export async function POST(request: Request, ctx: RouteContext<"/api/findings/[id]/explain">) {
+  const auth = await adminOnly(request)
+  if ("response" in auth) return auth.response
   const id = Number((await ctx.params).id)
   if (!Number.isInteger(id) || id < 1) return jsonError(400, "Finding ids are positive numbers.")
   let text: string

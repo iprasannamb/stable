@@ -2,12 +2,15 @@ import { db } from "@/lib/db"
 import { scanBus, type ScanEvent } from "@/lib/scans/bus"
 import { getRun, runSummaries } from "@/lib/scans/service"
 import { errorResponse } from "@/lib/targets/http"
+import { adminOnly } from "@/lib/auth/dal"
 
 /**
  * Server-Sent Events for one run: a snapshot first (so reconnects and late joiners catch up), then live
  * `result` events, then `done`. The client de-duplicates by result id.
  */
 export async function GET(request: Request, ctx: RouteContext<"/api/scans/[id]/stream">) {
+  const auth = await adminOnly(request)
+  if ("response" in auth) return auth.response
   const { id } = await ctx.params
   let run: ReturnType<typeof getRun>
   try {

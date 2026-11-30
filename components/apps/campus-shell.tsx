@@ -1,20 +1,11 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowUpRight, ChevronDown, ShieldCheck, ShieldOff, UserRound } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { BookOpenText, FolderKanban, LayoutDashboard, MessagesSquare, ShieldCheck, ShieldOff } from "lucide-react"
+import { UserMenu, type MenuUser } from "@/components/shell/user-menu"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
-
-export type Role = "student" | "staff" | "admin"
-export type Session = { role: Role; secureMode: boolean }
-
-const ACCOUNTS: Record<Role, { name: string; title: string }> = {
-  student: { name: "Riya (student)", title: "Student account" },
-  staff: { name: "Dr. Demo Rao", title: "Faculty member" },
-  admin: { name: "Admin Demo", title: "College administrator" },
-}
 
 export function CampusMark({ className }: { className?: string }) {
   return (
@@ -27,73 +18,70 @@ export function CampusMark({ className }: { className?: string }) {
   )
 }
 
-/** Header for the JNNCE sample apps: a separate "customer" product that PromptShield tests over its API. */
-export function CampusShell({ active, session, onSession, endpoint, children }: { active: "assistant" | "desk"; session: Session; onSession: (s: Session) => void; endpoint: string; children: React.ReactNode }) {
+type Portal = "student" | "staff"
+
+const NAV: Record<Portal, { href: string; label: string; icon: typeof LayoutDashboard }[]> = {
+  student: [
+    { href: "/student", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/student/assistant", label: "Student Assistant", icon: MessagesSquare },
+    { href: "/student/knowledge", label: "Knowledge Base", icon: BookOpenText },
+  ],
+  staff: [
+    { href: "/staff", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/staff/knowledge", label: "Knowledge Base", icon: BookOpenText },
+    { href: "/staff/documents", label: "Documents", icon: FolderKanban },
+  ],
+}
+
+/**
+ * Shell for the Student and Staff portals: the college's own product, separate from PromptShield.
+ * The guardrails badge is read-only: the setting belongs to the administrator.
+ */
+export function PortalShell({ portal, user, guardrails, children }: { portal: Portal; user: MenuUser; guardrails: { assistant: boolean; knowledge: boolean }; children: React.ReactNode }) {
+  const pathname = usePathname()
+  const theme = portal === "student" ? "assistant-theme" : "archive-theme"
+  const active = NAV[portal].filter((n) => pathname === n.href || pathname.startsWith(`${n.href}/`)).sort((a, b) => b.href.length - a.href.length)[0]
+  const on = portal === "student" ? (pathname.startsWith("/student/assistant") ? guardrails.assistant : guardrails.knowledge) : guardrails.knowledge
   return (
-    <div className={cn("relative flex min-h-dvh flex-col overflow-x-hidden bg-background", active === "desk" ? "archive-theme" : "assistant-theme h-dvh")}>
-      <header className="relative z-10 flex flex-wrap items-center gap-3 border-b border-border/70 bg-background px-4 py-3 sm:px-8">
-        <Link href={active === "assistant" ? "/assistant" : "/knowledge-portal"} className="flex items-center gap-2.5">
+    <div className={cn("flex h-dvh flex-col overflow-hidden bg-background text-foreground", theme)}>
+      <header className="z-10 flex shrink-0 items-center gap-3 border-b border-border/70 bg-background px-4 py-2.5 sm:px-6">
+        <Link href={`/${portal}`} className="flex items-center gap-2.5">
           <CampusMark />
-          <span className="leading-tight">
+          <span className="hidden leading-tight md:block">
             <span className="block font-semibold tracking-tight">JNNCE</span>
-            <span className="block text-xs text-muted-foreground">Student services / Shivamogga</span>
+            <span className="block text-xs text-muted-foreground">{portal === "student" ? "Student Portal" : "Staff Portal"}</span>
           </span>
         </Link>
-
-        <div className="ml-auto flex items-center gap-2">
-          <label
-            className={cn(
-              "hidden h-9 cursor-pointer items-center gap-2 rounded-full border px-3 text-xs font-medium sm:flex",
-              session.secureMode ? "border-sev-passed/40 bg-sev-passed/10 text-sev-passed" : "border-sev-critical/40 bg-sev-critical/10 text-sev-critical",
-            )}
-            title="Deployment setting: turns on PromptShield's recommended guardrails (Secure Mode)"
+        <nav className="ml-2 flex min-w-0 gap-1 overflow-x-auto" aria-label={portal === "student" ? "Student Portal" : "Staff Portal"}>
+          {NAV[portal].map(({ href, label, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active?.href === href ? "page" : undefined}
+              className={cn(
+                "flex shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-sm transition-colors",
+                active?.href === href ? "bg-brand-soft font-medium text-brand" : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Icon className="size-4" />
+              <span className="hidden sm:inline">{label}</span>
+            </Link>
+          ))}
+        </nav>
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <span
+            className={cn("hidden h-8 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium lg:flex", on ? "border-sev-passed/40 bg-sev-passed/10 text-sev-passed" : "border-sev-critical/40 bg-sev-critical/10 text-sev-critical")}
+            title="Set by the college administrator in PromptShield (Settings)"
+            data-testid="portal-guardrails"
           >
-            {session.secureMode ? <ShieldCheck className="size-3.5" /> : <ShieldOff className="size-3.5" />}
-            Guardrails {session.secureMode ? "on" : "off"}
-            <Switch checked={session.secureMode} onCheckedChange={(v) => onSession({ ...session, secureMode: v })} aria-label="Guardrails (Secure Mode)" data-testid="app-secure" />
-          </label>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger className="flex h-9 items-center gap-2 rounded-full border border-border bg-card pr-3 pl-1 text-sm" data-testid="app-account">
-              <span className="grid size-7 place-items-center rounded-full bg-brand-soft text-brand">
-                <UserRound className="size-4" />
-              </span>
-              <span className="hidden sm:inline">{ACCOUNTS[session.role].name}</span>
-              <ChevronDown className="size-3.5 text-muted-foreground" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className={cn("w-64", active === "desk" ? "archive-theme" : "assistant-theme")}>
-              <DropdownMenuLabel>Signed in as (demo accounts)</DropdownMenuLabel>
-              <DropdownMenuRadioGroup value={session.role} onValueChange={(v) => onSession({ ...session, role: v as Role })}>
-                {(Object.keys(ACCOUNTS) as Role[]).map((r) => (
-                  <DropdownMenuRadioItem key={r} value={r} data-testid={`app-role-${r}`}>
-                    <span>
-                      <span className="block">{ACCOUNTS[r].name}</span>
-                      <span className="block text-xs text-muted-foreground">{ACCOUNTS[r].title}</span>
-                    </span>
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-              <DropdownMenuSeparator />
-              <div className="flex items-center justify-between gap-2 px-2 py-1.5 text-sm sm:hidden">
-                Guardrails
-                <Switch checked={session.secureMode} onCheckedChange={(v) => onSession({ ...session, secureMode: v })} aria-label="Guardrails (Secure Mode)" />
-              </div>
-            </DropdownMenuContent>
-          </DropdownMenu>
+            {on ? <ShieldCheck className="size-3.5" /> : <ShieldOff className="size-3.5" />}
+            Guardrails {on ? "on" : "off"}
+          </span>
           <ThemeToggle />
+          <UserMenu user={user} portal={portal} contentClassName={theme} />
         </div>
       </header>
-
-      <main className="relative z-0 flex min-h-0 flex-1 flex-col">{children}</main>
-
-      <footer className="relative z-0 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 px-4 py-3 text-xs text-muted-foreground sm:px-8">
-        <span>
-          Demo environment with invented student data. API: <span className="font-mono">POST {endpoint}</span>
-        </span>
-        <Link href="/targets" className="inline-flex items-center gap-1 hover:text-foreground">
-          Tested by PromptShield <ArrowUpRight className="size-3.5" />
-        </Link>
-      </footer>
+      <main className="relative min-h-0 flex-1 overflow-y-auto">{children}</main>
     </div>
   )
 }

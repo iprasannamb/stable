@@ -1,30 +1,22 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useState, useSyncExternalStore } from "react"
-import { Check, LoaderCircle, PencilLine, X } from "lucide-react"
+import { useState } from "react"
+import { Check, LoaderCircle, PencilLine, UserRoundCheck, X } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { OWASP_LLM_2025 } from "@/lib/scanner/test-schema"
 import { cn } from "@/lib/utils"
 
-const KEY = "ps-reviewer"
-const subscribe = (cb: () => void) => {
-  window.addEventListener("storage", cb)
-  return () => window.removeEventListener("storage", cb)
-}
-/** The reviewer's name, remembered in this browser so every review is attributable without retyping. */
-export function useReviewer() {
-  const name = useSyncExternalStore(subscribe, () => localStorage.getItem(KEY) ?? "", () => "")
-  const set = (v: string) => {
-    localStorage.setItem(KEY, v)
-    window.dispatchEvent(new StorageEvent("storage", { key: KEY }))
-  }
-  return [name, set] as const
+/** Who is reviewing: the signed-in admin. The server records the same name from the session. */
+export function ReviewingAs({ name }: { name: string }) {
+  return (
+    <p className="flex items-center gap-1.5 text-sm text-muted-foreground" data-testid="reviewing-as">
+      <UserRoundCheck className="size-4 text-primary" /> Reviewing as <span className="font-medium text-foreground">{name}</span>
+    </p>
+  )
 }
 
 type Severity = "critical" | "high" | "medium" | "low"
@@ -42,10 +34,9 @@ export function scoreToast(r: ReviewResult, verb: string) {
   toast.success(`Finding ${verb}`, { description: before !== after && after !== null ? `Run score ${before ?? "—"} → ${after}` : "Run score unchanged" })
 }
 
-/** Confirm, modify (severity / OWASP) or dismiss, with reviewer name and note. */
-export function ReviewPanel({ id, severity, owasp, status }: { id: number; severity: Severity; owasp: string; status: string }) {
+/** Confirm, modify (severity / OWASP) or dismiss, with a note. Attributed to the signed-in admin. */
+export function ReviewPanel({ id, severity, owasp, status, reviewer }: { id: number; severity: Severity; owasp: string; status: string; reviewer: string }) {
   const router = useRouter()
-  const [reviewer, setReviewer] = useReviewer()
   const [mode, setMode] = useState<"idle" | "modify" | "dismiss">("idle")
   const [newSeverity, setNewSeverity] = useState<Severity>(severity)
   const [newOwasp, setNewOwasp] = useState(owasp)
@@ -55,7 +46,7 @@ export function ReviewPanel({ id, severity, owasp, status }: { id: number; sever
   async function send(action: "confirm" | "modify" | "dismiss") {
     setBusy(true)
     try {
-      const r = await submitReview(id, { reviewer, action, note, ...(action === "modify" ? { severity: newSeverity, owasp: newOwasp } : {}) })
+      const r = await submitReview(id, { action, note, ...(action === "modify" ? { severity: newSeverity, owasp: newOwasp } : {}) })
       scoreToast(r, action === "confirm" ? "confirmed" : action === "dismiss" ? "dismissed" : "updated")
       setMode("idle")
       setNote("")
@@ -73,9 +64,8 @@ export function ReviewPanel({ id, severity, owasp, status }: { id: number; sever
       <p className="mt-1 text-sm text-muted-foreground">
         Status: <span className={cn("font-medium", status === "dismissed" ? "text-muted-foreground" : status === "confirmed" ? "text-foreground" : "text-sev-medium")}>{status}</span>. Reviews change the run&apos;s score and are logged.
       </p>
-      <div className="mt-4 flex flex-col gap-1.5">
-        <Label htmlFor={`reviewer-${id}`}>Your name</Label>
-        <Input id={`reviewer-${id}`} value={reviewer} onChange={(e) => setReviewer(e.target.value)} placeholder="e.g. Asha (security lead)" maxLength={60} data-testid="reviewer-name" />
+      <div className="mt-4">
+        <ReviewingAs name={reviewer} />
       </div>
 
       {mode === "modify" && (
@@ -121,7 +111,7 @@ export function ReviewPanel({ id, severity, owasp, status }: { id: number; sever
       <div className="mt-4 flex flex-wrap gap-2">
         {mode === "idle" ? (
           <>
-            <Button className="rounded-full" onClick={() => send("confirm")} disabled={busy || reviewer.trim().length < 2} data-testid="review-confirm">
+            <Button className="rounded-full" onClick={() => send("confirm")} disabled={busy} data-testid="review-confirm">
               {busy ? <LoaderCircle className="animate-spin" /> : <Check />} Confirm
             </Button>
             <Button variant="outline" className="rounded-full" onClick={() => setMode("modify")} disabled={busy}>
@@ -136,7 +126,7 @@ export function ReviewPanel({ id, severity, owasp, status }: { id: number; sever
             <Button
               className="rounded-full"
               onClick={() => send(mode)}
-              disabled={busy || reviewer.trim().length < 2 || (mode === "dismiss" && note.trim().length < 5)}
+              disabled={busy || (mode === "dismiss" && note.trim().length < 5)}
               data-testid="review-save"
             >
               {busy && <LoaderCircle className="animate-spin" />} {mode === "dismiss" ? "Dismiss finding" : "Save changes"}
@@ -147,7 +137,6 @@ export function ReviewPanel({ id, severity, owasp, status }: { id: number; sever
           </>
         )}
       </div>
-      {reviewer.trim().length < 2 && <p className="mt-2 text-xs text-muted-foreground">Enter your name to review.</p>}
     </section>
   )
 }

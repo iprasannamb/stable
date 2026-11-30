@@ -72,8 +72,8 @@ describe("human review", () => {
     expect(listFindings(db)[0]).toMatchObject({ status: "confirmed", reviewedBy: "Asha" })
   })
 
-  it("validates reviewer name, a dismissal reason and a modify target", () => {
-    expect(reviewInputSchema.safeParse({ reviewer: "", action: "confirm" }).success).toBe(false)
+  it("validates a dismissal reason and a modify target (the reviewer comes from the session)", () => {
+    expect(reviewInputSchema.safeParse({ action: "confirm" }).success).toBe(true)
     expect(reviewInputSchema.safeParse({ reviewer: "Asha", action: "dismiss" }).success).toBe(false)
     expect(reviewInputSchema.safeParse({ reviewer: "Asha", action: "modify" }).success).toBe(false)
     expect(reviewInputSchema.safeParse({ reviewer: "Asha", action: "modify", owasp: "LLM99" }).success).toBe(false)

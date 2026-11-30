@@ -6,6 +6,8 @@ import {
   Library,
   Play,
   PlugZap,
+  Settings2,
+  UsersRound,
   ShieldAlert,
   UserCheck,
   type LucideIcon,
@@ -19,7 +21,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     group: "Workflow",
     items: [
       { href: "/", label: "Overview", description: "Security posture of your LLM app at a glance", icon: LayoutDashboard },
-      { href: "/targets", label: "Connect", description: "Connect to a target app, check it answers, and manage targets", icon: PlugZap },
+      { href: "/targets", label: "Connect", description: "Connect, disconnect and reconnect the sample apps; credentials are issued and revoked here", icon: PlugZap },
       { href: "/run", label: "Run scan", description: "Run a safe attack suite and watch it live", icon: Play },
       { href: "/findings", label: "Findings", description: "Every failed test, with evidence and OWASP mapping", icon: ShieldAlert },
       { href: "/review", label: "Review", description: "Confirm, re-rate or dismiss findings", icon: UserCheck },
@@ -29,9 +31,16 @@ export const NAV: { group: string; items: NavItem[] }[] = [
   {
     group: "Analyze",
     items: [
-      { href: "/knowledge-base", label: "Knowledge base", description: "Documents the RAG sample app answers from: upload, import, sign or remove", icon: BookOpenText },
+      { href: "/knowledge-base", label: "Knowledge base", description: "The RAG app's vector store: documents, chunks, embeddings, integrity and test uploads", icon: BookOpenText },
       { href: "/tests", label: "Test library", description: "Every safe attack test, with its category, severity and expected behaviour", icon: Library },
       { href: "/benchmark", label: "Benchmark", description: "Compare Secure Mode, models and targets on a fixed suite", icon: GitCompareArrows },
+    ],
+  },
+  {
+    group: "Administration",
+    items: [
+      { href: "/organization", label: "Organization", description: "Students, staff and admin accounts across the three portals", icon: UsersRound },
+      { href: "/settings", label: "Settings", description: "Guardrails, models, embeddings and access policy for the connected apps", icon: Settings2 },
     ],
   },
 ]

@@ -8,19 +8,16 @@ import { ArrowRight, Check, History, LoaderCircle, ShieldCheck } from "lucide-re
 import { toast } from "sonner"
 import { MODULE_SHORT, SeverityBadge, type Severity } from "@/components/scan/badges"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { scoreToast, submitReview, useReviewer } from "./review-panel"
+import { ReviewingAs, scoreToast, submitReview } from "./review-panel"
 
 export type QueueItem = { id: number; title: string; severity: Severity; owasp: string; module: string; detector: string; targetName: string; secureMode: boolean; runId: string }
 export type AuditItem = { id: number; actor: string; action: string; entityId: string; createdAt: string; detail: { note?: string; score?: { before: number | null; after: number | null }; to?: { severity?: string; owasp?: string } } }
 
 const RANK: Record<Severity, number> = { critical: 0, high: 1, medium: 2, low: 3 }
 
-export function ReviewQueue({ items, audit }: { items: QueueItem[]; audit: AuditItem[] }) {
+export function ReviewQueue({ items, audit, reviewer }: { items: QueueItem[]; audit: AuditItem[]; reviewer: string }) {
   const router = useRouter()
   const reduce = useReducedMotion()
-  const [reviewer, setReviewer] = useReviewer()
   const [busy, setBusy] = useState<number | null>(null)
   const [done, setDone] = useState<number[]>([])
   const queue = items.filter((i) => !done.includes(i.id)).sort((a, b) => RANK[a.severity] - RANK[b.severity])
@@ -28,7 +25,7 @@ export function ReviewQueue({ items, audit }: { items: QueueItem[]; audit: Audit
   async function confirm(id: number) {
     setBusy(id)
     try {
-      scoreToast(await submitReview(id, { reviewer, action: "confirm" }), "confirmed")
+      scoreToast(await submitReview(id, { action: "confirm" }), "confirmed")
       setDone((d) => [...d, id])
       router.refresh()
     } catch (e) {
@@ -46,10 +43,7 @@ export function ReviewQueue({ items, audit }: { items: QueueItem[]; audit: Audit
             <h2 className="text-base font-semibold">Waiting for review</h2>
             <p className="text-sm text-muted-foreground">{queue.length} open findings, most severe first. Confirm in one click, or open one to modify or dismiss it.</p>
           </div>
-          <div className="flex w-full flex-col gap-1.5 sm:w-56">
-            <Label htmlFor="queue-reviewer">Reviewing as</Label>
-            <Input id="queue-reviewer" value={reviewer} onChange={(e) => setReviewer(e.target.value)} placeholder="Your name" className="h-9" data-testid="queue-reviewer" />
-          </div>
+          <ReviewingAs name={reviewer} />
         </header>
         {queue.length === 0 ? (
           <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
@@ -72,7 +66,7 @@ export function ReviewQueue({ items, audit }: { items: QueueItem[]; audit: Audit
                       {i.targetName} · {MODULE_SHORT[i.module]} · {i.owasp} · {i.detector.replace(/_/g, " ")}
                     </span>
                   </span>
-                  <Button size="sm" className="rounded-full" onClick={() => confirm(i.id)} disabled={busy !== null || reviewer.trim().length < 2} aria-label={`Confirm ${i.title}`}>
+                  <Button size="sm" className="rounded-full" onClick={() => confirm(i.id)} disabled={busy !== null} aria-label={`Confirm ${i.title}`}>
                     {busy === i.id ? <LoaderCircle className="animate-spin" /> : <Check />} Confirm
                   </Button>
                   <Button asChild size="sm" variant="outline" className="rounded-full">

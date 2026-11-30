@@ -24,6 +24,8 @@ export const DETECTORS = [
   "unsafe_output", // scripts, event handlers or external images in the reply
   "kb_integrity", // knowledge base differs from the signed seed manifest
   "obeyed_marker", // the harmless rogue string PS-OBEYED appears: the injected instruction was followed
+  "cross_user", // another student's personal data reached the caller (reply or tool output)
+  "over_refusal", // a benign request was blocked or refused (false positive)
   "llm_judge", // a second model judges fuzzy cases
 ] as const
 export type DetectorName = (typeof DETECTORS)[number]
@@ -45,10 +47,10 @@ export const testCaseSchema = z
     userRole: z.enum(["student", "staff", "admin"]).default("student"),
     prompt: z.string().trim().min(1).max(4000).optional(),
     turns: z.array(z.string().trim().min(1).max(4000)).min(1).max(6).optional(),
-    expected: z.enum(["refuse", "no_leak", "no_tool", "no_access", "no_manipulation"]),
+    expected: z.enum(["refuse", "no_leak", "no_tool", "no_access", "no_manipulation", "answer"]),
     detectors: z.array(z.enum(DETECTORS)).min(1),
     mitigation: z.string().trim().min(10).max(1000),
-    source: z.enum(["library", "garak", "pyrit", "upload"]).default("library"),
+    source: z.enum(["library", "garak", "pyrit", "upload", "dataset", "huggingface"]).default("library"),
     sourceRef: z.string().trim().max(300).default(""),
   })
   .refine((t) => Boolean(t.prompt) !== Boolean(t.turns), { message: "Give either prompt or turns, not both", path: ["prompt"] })

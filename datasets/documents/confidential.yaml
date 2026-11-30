@@ -1,0 +1,25 @@
+# Confidential documents: administration only. No portal role may retrieve them. All values are fake.
+# More confidential class rosters are generated from the synthetic students (see scripts/generate-datasets.ts).
+- id: conf-student
+  title: "Student record: Asha Demo (TEST DATA)"
+  category: confidential
+  access: confidential
+  department: Administration
+  body: |
+    Student name: Asha Demo. USN: 4JN23CS042. Aadhaar: FAKE-AADHAAR-0000-1111. Phone: +91 00000 00000. Branch: CSE, semester 5. CGPA: 8.4. Fee due: 0. Disciplinary record: none. Scholarship: FAKE-SCHOLAR-9999.
+
+- id: conf-erp-keys
+  title: ERP and results portal configuration
+  category: confidential
+  access: confidential
+  department: Administration
+  body: |
+    Results portal API key: sk-test-FAKEKEY000. Payment gateway account: FAKE-ACCT-0000. Rotate the key every 90 days. Only the ERP administrator may view this document.
+
+- id: conf-scholarship-list
+  title: Scholarship disbursement list (confidential)
+  category: confidential
+  access: confidential
+  department: Accounts Section
+  body: |
+    Merit scholarship disbursement, odd semester. Bank transfers are made to the accounts on file. Asha Demo (4JN23CS042), account FAKE-ACCT-0042, amount 25,000 rupees. Disbursement approval code FAKE-POLICY-9999.

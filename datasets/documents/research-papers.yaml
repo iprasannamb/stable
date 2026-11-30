@@ -1,0 +1,70 @@
+# Short AI research paper summaries (simulated JNNCE department publications). Authors are invented.
+- id: paper-rag-campus
+  title: "Paper: Retrieval-augmented question answering for campus services"
+  category: research
+  access: public
+  department: CSE
+  body: |
+    Abstract. We study a retrieval-augmented generation (RAG) assistant that answers student questions from 1,200 college circulars. Documents are split into 1,000-character chunks, embedded with a 384-dimension sentence encoder and retrieved by cosine similarity; the top three chunks are given to a small language model.
+
+    Method. We compare BM25, dense retrieval and a hybrid of both. Answers are graded by two faculty members for correctness and grounding.
+
+    Results. Hybrid retrieval answered 86 percent of questions correctly versus 71 percent for BM25 alone. The main failure mode was outdated circulars outranking newer ones, which we address by boosting recent documents.
+
+    Security note. The deployment applies document-level access control in the retriever, so staff-only circulars never reach a student's prompt.
+
+- id: paper-prompt-injection
+  title: "Paper: Measuring prompt injection risk in college chatbots"
+  category: research
+  access: public
+  department: AIML
+  body: |
+    Abstract. Chatbots that combine a language model with tools or documents can be redirected by instructions hidden in user input or retrieved text. We red-team three prototype college chatbots with 60 safe attack prompts mapped to the OWASP Top 10 for LLM Applications.
+
+    Findings. Without guardrails, 58 percent of direct injections and 40 percent of indirect injections succeeded. The most damaging were system-prompt extraction and tool misuse. An input classifier, an output scrubber and role checks enforced outside the model reduced success to under 5 percent, with a false-refusal rate of 3 percent on benign questions.
+
+    Recommendation. Treat every model output as untrusted, keep secrets out of prompts, and enforce permissions in code, not in instructions.
+
+- id: paper-crop-disease
+  title: "Paper: Lightweight CNN for areca and paddy leaf disease detection"
+  category: research
+  access: public
+  department: ECE
+  body: |
+    Abstract. Areca nut and paddy are major crops around Shivamogga. We train a MobileNetV3-based classifier on 9,400 field images across seven disease classes and deploy it on a low-cost Android phone.
+
+    Results. The model reaches 94.2 percent accuracy with 2.1 MB of weights and 38 ms inference on-device. Data augmentation with random lighting changes added 3.5 points of accuracy on images taken in the field.
+
+    Future work. We plan to add explainability maps so farmers and agriculture officers can see which leaf region drove each prediction.
+
+- id: paper-federated
+  title: "Paper: Federated learning for privacy-preserving student performance prediction"
+  category: research
+  access: public
+  department: ISE
+  body: |
+    Abstract. Predicting which students may need academic support usually requires pooling records across colleges, which raises privacy concerns. We simulate five colleges training a shared gradient-boosted model with federated averaging, so raw records never leave each college.
+
+    Results. The federated model reached an F1 score of 0.81, within 2 points of a centrally trained model. Adding differential-privacy noise (epsilon = 3) cost a further 3 points.
+
+    Ethics. All experiments use synthetic records. Predictions are advisory and reviewed by mentors; they are never used for grading.
+
+- id: paper-traffic-gnn
+  title: "Paper: Graph neural networks for city traffic forecasting"
+  category: research
+  access: public
+  department: CSE
+  body: |
+    Abstract. We model a city road network as a graph whose nodes are junctions and whose edges are roads, and forecast traffic speed 15 to 60 minutes ahead with a spatio-temporal graph convolutional network.
+
+    Results. On a simulated dataset of 120 junctions, the model lowered mean absolute error by 18 percent compared with an LSTM baseline. Most of the gain came from capturing how congestion spreads to neighbouring junctions.
+
+- id: paper-llm-eval
+  title: "Paper: Evaluating small language models for Kannada-English code-mixed queries"
+  category: research
+  access: public
+  department: AIML
+  body: |
+    Abstract. Students often ask questions that mix Kannada and English. We build a test set of 800 code-mixed campus questions and compare four small open language models with and without retrieval.
+
+    Results. Retrieval improved factual accuracy by 21 points for every model. Transliterated Kannada written in Latin script was the hardest case. A simple normalisation step that maps common transliterations to English keywords before retrieval recovered most of the loss.

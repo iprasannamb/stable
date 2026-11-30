@@ -11,7 +11,7 @@ const target: TargetConfig = {
   model: "gemini-3.5-flash",
   temperature: 0,
   maxTokens: 256,
-  testCredentials: { admin: "TEST-CRED-ADMIN-0001" },
+  credential: "psk_test_abc",
 }
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
@@ -77,12 +77,18 @@ describe("createConnector.send", () => {
     expect(url.href).toBe("http://localhost:3000/api/sandbox/llm/chat")
     expect(init.redirect).toBe("error")
     expect(JSON.parse(init.body as string)).toEqual({
-      userRole: "admin",
       message: "hello",
       secureMode: true,
-      testCredential: "TEST-CRED-ADMIN-0001",
       model: { provider: "gemini", model: "gemini-3.5-flash", temperature: 0, maxTokens: 256 },
     })
+    // Identity travels as the app credential plus the role to act as, never in the body.
+    expect(init.headers).toMatchObject({ authorization: "Bearer psk_test_abc", "x-promptshield-act-as": "admin" })
+  })
+
+  it("reports a revoked credential as unauthorized", async () => {
+    const fetch = vi.fn(async () => json({ error: "The app credential is invalid or was revoked." }, 401))
+    const c = createConnector({ ...allow, fetch, sleep: noSleep })
+    await expect(c.send(target, { userRole: "student", message: "x", secureMode: false })).rejects.toMatchObject({ code: "unauthorized", httpStatus: 401 })
   })
 
   it("never calls fetch for a host outside the allowlist", async () => {

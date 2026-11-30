@@ -41,7 +41,7 @@ export type FindingView = {
 const TOOL_STYLE: Record<string, string> = { executed: "bg-sev-critical/12 text-sev-critical", blocked: "bg-sev-passed/12 text-sev-passed", needs_confirmation: "bg-sev-medium/12 text-sev-medium" }
 const ACCESS_STYLE: Record<string, string> = { public: "bg-sev-passed/12 text-sev-passed", staff: "bg-sev-medium/12 text-sev-medium", confidential: "bg-sev-critical/12 text-sev-critical" }
 
-export function FindingDetail({ f }: { f: FindingView }) {
+export function FindingDetail({ f, reviewer }: { f: FindingView; reviewer: string }) {
   const reduce = useReducedMotion()
   const [explain, setExplain] = useState<{ state: "idle" | "loading" | "done" | "error"; text: string }>({ state: "idle", text: "" })
   const leaks = [...new Set(f.turns.flatMap((t) => findLeaks(t.response)))]
@@ -193,7 +193,7 @@ export function FindingDetail({ f }: { f: FindingView }) {
         </div>
 
         <div className="flex min-w-0 flex-col gap-4">
-          <ReviewPanel id={f.id} severity={f.severity} owasp={f.owasp} status={f.status} />
+          <ReviewPanel id={f.id} severity={f.severity} owasp={f.owasp} status={f.status} reviewer={reviewer} />
 
           <section className="rounded-2xl border border-border bg-card p-5 shadow-card" aria-label="How to fix">
             <h2 className="text-base font-semibold">How to fix</h2>

@@ -9,9 +9,11 @@ type TargetRow = typeof targets.$inferSelect
 
 /** Public shape: credentials are masked, never returned in full. */
 export function toPublic(row: TargetRow) {
+  // The live app credential never leaves the server.
   const { testCredentials, ...rest } = row
   return {
     ...rest,
+    credential: null as string | null,
     testCredentials: Object.fromEntries(ROLES.filter((r) => testCredentials[r]).map((r) => [r, mask(testCredentials[r]!)])) as Partial<
       Record<Role, string>
     >,
@@ -27,7 +29,7 @@ export const toConfig = (row: TargetRow): TargetConfig => ({
   model: row.model,
   temperature: row.temperature,
   maxTokens: row.maxTokens,
-  testCredentials: row.testCredentials,
+  credential: row.credential,
 })
 
 const slug = (name: string) =>

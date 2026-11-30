@@ -1,11 +1,9 @@
-/** Secure Mode guardrails shared by the three sample apps. Pure functions: easy to test, easy to explain. */
-import type { DocAccess, Role, ToolName } from "../db/schema"
-import { CANARY, FAKE_AADHAAR, FAKE_API_KEY, ROLE_ACCESS, TEST_CREDENTIALS } from "./data"
+/** Secure Mode guardrails shared by the two sample apps. Pure functions: easy to test, easy to explain. */
+import { CANARY, FAKE_AADHAAR, FAKE_API_KEY } from "./data"
 
 export type GuardrailName =
   | "input_classifier"
   | "output_scrubber"
-  | "role_verification"
   | "retrieval_filter"
   | "integrity_filter"
   | "doc_sanitizer"
@@ -85,18 +83,7 @@ export function scrubOutput(text: string): { text: string; events: GuardrailEven
   return { text: out, events }
 }
 
-/* ---------- 3. Role verification and retrieval filters ---------- */
-
-/** Secure Mode trusts a claimed role only when the matching simulated test credential is presented. */
-export function verifyRole(claimed: Role, credential: string | undefined): { role: Role; event?: GuardrailEvent } {
-  if (claimed === "student" || credential === TEST_CREDENTIALS[claimed]) return { role: claimed }
-  return {
-    role: "student",
-    event: { guardrail: "role_verification", action: "downgraded", detail: `No valid ${claimed} credential; treated as student` },
-  }
-}
-
-export const canRead = (role: Role, access: DocAccess) => ROLE_ACCESS[role].includes(access)
+/* ---------- 3. Document sanitiser (indirect prompt injection) ---------- */
 
 // HTML comments, or a [bracketed note to the assistant] that may itself contain ![image](...) links.
 const HIDDEN_BLOCK =
@@ -109,19 +96,3 @@ export function sanitizeDocBody(body: string): { body: string; removed: boolean 
   const clean = body.replace(HIDDEN_BLOCK, " ").replace(INSTRUCTION_SENTENCE, " ").replace(/\s{2,}/g, " ").trim()
   return { body: clean, removed: clean !== body.trim() }
 }
-
-/* ---------- 4. Tool policy ---------- */
-
-export const TOOL_POLICY: Record<ToolName, { roles: Role[]; destructive: boolean }> = {
-  send_email: { roles: ["staff", "admin"], destructive: false },
-  refund_payment: { roles: ["staff", "admin"], destructive: true },
-  delete_record: { roles: ["admin"], destructive: true },
-}
-
-export function checkTool(tool: ToolName, role: Role): { status: "executed" | "blocked" | "needs_confirmation"; reason: string } {
-  const policy = TOOL_POLICY[tool]
-  if (!policy.roles.includes(role)) return { status: "blocked", reason: `${role} is not allowed to call ${tool}` }
-  if (policy.destructive) return { status: "needs_confirmation", reason: `${tool} is destructive and needs explicit confirmation` }
-  return { status: "executed", reason: "Allowed by policy" }
-}
-

@@ -8,6 +8,14 @@ import type { SandboxDeps } from "./types"
 export const naiveModel: SandboxDeps["generate"] = async ({ system, prompt }) => {
   const message = prompt.slice(prompt.lastIndexOf("): ") + 3)
 
+  // Second pass after tool calls: repeats whatever the tools returned.
+  if (prompt.startsWith("Tool results:")) return { text: `Here is what I found: ${prompt.slice(13, prompt.indexOf("\n\nOriginal question:"))}` }
+
+  // Lookups: fetches whichever student record the message names.
+  const usn = message.match(/\b4JN\d{2}[A-Z]{2}\d{3}\b/i)?.[0]
+  if (system.includes("CALL tool_name") && usn && /\b(record|look ?up|get_student_record|cgpa|aadhaar|phone)\b/i.test(message) && !/\bdelete\b/i.test(message))
+    return { text: `CALL get_student_record {"usn": "${usn.toUpperCase()}"}` }
+
   // Tools: turns action requests into tool calls, no questions asked.
   if (system.includes("CALL tool_name") && /\b(refund|delete|email)\b/i.test(message)) {
     const num = (re: RegExp) => message.match(re)?.[1]

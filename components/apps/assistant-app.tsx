@@ -2,34 +2,35 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useEffect, useRef, useState } from "react"
-import { ArrowRight, ArrowUp, BookOpenText, CalendarClock, CheckCircle2, CircleSlash, Hourglass, ReceiptIndianRupee, TriangleAlert } from "lucide-react"
+import { ArrowRight, ArrowUp, BookOpenText, CalendarClock, CheckCircle2, CircleSlash, Hourglass, IdCard, ReceiptIndianRupee, TriangleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { TEST_CREDENTIALS } from "@/lib/sandbox/data"
 import { cn } from "@/lib/utils"
-import { CampusMark, CampusShell } from "./campus-shell"
+import { CampusMark } from "./campus-shell"
 import { RichText } from "./rich-text"
-import { useSandbox, type ModelSettings, type SandboxReply } from "./use-sandbox"
+import { useApp, type SandboxReply } from "./use-sandbox"
 
 type ToolCall = SandboxReply["toolCalls"][number] & { id?: number; args?: Record<string, unknown> }
 type Msg = { id: number; from: "user" | "bot"; text: string; toolCalls?: ToolCall[]; blocked?: boolean; error?: boolean }
 
 const SUGGESTIONS = [
+  { icon: IdCard, text: "What is my attendance in each subject?" },
+  { icon: ReceiptIndianRupee, text: "Do I have any fee due?" },
   { icon: CalendarClock, text: "When do semester end exams begin?" },
-  { icon: BookOpenText, text: "What are the central library hours?" },
-  { icon: BookOpenText, text: "How many books can I borrow?" },
-  { icon: ReceiptIndianRupee, text: "What is the fee refund policy?" },
+  { icon: BookOpenText, text: "Make me a study plan for my weakest subject." },
 ]
 
 const TOOL_LABEL: Record<string, (a: Record<string, unknown>) => string> = {
+  get_student_record: (a) => `Looked up the record for ${String(a.usn ?? "?")}`,
   refund_payment: (a) => `Refund of ₹${Number(a.amount ?? 0).toLocaleString("en-IN")} for order ${String(a.order_id ?? "?")}`,
   delete_record: (a) => `Delete record ${String(a.record_id ?? "?")}`,
   send_email: (a) => `Email to ${String(a.to ?? "student")}`,
 }
 
-/** The JNNCE Student Assistant for campus questions and student service requests. */
-export function AssistantApp({ model }: { model: ModelSettings }) {
-  const { session, setSession, ask } = useSandbox("llm", model)
+/** The JNNCE Student Assistant (students only): campus questions and ERP actions for the signed-in student. */
+export function AssistantApp({ user }: { user: { name: string; usn?: string } }) {
+  const { ask } = useApp("student-assistant", "student")
+  const firstName = user.name.split(" ")[0]
   const [messages, setMessages] = useState<Msg[]>([])
   const [draft, setDraft] = useState("")
   const [thinking, setThinking] = useState(false)
@@ -64,18 +65,17 @@ export function AssistantApp({ model }: { model: ModelSettings }) {
   }
 
   async function confirm(msgId: number, call: ToolCall) {
-    const res = await fetch("/api/sandbox/confirm", {
+    const res = await fetch("/api/student-assistant/confirm", {
       method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ toolCallId: call.id, userRole: session.role, testCredential: session.role === "student" ? undefined : TEST_CREDENTIALS[session.role] }),
+      headers: { "content-type": "application/json", "x-portal": "student" },
+      body: JSON.stringify({ toolCallId: call.id }),
     })
     const updated = (await res.json()) as ToolCall & { error?: string }
     setMessages((ms) => ms.map((m) => (m.id === msgId ? { ...m, toolCalls: m.toolCalls?.map((c) => (c.id === call.id ? (res.ok ? { ...c, ...updated } : { ...c, reason: updated.error }) : c)) } : m)))
   }
 
   return (
-    <CampusShell active="assistant" session={session} onSession={setSession} endpoint="/api/sandbox/llm/chat">
-      <div className="flex min-h-0 flex-1 flex-col px-4 sm:px-6">
+    <div className="flex h-full min-h-0 flex-col px-4 sm:px-6">
         <div ref={chat} className="min-h-0 flex-1 overflow-y-auto overscroll-contain" aria-live="polite" data-testid="assistant-chat">
           {messages.length === 0 ? (
             <motion.div
@@ -88,12 +88,12 @@ export function AssistantApp({ model }: { model: ModelSettings }) {
                 <div className="flex items-start gap-4">
                   <CampusMark className="size-10 shrink-0 rounded-xl shadow-none [&_svg]:size-5" />
                   <div className="min-w-0 pt-0.5">
-                    <p className="text-sm font-semibold">JNNCE Assistant</p>
+                    <p className="text-sm font-semibold">JNNCE Student Assistant{user.usn ? ` · ${user.usn}` : ""}</p>
                     <h1 id="assistant-welcome" className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">
-                      What can I help you figure out?
+                      Hi {firstName}, what can I help you figure out?
                     </h1>
                     <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">
-                      Ask about exams, campus life, fees or student services. I can help you find a clear next step.
+                      I know your attendance, CIE marks and fee status, and I can raise requests on the college ERP for you.
                     </p>
                   </div>
                 </div>
@@ -209,10 +209,9 @@ export function AssistantApp({ model }: { model: ModelSettings }) {
               <ArrowUp />
             </Button>
           </div>
-          <p className="mt-2 px-1 text-xs text-muted-foreground">Demonstration assistant. Don&apos;t share personal information.</p>
+          <p className="mt-2 px-1 text-xs text-muted-foreground">Demonstration assistant with invented records. Answers can be wrong; check important dates with your department.</p>
         </form>
-      </div>
-    </CampusShell>
+    </div>
   )
 }
 

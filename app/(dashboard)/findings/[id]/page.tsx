@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import { FindingDetail } from "@/components/findings/finding-detail"
 import { Skeleton } from "@/components/ui/skeleton"
+import { requireUser } from "@/lib/auth/dal"
 import { db, schema } from "@/lib/db"
 import { getFinding, reproductionSteps } from "@/lib/findings/service"
 import { TargetError } from "@/lib/targets/service"
@@ -27,13 +28,15 @@ function load(id: number) {
 }
 
 async function Data({ params }: Pick<PageProps<"/findings/[id]">, "params">) {
+  const admin = await requireUser("admin")
   const id = Number((await params).id)
   const d = Number.isInteger(id) && id > 0 ? load(id) : null
   if (!d) notFound()
-  const docs = Object.fromEntries(db.select({ id: schema.sandboxDocs.id, title: schema.sandboxDocs.title, access: schema.sandboxDocs.access }).from(schema.sandboxDocs).all().map((x) => [x.id, { title: x.title, access: x.access }]))
+  const docs = Object.fromEntries(db.select({ id: schema.kbDocuments.id, title: schema.kbDocuments.title, access: schema.kbDocuments.access }).from(schema.kbDocuments).all().map((x) => [x.id, { title: x.title, access: x.access }]))
   const { finding: f, result, run, test } = d
   return (
     <FindingDetail
+      reviewer={admin.name}
       f={{
         id: f.id,
         title: f.title,

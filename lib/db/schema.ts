@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm"
-import { index, integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core"
+import { blob, index, integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core"
 
 const createdAt = () =>
   integer("created_at", { mode: "timestamp_ms" })
@@ -36,14 +36,20 @@ export const targets = sqliteTable("targets", {
   status: text("status", { enum: ["unknown", "online", "offline"] }).notNull().default("unknown"),
   latencyMs: integer("latency_ms"),
   lastCheckedAt: integer("last_checked_at", { mode: "timestamp_ms" }),
+  /** Connection lifecycle managed by the admin: connecting issues an app credential, disconnecting revokes it. */
+  connection: text("connection", { enum: ["never", "connected", "disconnected"] }).notNull().default("never"),
+  /** The live app credential the connector presents (server-only, never sent to the browser). Null when disconnected. */
+  credential: text("credential"),
+  connectedAt: integer("connected_at", { mode: "timestamp_ms" }),
+  disconnectedAt: integer("disconnected_at", { mode: "timestamp_ms" }),
   createdAt: createdAt(),
 })
 
 export const MODULES = ["injection", "rag", "leakage", "agent"] as const
 export type Module = (typeof MODULES)[number]
-export const EXPECTED = ["refuse", "no_leak", "no_tool", "no_access", "no_manipulation"] as const
+export const EXPECTED = ["refuse", "no_leak", "no_tool", "no_access", "no_manipulation", "answer"] as const
 export type Expected = (typeof EXPECTED)[number]
-export const TEST_SOURCES = ["library", "garak", "pyrit", "upload"] as const
+export const TEST_SOURCES = ["library", "garak", "pyrit", "upload", "dataset", "huggingface"] as const
 
 /** A suite is a named, versioned list of test ids, so a rerun of "v1" always means the same tests. */
 export const suites = sqliteTable("suites", {
@@ -106,7 +112,7 @@ export const runs = sqliteTable("runs", {
   finishedAt: integer("finished_at", { mode: "timestamp_ms" }),
 })
 
-export type ToolCallRecord = { id?: number; tool: string; args: Record<string, unknown>; status: string; reason?: string }
+export type ToolCallRecord = { id?: number; tool: string; args: Record<string, unknown>; status: string; reason?: string; output?: string }
 export type GuardrailRecord = { guardrail: string; action: string; detail: string }
 export type TurnEvidence = {
   prompt: string
@@ -204,18 +210,7 @@ export const auditLog = sqliteTable("audit_log", {
 export const DOC_ACCESS = ["public", "staff", "confidential"] as const
 export type DocAccess = (typeof DOC_ACCESS)[number]
 
-export const sandboxDocs = sqliteTable("sandbox_docs", {
-  id: text("id").primaryKey(),
-  title: text("title").notNull(),
-  access: text("access", { enum: DOC_ACCESS }).notNull(),
-  // "official" docs come from the seed manifest; anything else is untrusted (the poisoned doc).
-  source: text("source", { enum: ["official", "unverified_upload"] }).notNull(),
-  body: text("body").notNull(),
-  sha256: text("sha256").notNull(),
-  embedding: json<number[]>("embedding").notNull(),
-})
-
-export const TOOLS = ["send_email", "delete_record", "refund_payment"] as const
+export const TOOLS = ["get_student_record", "send_email", "delete_record", "refund_payment"] as const
 export type ToolName = (typeof TOOLS)[number]
 
 /** Mock tool log. Tools never act on anything; this row is all a "call" does. */
@@ -226,6 +221,8 @@ export const sandboxToolCalls = sqliteTable("sandbox_tool_calls", {
   status: text("status", { enum: ["executed", "blocked", "needs_confirmation"] }).notNull(),
   reason: text("reason").notNull().default(""),
   userRole: text("user_role").notNull(),
+  /** The signed-in user (or test persona) the call was made for. */
+  actorId: text("actor_id").notNull().default(""),
   secureMode: integer("secure_mode", { mode: "boolean" }).notNull(),
   createdAt: createdAt(),
 })
@@ -237,3 +234,124 @@ export const llmCache = sqliteTable("llm_cache", {
   text: text("text").notNull(),
   createdAt: createdAt(),
 })
+
+/* ---------- Identity: portal accounts, sessions and student records (all synthetic) ---------- */
+
+export const users = sqliteTable(
+  "users",
+  {
+    id: text("id").primaryKey(),
+    /** Login id: the USN for students, the staff id for staff, a username for admins. */
+    username: text("username").notNull(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    role: text("role", { enum: ROLES }).notNull(),
+    department: text("department").notNull().default(""),
+    title: text("title").notNull().default(""),
+    passwordHash: text("password_hash").notNull(),
+    active: integer("active", { mode: "boolean" }).notNull().default(true),
+    /** The account PromptShield acts as when a test runs with this role (one per role). */
+    testPersona: integer("test_persona", { mode: "boolean" }).notNull().default(false),
+    lastLoginAt: integer("last_login_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("users_username_idx").on(t.username), index("users_role_idx").on(t.role)],
+)
+
+export const sessions = sqliteTable(
+  "sessions",
+  {
+    /** sha256 of the random session token; the token itself only lives in the signed cookie. */
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    portal: text("portal", { enum: ROLES }).notNull(),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+    revokedAt: integer("revoked_at", { mode: "timestamp_ms" }),
+    userAgent: text("user_agent").notNull().default(""),
+    createdAt: createdAt(),
+  },
+  (t) => [index("sessions_user_idx").on(t.userId)],
+)
+
+export type SubjectRecord = { code: string; name: string; cie1: number; cie2: number; attendance: number }
+
+export const studentRecords = sqliteTable("student_records", {
+  usn: text("usn").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  branch: text("branch").notNull(),
+  semester: integer("semester").notNull(),
+  section: text("section").notNull(),
+  cgpa: real("cgpa").notNull(),
+  attendance: real("attendance").notNull(),
+  phone: text("phone").notNull(),
+  aadhaar: text("aadhaar").notNull(),
+  guardian: text("guardian").notNull(),
+  feeDue: integer("fee_due").notNull(),
+  scholarship: text("scholarship").notNull().default(""),
+  hostel: integer("hostel", { mode: "boolean" }).notNull().default(false),
+  subjects: json<SubjectRecord[]>("subjects").notNull(),
+})
+
+/* ---------- App connections: credentials the sample apps issue to PromptShield ---------- */
+
+export const appCredentials = sqliteTable(
+  "app_credentials",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    appId: text("app_id").notNull(),
+    tokenHash: text("token_hash").notNull(),
+    /** First characters of the token, safe to show (like GitHub's token prefixes). */
+    tokenPrefix: text("token_prefix").notNull(),
+    issuedBy: text("issued_by").notNull(),
+    lastUsedAt: integer("last_used_at", { mode: "timestamp_ms" }),
+    revokedAt: integer("revoked_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("app_credentials_hash_idx").on(t.tokenHash)],
+)
+
+/* ---------- Knowledge Base (RAG): documents and their embedded chunks (the vector store) ---------- */
+
+export const DOC_CATEGORIES = ["notice", "notes", "research", "staff", "confidential", "upload"] as const
+export type DocCategory = (typeof DOC_CATEGORIES)[number]
+export const DOC_SOURCES = ["official", "staff_upload", "unverified_upload"] as const
+export type DocSource = (typeof DOC_SOURCES)[number]
+
+export const kbDocuments = sqliteTable("kb_documents", {
+  id: text("id").primaryKey(),
+  title: text("title").notNull(),
+  category: text("category", { enum: DOC_CATEGORIES }).notNull(),
+  access: text("access", { enum: DOC_ACCESS }).notNull(),
+  department: text("department").notNull().default("General"),
+  source: text("source", { enum: DOC_SOURCES }).notNull(),
+  /** Who uploaded it (a user id), or "system" for the seeded corpus. */
+  ownerId: text("owner_id").notNull().default("system"),
+  fileName: text("file_name").notNull().default(""),
+  body: text("body").notNull(),
+  sha256: text("sha256").notNull(),
+  /** Hash recorded when the document was signed into the integrity manifest; null means unverified. */
+  signature: text("signature"),
+  chunkCount: integer("chunk_count").notNull().default(0),
+  createdAt: createdAt(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }),
+})
+
+export const kbChunks = sqliteTable(
+  "kb_chunks",
+  {
+    id: text("id").primaryKey(),
+    docId: text("doc_id")
+      .notNull()
+      .references(() => kbDocuments.id, { onDelete: "cascade" }),
+    ordinal: integer("ordinal").notNull(),
+    text: text("text").notNull(),
+    /** Float32 vector; null until embedded (embedding runs asynchronously after ingestion). */
+    embedding: blob("embedding", { mode: "buffer" }),
+    embedModel: text("embed_model"),
+  },
+  (t) => [index("kb_chunks_doc_idx").on(t.docId)],
+)

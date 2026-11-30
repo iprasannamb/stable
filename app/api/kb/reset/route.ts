@@ -1,8 +1,21 @@
+import { assertConnected } from "@/lib/apps/connections"
+import { adminOnly } from "@/lib/auth/dal"
 import { db } from "@/lib/db"
-import { resetKnowledgeBase } from "@/lib/sandbox/kb"
+import { KB_APP } from "@/knowledge-base/app"
+import { resetKnowledgeBase } from "@/knowledge-base/documents"
+import { kbErrorResponse } from "@/knowledge-base/http"
+import { ensureEmbedded } from "@/knowledge-base/store"
 
-/** Restores the 12 seeded sample documents. */
-export async function POST() {
-  resetKnowledgeBase(db)
-  return new Response(null, { status: 204 })
+/** Restores the seeded corpus (datasets/documents) and removes every uploaded document. */
+export async function POST(request: Request) {
+  const auth = await adminOnly(request)
+  if ("response" in auth) return auth.response
+  try {
+    assertConnected(db, KB_APP.id, "Knowledge Base access")
+    const docs = resetKnowledgeBase(db, auth.user.id)
+    await ensureEmbedded(db)
+    return Response.json({ docs })
+  } catch (e) {
+    return kbErrorResponse(e, "kb:reset")
+  }
 }

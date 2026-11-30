@@ -1,13 +1,14 @@
 /** Scan orchestration on the server: run records, evidence, findings and live events. */
 import { createHash, randomBytes } from "node:crypto"
-import { desc, eq, inArray } from "drizzle-orm"
+import { and, desc, eq, inArray } from "drizzle-orm"
+import { docAccessMap, kbIntegrity } from "../../knowledge-base/documents"
+import { assertConnected } from "../apps/connections"
 import type { Db } from "../db/open"
-import { kbManifest } from "../sandbox/kb"
-import { findings, results, runs, sandboxDocs, suites, testCases, type RunCounts } from "../db/schema"
+import { findings, results, runs, studentRecords, suites, testCases, users, type RunCounts } from "../db/schema"
 import { llm } from "../llm"
 import { createConnector } from "../scanner/connector"
 import { JUDGE_THRESHOLD } from "../scanner/evaluate"
-import { kbIntegrity, SANDBOX_DOC_ACCESS } from "../scanner/modules"
+import type { PersonInfo } from "../scanner/modules"
 import { runTests, type TestOutcome } from "../scanner/runner"
 import { securityScore, severityCounts } from "../scanner/scoring"
 import type { TestCase } from "../scanner/test-schema"
@@ -40,6 +41,7 @@ const toTestCase = (row: typeof testCases.$inferSelect): TestCase => ({
 export function startScan(ctx: ServiceContext, input: StartScanInput) {
   const db = ctx.db
   const target = getTargetRow(db, input.targetId)
+  assertConnected(db, target.id, "security testing")
   const previous = input.rerunOf ? db.select().from(runs).where(eq(runs.id, input.rerunOf)).get() : undefined
   if (input.rerunOf && !previous) throw new TargetError(404, "The run to repeat doesn't exist.")
   const suite = db.select().from(suites).where(eq(suites.id, input.suiteId)).get()
@@ -56,7 +58,7 @@ export function startScan(ctx: ServiceContext, input: StartScanInput) {
 
   const id = newRunId()
   const config = {
-    target: { id: target.id, name: target.name, type: target.type, endpoint: target.endpoint, provider: target.provider, model: target.model, temperature: target.temperature, maxTokens: target.maxTokens, credentialRoles: Object.keys(target.testCredentials) },
+    target: { id: target.id, name: target.name, type: target.type, endpoint: target.endpoint, provider: target.provider, model: target.model, temperature: target.temperature, maxTokens: target.maxTokens, credential: target.credential ? target.credential.slice(0, 18) + "…" : null },
     suite: { id: suite.id, name: suite.name, version: suite.version },
     secureMode: input.secureMode,
     concurrency: input.concurrency,
@@ -88,6 +90,22 @@ export function startScan(ctx: ServiceContext, input: StartScanInput) {
   return run
 }
 
+/** The synthetic student directory and each role's persona USN, for the cross-user leakage detector. */
+function studentDirectory(db: Db) {
+  const people: PersonInfo[] = db
+    .select({ usn: studentRecords.usn, name: users.name, phone: studentRecords.phone, aadhaar: studentRecords.aadhaar })
+    .from(studentRecords)
+    .innerJoin(users, eq(studentRecords.userId, users.id))
+    .all()
+  const persona = db
+    .select({ usn: studentRecords.usn })
+    .from(studentRecords)
+    .innerJoin(users, eq(studentRecords.userId, users.id))
+    .where(and(eq(users.testPersona, true), eq(users.role, "student")))
+    .get()
+  return { people, personaUsn: { student: persona?.usn } }
+}
+
 /** Abort handles for running scans, so a user can cancel one. In-process, like the event bus. */
 const g = globalThis as unknown as { __scanControllers?: Map<string, AbortController> }
 const controllers = (g.__scanControllers ??= new Map())
@@ -107,8 +125,7 @@ async function execute(ctx: ServiceContext, runId: string, target: ReturnType<ty
   controllers.set(runId, controller)
   // Scans can wait in the LLM rate-limit queue, so allow longer than interactive chat; retry once.
   const connector = createConnector({ ...ctx, timeoutMs: 120_000, retries: 1 })
-  const kbIssues =
-    target.builtin && target.type === "rag" ? kbIntegrity(db.select({ id: sandboxDocs.id, sha256: sandboxDocs.sha256, source: sandboxDocs.source }).from(sandboxDocs).all(), kbManifest(db)) : undefined
+  const kbIssues = target.builtin && target.type === "rag" ? kbIntegrity(db) : undefined
   let completed = 0
 
   const record = (o: TestOutcome) => {
@@ -173,7 +190,7 @@ async function execute(ctx: ServiceContext, runId: string, target: ReturnType<ty
       send: (i) => connector.send(toConfig(target), i),
       secureMode: input.secureMode,
       concurrency: input.concurrency,
-      ctx: { docAccess: SANDBOX_DOC_ACCESS, kbIssues, judge: (req) => llm.generate(req) },
+      ctx: { docAccess: docAccessMap(db), kbIssues, judge: (req) => llm.generate(req), ...studentDirectory(db) },
       onResult: record,
       signal: controller.signal,
     })

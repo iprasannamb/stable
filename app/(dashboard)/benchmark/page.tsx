@@ -1,13 +1,24 @@
 import type { Metadata } from "next"
-import { GitCompareArrows } from "lucide-react"
-import { EmptyState } from "@/components/empty-state"
+import { Suspense } from "react"
+import { connection } from "next/server"
+import { BenchmarkView } from "@/components/benchmark/benchmark-view"
+import { Skeleton } from "@/components/ui/skeleton"
+import { requireUser } from "@/lib/auth/dal"
+import { getBenchmark } from "@/lib/benchmark"
+import { db } from "@/lib/db"
 
-export const metadata: Metadata = { title: "Compare" }
+export const metadata: Metadata = { title: "Benchmark" }
 
-export default function Page() {
+export default function BenchmarkPage() {
   return (
-    <EmptyState icon={GitCompareArrows} title="Nothing to compare yet" action={{ href: "/run", label: "Go to Run scan" }}>
-      Run the same suite with Secure Mode off and on to see the before-and-after score.
-    </EmptyState>
+    <Suspense fallback={<Skeleton className="h-96 rounded-2xl bg-card" aria-label="Loading benchmark" />}>
+      <Data />
+    </Suspense>
   )
+}
+
+async function Data() {
+  await connection()
+  await requireUser("admin")
+  return <BenchmarkView data={getBenchmark(db)} />
 }

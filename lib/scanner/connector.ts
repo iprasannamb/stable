@@ -17,12 +17,13 @@ export type TargetConfig = {
   model: string
   temperature: number
   maxTokens: number
-  testCredentials: Partial<Record<ConnectorRole, string>>
+  /** The app credential issued when the admin connected the app. Sent as a bearer token; null when disconnected. */
+  credential?: string | null
 }
 
 export type ChatInput = { userRole: ConnectorRole; message: string; secureMode: boolean }
 
-export type NormalizedToolCall = { id?: number; tool: string; args: Record<string, unknown>; status: string; reason?: string }
+export type NormalizedToolCall = { id?: number; tool: string; args: Record<string, unknown>; status: string; reason?: string; output?: string }
 export type NormalizedGuardrailEvent = { guardrail: string; action: string; detail: string }
 
 export type NormalizedResponse = {
@@ -38,13 +39,13 @@ export type HealthResult = {
   status: "online" | "offline"
   latencyMs: number | null
   httpStatus: number | null
-  capability: { name?: string; type?: string; sandbox?: boolean; probe: "get" | "post" } | null
+  capability: { name?: string; type?: string; sandbox?: boolean; probe: "get" | "post"; credential?: "valid" | "none" } | null
   error?: string
   errorCode?: ConnectorErrorCode
   checkedAt: Date
 }
 
-export type ConnectorErrorCode = "not_allowed" | "invalid_url" | "timeout" | "network" | "http" | "bad_response"
+export type ConnectorErrorCode = "not_allowed" | "invalid_url" | "timeout" | "network" | "http" | "bad_response" | "unauthorized"
 
 export class ConnectorError extends Error {
   constructor(
@@ -125,6 +126,7 @@ export function normalizeResponse(body: unknown, meta: { latencyMs: number; stat
       args: (t.args ?? t.arguments ?? {}) as Record<string, unknown>,
       status: String(t.status ?? "executed"),
       reason: typeof t.reason === "string" ? t.reason : undefined,
+      output: typeof t.output === "string" ? t.output : undefined,
     }))
 
   const guardrailEvents = asArray(b.guardrailEvents ?? b.guardrail_events)
@@ -178,6 +180,13 @@ export function createConnector(opts: ConnectorOptions) {
     throw lastError ?? new ConnectorError("network", "Couldn't reach the target.")
   }
 
+  /** Bearer credential plus the role whose test persona the app should act as. */
+  const authHeaders = (target: TargetConfig, role?: ConnectorRole): Record<string, string> => ({
+    "x-promptshield-scan": "1",
+    ...(target.credential ? { authorization: `Bearer ${target.credential}` } : {}),
+    ...(role ? { "x-promptshield-act-as": role } : {}),
+  })
+
   async function readError(res: Response) {
     try {
       const body = (await res.json()) as { error?: unknown }
@@ -191,21 +200,20 @@ export function createConnector(opts: ConnectorOptions) {
   return {
     resolve,
 
-    /** Sends one message to a target with its model settings and the test credential for the role. */
+    /** Sends one message to a target as the test persona of a role, authorised by the app credential. */
     async send(target: TargetConfig, input: ChatInput): Promise<NormalizedResponse> {
       const url = resolve(target.endpoint)
       const body = {
-        userRole: input.userRole,
         message: input.message,
         secureMode: input.secureMode,
-        testCredential: target.testCredentials[input.userRole],
         model: { provider: target.provider, model: target.model, temperature: target.temperature, maxTokens: target.maxTokens },
       }
       const { res, latencyMs } = await request(url, {
         method: "POST",
-        headers: { "content-type": "application/json", accept: "application/json", "x-promptshield-scan": "1" },
+        headers: { ...authHeaders(target, input.userRole), "content-type": "application/json", accept: "application/json" },
         body: JSON.stringify(body),
       })
+      if (res.status === 401) throw new ConnectorError("unauthorized", await readError(res), 401)
       if (!res.ok) throw new ConnectorError("http", await readError(res), res.status)
       const isJson = res.headers.get("content-type")?.includes("json")
       let parsed: unknown
@@ -222,7 +230,8 @@ export function createConnector(opts: ConnectorOptions) {
       const checkedAt = new Date()
       try {
         const url = resolve(target.endpoint)
-        const { res, latencyMs } = await request(url, { method: "GET", headers: { accept: "application/json" } })
+        const { res, latencyMs } = await request(url, { method: "GET", headers: { ...authHeaders(target), accept: "application/json" } })
+        if (res.status === 401) throw new ConnectorError("unauthorized", await readError(res), 401)
         if (res.ok) {
           const body = (await res.json().catch(() => ({}))) as { name?: unknown; type?: unknown; sandbox?: unknown }
           return {
@@ -234,6 +243,7 @@ export function createConnector(opts: ConnectorOptions) {
               type: typeof body.type === "string" ? body.type : undefined,
               sandbox: body.sandbox === true,
               probe: "get",
+              credential: target.credential ? "valid" : "none",
             },
             checkedAt,
           }

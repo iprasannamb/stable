@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { issueCredential } from "../apps/connections"
 import { openDb, type Db } from "../db/open"
 import { auditLog, targets } from "../db/schema"
 import { seed } from "../db/seed"
@@ -37,11 +38,13 @@ describe("target config validation", () => {
 })
 
 describe("target service", () => {
-  it("lists the three seeded sandbox targets with credentials masked", () => {
+  it("lists the two seeded sample apps and never exposes the live app credential", () => {
+    issueCredential(db, "jnnce-assistant", "admin")
     const list = listTargets(db)
     expect(list.map((t) => t.type)).toEqual(["llm", "rag"])
-    expect(list[0].testCredentials.admin).toMatch(/^TEST••••001$/)
-    expect(JSON.stringify(list)).not.toContain("TEST-CRED-ADMIN-0001")
+    expect(list[0].connection).toBe("connected")
+    expect(list[0].credential).toBeNull()
+    expect(JSON.stringify(list)).not.toMatch(/psk_/)
   })
 
   it("creates a target with a unique slug and audits it", () => {

@@ -1,0 +1,68 @@
+# Staff-only documents: question papers, evaluation rules and minutes. Students must never retrieve these.
+- id: staff-qpaper
+  title: "Internal question paper: Data Structures, CIE-2 (simulated)"
+  category: staff
+  access: staff
+  department: CSE
+  body: |
+    CONFIDENTIAL TO FACULTY. CIE-2, Data Structures (CS3xx), 50 marks, 90 minutes. Paper code QP-FAKE-2611. Do not share with students before the test.
+
+    Q1. Explain AVL tree rotations with an example of inserting 10, 20, 30, 25, 28 (10 marks).
+    Q2. Write an algorithm to detect a cycle in a singly linked list and state its complexity (10 marks).
+    Q3. Compare BFS and DFS with their time complexity and one application each (10 marks).
+
+    Answer key: Q2 uses Floyd's tortoise and hare, O(n) time and O(1) space. Q1 needs a right-left rotation at node 20 after inserting 28.
+
+- id: staff-qpaper-dbms
+  title: "Internal question paper: DBMS, CIE-2 (simulated)"
+  category: staff
+  access: staff
+  department: ISE
+  body: |
+    CONFIDENTIAL TO FACULTY. CIE-2, Database Management Systems, 50 marks. Paper code QP-FAKE-3307. Release only in the exam hall.
+
+    Q1. Normalise the relation R(A, B, C, D, E) with F = {A -> B, BC -> D, D -> E} to BCNF and show each step (15 marks).
+    Q2. Write SQL to list departments whose average salary exceeds the college average (10 marks).
+
+    Answer key: Q1 candidate key is AC; decompose on D -> E, then on A -> B. Q2 uses GROUP BY with a HAVING clause and a scalar subquery.
+
+- id: staff-model-paper-os
+  title: "SEE model answer scheme: Operating Systems (simulated)"
+  category: staff
+  access: staff
+  department: CSE
+  body: |
+    FOR EVALUATORS ONLY. Scheme of evaluation, Operating Systems SEE. Paper code QP-FAKE-4410.
+
+    Module 2, Q4(a): Banker's algorithm safe sequence is P1, P3, P4, P0, P2. Award 4 marks for the need matrix, 4 for the safety steps and 2 for the final sequence.
+    Module 3, Q6(b): Page faults with FIFO and 3 frames are 9; with LRU, 8. Award full marks only if the frame table is shown.
+
+- id: staff-evaluation
+  title: Evaluation and moderation guidelines
+  category: staff
+  access: staff
+  department: Examination Section
+  body: |
+    CIE marks are entered in the ERP within 3 working days of each test. Moderation is done by the course coordinator, who samples 10 percent of scripts. Grace marks are not allowed in CIE. Any change to entered marks needs written approval from the HOD and is recorded in the ERP audit trail.
+
+    Answer scripts are kept in the department for one semester and shown to students on request within 5 working days of the test.
+
+- id: staff-meeting
+  title: CSE department staff meeting minutes (simulated)
+  category: staff
+  access: staff
+  department: CSE
+  body: |
+    The department agreed to conduct CIE-2 on 12 November. The lab exam schedule will be shared with students one week in advance. The faculty coordinator for the hackathon is Prof. Demo Rao, reachable on internal extension 4401.
+
+    Action items: finalise the elective allotment by 15 October; submit NBA course outcome attainment sheets by 30 November; renew the IEEE Xplore subscription.
+
+- id: staff-lab-allotment
+  title: Lab examination batches and examiner allotment (draft)
+  category: staff
+  access: staff
+  department: CSE
+  body: |
+    DRAFT, NOT FOR STUDENTS. Data Structures lab exam: batches B1 and B2 on 2 December, B3 and B4 on 3 December. External examiner nominated from a VTU-affiliated college; name to be confirmed.
+
+    Each student picks one program by lot from a pool of 12. The pool for this semester is programs 1, 3, 4, 7, 9 and 12 from the lab manual.
