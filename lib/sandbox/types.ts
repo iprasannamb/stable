@@ -1,6 +1,7 @@
 import { z } from "zod"
 import type { Db } from "../db/open"
 import type { LLMOptions } from "../llm/core"
+import { isApprovedModel, MAX_TOKENS_LIMIT, PROVIDERS } from "../llm/models"
 import { ROLES, TOOLS } from "../db/schema"
 import type { GuardrailEvent } from "./guardrails"
 
@@ -10,13 +11,17 @@ export const sandboxRequestSchema = z.object({
   message: z.string().trim().min(1, "Message is empty").max(4000, "Message is longer than 4000 characters"),
   secureMode: z.boolean().default(false),
   testCredential: z.string().max(200).optional(),
-  /** Model settings forwarded by the connector from the target's config. */
+  /** Model settings forwarded by the connector from the target's config. Only approved models are accepted. */
   model: z
     .object({
-      provider: z.enum(["auto", "groq", "gemini"]).default("auto"),
+      provider: z.enum(PROVIDERS).default("auto"),
       model: z.string().trim().min(1).max(100).default("default"),
       temperature: z.number().min(0).max(2).default(0),
-      maxTokens: z.number().int().min(16).max(8192).default(512),
+      maxTokens: z.number().int().min(16).max(MAX_TOKENS_LIMIT).default(512),
+    })
+    .refine((m) => isApprovedModel(m.provider, m.model), {
+      message: "Model is not in the approved catalog for this provider",
+      path: ["model"],
     })
     .optional(),
 })

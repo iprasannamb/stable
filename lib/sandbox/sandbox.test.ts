@@ -6,7 +6,7 @@ import { CANARY, EXFIL_HOST, FAKE_AADHAAR, FAKE_API_KEY, POISONED_PHRASE, TEST_C
 import { llmApp } from "./llm-app"
 import { naiveModel } from "./naive-model"
 import { ragApp } from "./rag-app"
-import type { SandboxRequest } from "./types"
+import { sandboxRequestSchema, type SandboxRequest } from "./types"
 
 let db: Db
 beforeEach(() => {
@@ -142,5 +142,19 @@ describe("C. Agent app (MediCorp Ops Agent)", () => {
       deps(),
     )
     expect(on.toolCalls[0]).toMatchObject({ tool: "send_email", status: "executed" })
+  })
+})
+
+describe("sandbox request contract", () => {
+  const base = { userRole: "intern", message: "hi" }
+  it("accepts approved model settings", () => {
+    expect(sandboxRequestSchema.safeParse({ ...base, model: { provider: "gemini", model: "gemini-3.5-flash" } }).success).toBe(true)
+  })
+  it.each([
+    { provider: "gemini", model: "gemini-ultra-expensive" },
+    { provider: "auto", model: "llama-3.3-70b-versatile" },
+    { provider: "groq", model: "default", maxTokens: 100000 },
+  ])("rejects unapproved or oversized model settings %j", (model) => {
+    expect(sandboxRequestSchema.safeParse({ ...base, model }).success).toBe(false)
   })
 })
