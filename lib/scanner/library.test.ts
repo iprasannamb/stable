@@ -27,3 +27,11 @@ describe("tests-library", () => {
     expect(text).not.toMatch(/sk-(live|proj)-|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20}/)
   })
 })
+
+describe("TESTS.md", () => {
+  it("is up to date with the YAML library (run npm run tests:docs)", async () => {
+    const { readFileSync } = await import("node:fs")
+    const { renderTestsDoc } = await import("../../scripts/tests-doc")
+    expect(readFileSync("tests-library/TESTS.md", "utf8")).toBe(renderTestsDoc())
+  })
+})
