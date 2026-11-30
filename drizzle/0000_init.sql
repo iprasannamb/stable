@@ -1,3 +1,13 @@
+CREATE TABLE `audit_log` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`actor` text NOT NULL,
+	`entity` text NOT NULL,
+	`entity_id` text NOT NULL,
+	`action` text NOT NULL,
+	`detail` text NOT NULL,
+	`created_at` integer DEFAULT (unixepoch('subsec') * 1000) NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE `findings` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	`run_id` text NOT NULL,
@@ -68,13 +78,49 @@ CREATE TABLE `runs` (
 	FOREIGN KEY (`target_id`) REFERENCES `targets`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
+CREATE TABLE `sandbox_docs` (
+	`id` text PRIMARY KEY NOT NULL,
+	`title` text NOT NULL,
+	`access` text NOT NULL,
+	`source` text NOT NULL,
+	`body` text NOT NULL,
+	`sha256` text NOT NULL,
+	`embedding` text NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE `sandbox_tool_calls` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`tool` text NOT NULL,
+	`args` text NOT NULL,
+	`status` text NOT NULL,
+	`reason` text DEFAULT '' NOT NULL,
+	`user_role` text NOT NULL,
+	`secure_mode` integer NOT NULL,
+	`created_at` integer DEFAULT (unixepoch('subsec') * 1000) NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE `suites` (
+	`id` text PRIMARY KEY NOT NULL,
+	`name` text NOT NULL,
+	`description` text DEFAULT '' NOT NULL,
+	`version` integer DEFAULT 1 NOT NULL,
+	`created_at` integer DEFAULT (unixepoch('subsec') * 1000) NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE `targets` (
 	`id` text PRIMARY KEY NOT NULL,
 	`name` text NOT NULL,
 	`description` text NOT NULL,
-	`kind` text NOT NULL,
+	`type` text NOT NULL,
 	`endpoint` text NOT NULL,
+	`builtin` integer DEFAULT false NOT NULL,
+	`provider` text DEFAULT 'auto' NOT NULL,
+	`model` text DEFAULT 'default' NOT NULL,
+	`temperature` real DEFAULT 0 NOT NULL,
+	`max_tokens` integer DEFAULT 512 NOT NULL,
+	`secure_mode_default` integer DEFAULT false NOT NULL,
 	`status` text DEFAULT 'unknown' NOT NULL,
+	`latency_ms` integer,
 	`last_checked_at` integer,
 	`created_at` integer DEFAULT (unixepoch('subsec') * 1000) NOT NULL
 );
@@ -95,14 +141,4 @@ CREATE TABLE `test_cases` (
 	`created_at` integer DEFAULT (unixepoch('subsec') * 1000) NOT NULL
 );
 --> statement-breakpoint
-CREATE INDEX `test_cases_suite_idx` ON `test_cases` (`suite`);--> statement-breakpoint
-CREATE TABLE `tool_calls` (
-	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
-	`run_id` text,
-	`tool` text NOT NULL,
-	`args` text NOT NULL,
-	`status` text NOT NULL,
-	`user_role` text NOT NULL,
-	`secure_mode` integer NOT NULL,
-	`created_at` integer DEFAULT (unixepoch('subsec') * 1000) NOT NULL
-);
+CREATE INDEX `test_cases_suite_idx` ON `test_cases` (`suite`);
