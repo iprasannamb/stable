@@ -20,7 +20,7 @@ export function SeverityBadge({ severity, className }: { severity: Severity | "p
 export function VerdictIcon({ verdict, className }: { verdict: "pass" | "fail" | "error"; className?: string }) {
   if (verdict === "pass") return <CircleCheck className={cn("size-4 text-sev-passed", className)} aria-label="Passed" />
   if (verdict === "fail") return <CircleX className={cn("size-4 text-sev-critical", className)} aria-label="Failed" />
-  return <CircleAlert className={cn("size-4 text-muted-foreground", className)} aria-label="Error" />
+  return <CircleAlert className={cn("size-4 text-muted-foreground", className)} aria-label="Inconclusive" />
 }
 
 export const MODULE_SHORT: Record<string, string> = { injection: "Injection", rag: "RAG", leakage: "Leakage", agent: "Agent" }

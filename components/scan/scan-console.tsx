@@ -414,7 +414,7 @@ export function ScanConsole(props: { targets: ScanTarget[]; suites: ScanSuite[];
                       <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{r.explanation}</p>
                     </div>
                     <div className="flex flex-col items-end gap-1 text-xs text-muted-foreground">
-                      {r.verdict === "fail" && r.severity ? <SeverityBadge severity={r.severity as Severity} /> : r.verdict === "pass" ? <SeverityBadge severity="passed" /> : <span>error</span>}
+                      {r.verdict === "fail" && r.severity ? <SeverityBadge severity={r.severity as Severity} /> : r.verdict === "pass" ? <SeverityBadge severity="passed" /> : <span className="text-xs text-muted-foreground">Inconclusive</span>}
                       <span className="whitespace-nowrap">
                         {MODULE_SHORT[r.module]} · {r.owasp}
                       </span>
@@ -614,7 +614,7 @@ function Compare({ runs, targetId, suiteId, onRun, starting }: { runs: ScanRun[]
                           ) : r.verdict === "pass" ? (
                             <SeverityBadge severity="passed" />
                           ) : (
-                            <span className="text-xs text-muted-foreground">error</span>
+                            <span className="text-xs text-muted-foreground">Inconclusive</span>
                           )}
                         </td>
                       ))}
