@@ -92,7 +92,7 @@ export const runs = sqliteTable("runs", {
   suiteId: text("suite_id").notNull(),
   suiteName: text("suite_name").notNull(),
   secureMode: integer("secure_mode", { mode: "boolean" }).notNull(),
-  status: text("status", { enum: ["queued", "running", "completed", "failed"] }).notNull(),
+  status: text("status", { enum: ["queued", "running", "completed", "failed", "cancelled"] }).notNull(),
   total: integer("total").notNull().default(0),
   completed: integer("completed").notNull().default(0),
   concurrency: integer("concurrency").notNull().default(3),

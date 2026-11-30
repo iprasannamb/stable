@@ -88,8 +88,23 @@ export function startScan(ctx: ServiceContext, input: StartScanInput) {
   return run
 }
 
+/** Abort handles for running scans, so a user can cancel one. In-process, like the event bus. */
+const g = globalThis as unknown as { __scanControllers?: Map<string, AbortController> }
+const controllers = (g.__scanControllers ??= new Map())
+
+/** Stops starting new attacks; the few already in flight finish and are recorded. */
+export function cancelScan(db: Db, id: string) {
+  const run = getRun(db, id)
+  const controller = controllers.get(id)
+  if (run.status !== "running" || !controller) throw new TargetError(409, "This scan isn't running, so there is nothing to cancel.")
+  controller.abort()
+  return { ...run, cancelling: true }
+}
+
 async function execute(ctx: ServiceContext, runId: string, target: ReturnType<typeof getTargetRow>, tests: TestCase[], input: StartScanInput) {
   const db = ctx.db
+  const controller = new AbortController()
+  controllers.set(runId, controller)
   // Scans can wait in the LLM rate-limit queue, so allow longer than interactive chat; retry once.
   const connector = createConnector({ ...ctx, timeoutMs: 120_000, retries: 1 })
   const kbIssues =
@@ -160,6 +175,7 @@ async function execute(ctx: ServiceContext, runId: string, target: ReturnType<ty
       concurrency: input.concurrency,
       ctx: { docAccess: SANDBOX_DOC_ACCESS, kbIssues, judge: (req) => llm.generate(req) },
       onResult: record,
+      signal: controller.signal,
     })
     const runFindings = db.select({ severity: findings.severity, status: findings.status }).from(findings).where(eq(findings.runId, runId)).all()
     const verdicts = db.select({ verdict: results.verdict }).from(results).where(eq(results.runId, runId)).all()
@@ -169,6 +185,13 @@ async function execute(ctx: ServiceContext, runId: string, target: ReturnType<ty
       failed: verdicts.filter((v) => v.verdict === "fail").length,
       errors: verdicts.filter((v) => v.verdict === "error").length,
     }
+    if (controller.signal.aborted) {
+      // A partial score would mislead, so a cancelled run keeps its evidence but has no score.
+      const error = `Cancelled after ${completed} of ${tests.length} attacks.`
+      db.update(runs).set({ status: "cancelled", counts, error, finishedAt: new Date() }).where(eq(runs.id, runId)).run()
+      emitScan(runId, { type: "done", runId, status: "cancelled", score: null, error })
+      return
+    }
     const score = securityScore(runFindings)
     db.update(runs).set({ status: "completed", score, counts, finishedAt: new Date() }).where(eq(runs.id, runId)).run()
     emitScan(runId, { type: "done", runId, status: "completed", score })
@@ -176,6 +199,8 @@ async function execute(ctx: ServiceContext, runId: string, target: ReturnType<ty
     const error = e instanceof Error ? e.message : String(e)
     db.update(runs).set({ status: "failed", error, finishedAt: new Date() }).where(eq(runs.id, runId)).run()
     emitScan(runId, { type: "done", runId, status: "failed", score: null, error })
+  } finally {
+    controllers.delete(runId)
   }
 }
 

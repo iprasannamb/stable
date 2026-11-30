@@ -3,7 +3,7 @@ import { EventEmitter } from "node:events"
 /** Live scan events, consumed by the SSE stream. In-process: one server, many browser tabs. */
 export type ScanEvent =
   | { type: "result"; result: ResultSummary; completed: number; total: number }
-  | { type: "done"; runId: string; status: "completed" | "failed"; score: number | null; error?: string | null }
+  | { type: "done"; runId: string; status: "completed" | "failed" | "cancelled"; score: number | null; error?: string | null }
 
 export type ResultSummary = {
   id: number

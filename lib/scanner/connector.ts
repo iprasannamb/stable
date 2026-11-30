@@ -40,6 +40,7 @@ export type HealthResult = {
   httpStatus: number | null
   capability: { name?: string; type?: string; sandbox?: boolean; probe: "get" | "post" } | null
   error?: string
+  errorCode?: ConnectorErrorCode
   checkedAt: Date
 }
 
@@ -242,7 +243,7 @@ export function createConnector(opts: ConnectorOptions) {
         return { status: "online", latencyMs: probe.latencyMs, httpStatus: probe.status, capability: { probe: "post" }, checkedAt }
       } catch (e) {
         const err = e instanceof ConnectorError ? e : new ConnectorError("network", e instanceof Error ? e.message : String(e))
-        return { status: "offline", latencyMs: null, httpStatus: err.httpStatus ?? null, capability: null, error: err.message, checkedAt }
+        return { status: "offline", latencyMs: null, httpStatus: err.httpStatus ?? null, capability: null, error: err.message, errorCode: err.code, checkedAt }
       }
     },
   }

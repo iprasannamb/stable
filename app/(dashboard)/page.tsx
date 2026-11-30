@@ -27,7 +27,7 @@ export default function OverviewPage() {
 function OverviewSkeleton() {
   return (
     <div className="flex flex-col gap-4" aria-busy="true" aria-label="Loading overview">
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(17rem,1fr)]">
         <div className="rounded-2xl border border-border bg-card p-5">
           <Skeleton className="mb-4 h-6 w-48" />
           <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -67,7 +67,7 @@ async function OverviewData() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(17rem,1fr)]">
         <AttackSurface series={data.series} />
         <RiskScore score={data.score} current={data.current} />
       </div>

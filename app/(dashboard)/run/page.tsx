@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
-import { RunConsole } from "@/components/scan/run-console"
+import { ScanConsole } from "@/components/scan/scan-console"
 import { Skeleton } from "@/components/ui/skeleton"
 import { db } from "@/lib/db"
 import { listRuns } from "@/lib/scans/service"
@@ -14,9 +14,12 @@ export default function RunPage({ searchParams }: PageProps<"/run">) {
   return (
     <Suspense
       fallback={
-        <div className="grid gap-4 xl:grid-cols-[22rem_1fr]" aria-busy="true" aria-label="Loading">
-          <Skeleton className="h-96 rounded-2xl bg-card" />
-          <Skeleton className="h-96 rounded-2xl bg-card" />
+        <div className="flex flex-col gap-4" aria-busy="true" aria-label="Loading">
+          <Skeleton className="h-16 rounded-2xl bg-card" />
+          <div className="grid gap-4 xl:grid-cols-[1.25fr_1fr]">
+            <Skeleton className="h-96 rounded-2xl bg-card" />
+            <Skeleton className="h-96 rounded-2xl bg-card" />
+          </div>
         </div>
       }
     >
@@ -26,12 +29,14 @@ export default function RunPage({ searchParams }: PageProps<"/run">) {
 }
 
 async function RunData({ searchParams }: Pick<PageProps<"/run">, "searchParams">) {
-  const [{ run }, connected] = await Promise.all([searchParams, getConnectedTarget()])
-  const targets = listTargets(db).map(({ id, name, type, status, secureModeDefault }) => ({ id, name, type, status, secureModeDefault }))
-  const suites = listSuites(db).map(({ id, name, description, testIds, version }) => ({ id, name, description, testIds, version }))
+  const [{ run, target }, connected] = await Promise.all([searchParams, getConnectedTarget()])
+  const targets = listTargets(db).map(({ id, name, type, status }) => ({ id, name, type, status }))
+  const suites = listSuites(db).map(({ id, name, description, testIds }) => ({ id, name, description, testIds }))
   const tests = listTests(db).map(({ id, name, module, owasp, severityIfFail, targetTypes, enabled, mitigation, turns }) => ({ id, name, module, owasp, severityIfFail, targetTypes, enabled, mitigation, turns: turns.length }))
-  const recent = listRuns(db, 12)
-  const initialRunId = typeof run === "string" && recent.some((r) => r.id === run) ? run : null
+  const runs = listRuns(db, 60)
+  const initialRunId = typeof run === "string" && runs.some((r) => r.id === run) ? run : null
+  // Default target: ?target= from "Scan this target", else the connected one, else the first.
+  const wanted = [typeof target === "string" ? target : null, connected?.id ?? null].find((id) => id && targets.some((t) => t.id === id)) ?? null
 
-  return <RunConsole targets={targets} suites={suites} tests={tests} connectedId={connected?.id ?? null} recent={recent} initialRunId={initialRunId} />
+  return <ScanConsole targets={targets} suites={suites} tests={tests} initialTargetId={wanted} runs={runs} initialRunId={initialRunId} />
 }

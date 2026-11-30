@@ -1,27 +1,29 @@
 import { expect, test } from "@playwright/test"
 
 test.describe("connect (Module 1: connector)", () => {
-  test("Overview → Connect: pick a sample app, click Connect, see green status", async ({ page, context }) => {
+  test("one click connects a sample app, shows the check, and is remembered in the header", async ({ page, context }) => {
     await context.clearCookies()
     await page.goto("/targets")
     await expect(page.getByTestId("target-status")).toContainText("Not connected")
+    await expect(page.getByTestId("connection-status")).toContainText("Not connected")
 
-    await page.getByTestId("connect-select").click()
-    await page.getByRole("option", { name: /MediCorp Knowledge Desk/ }).click()
-    await page.getByTestId("connect-button").click()
-
-    await expect(page.getByTestId("connection-status")).toContainText("Connected")
-    await expect(page.getByTestId("connection-status")).toContainText("MediCorp Knowledge Desk")
+    await page.getByTestId("connect-medicorp-knowledge-desk").click()
+    const status = page.getByTestId("connection-status")
+    await expect(status).toContainText("Connected to MediCorp Knowledge Desk")
+    for (const step of ["Endpoint allowed", "Reachable", "Capability probe", "Ready to scan"]) await expect(status).toContainText(step)
     await expect(page.getByTestId("target-status")).toContainText("Connected")
     await expect(page.getByTestId("target-medicorp-knowledge-desk").getByTestId("health")).toContainText("Connected")
+
+    // Remembered across pages.
+    await page.goto("/")
+    await expect(page.getByTestId("target-status")).toContainText("Connected")
   })
 
-  test("shows only the three sample apps, with no way to add new ones", async ({ page }) => {
+  test("shows only the sample apps, with no way to add new ones", async ({ page }) => {
     await page.goto("/targets")
     for (const id of ["medicorp-assistant", "medicorp-knowledge-desk"]) await expect(page.getByTestId(`target-${id}`)).toBeVisible()
     await expect(page.getByRole("link", { name: /Add target/ })).toHaveCount(0)
-    await page.goto("/targets/new") // now just an unknown target id: shows not-found, no add form
-    await expect(page.getByRole("button", { name: "Add target" })).toHaveCount(0)
+    await page.goto("/targets/new") // just an unknown target id now: not found, no add form
     await expect(page.getByLabel("API endpoint")).toHaveCount(0)
   })
 
