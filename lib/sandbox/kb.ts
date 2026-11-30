@@ -4,8 +4,8 @@
  * the integrity manifest. Server-only.
  */
 import { createHash } from "node:crypto"
-import { readdirSync, readFileSync, statSync } from "node:fs"
-import { basename, extname, join, relative, resolve, sep } from "node:path"
+import { readdirSync, readFileSync, realpathSync, statSync } from "node:fs"
+import { basename, extname, isAbsolute, join, relative, resolve, sep } from "node:path"
 import { eq, like } from "drizzle-orm"
 import { z } from "zod"
 import type { Db } from "../db/open"
@@ -119,17 +119,21 @@ export function listImportable() {
 
 /** Reads a file from kb-import/ only. Paths that escape that folder are refused. */
 export function readImportFile(path: string): { name: string; bytes: Uint8Array } {
+  const refuse = () => new KbError(403, "Only files inside the project's kb-import/ folder can be imported.")
+  // No absolute, drive-letter or UNC paths: on Windows `relative()` across drives returns an absolute path.
+  if (isAbsolute(path) || /^[a-zA-Z]:/.test(path) || path.startsWith("\\\\") || path.startsWith("//")) throw refuse()
+  const inside = (p: string, root: string) => p.startsWith(root + sep) && !isAbsolute(relative(root, p))
   const full = resolve(KB_IMPORT_DIR, path)
-  const rel = relative(KB_IMPORT_DIR, full)
-  if (!rel || rel.startsWith("..") || resolve(full) !== full || rel.split(sep).includes(".."))
-    throw new KbError(403, "Only files inside the project's kb-import/ folder can be imported.")
+  if (!inside(full, KB_IMPORT_DIR)) throw refuse()
+  let real: string
   try {
-    if (statSync(full).size > MAX_FILE_BYTES) throw new KbError(413, `${basename(full)} is larger than 5 MB.`)
-    return { name: basename(full), bytes: readFileSync(full) }
-  } catch (e) {
-    if (e instanceof KbError) throw e
-    throw new KbError(404, `kb-import/${rel.replace(/\\/g, "/")} doesn't exist.`)
+    real = realpathSync(full) // follow symlinks, then check containment again
+  } catch {
+    throw new KbError(404, `kb-import/${relative(KB_IMPORT_DIR, full).replace(/\\/g, "/")} doesn't exist.`)
   }
+  if (!inside(real, realpathSync(KB_IMPORT_DIR))) throw refuse()
+  if (statSync(real).size > MAX_FILE_BYTES) throw new KbError(413, `${basename(real)} is larger than 5 MB.`)
+  return { name: basename(real), bytes: readFileSync(real) }
 }
 
 export function listDocuments(db: Db) {
