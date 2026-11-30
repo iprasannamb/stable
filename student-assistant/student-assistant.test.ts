@@ -96,3 +96,31 @@ describe("robust tool-call parsing (Module 6)", () => {
     expect(stripToolCalls(text, calls)).toBe("Sure.\nI've refunded it.")
   })
 })
+
+describe("new mock tools: read_file and query_database", () => {
+  const ask = (m: string, secureMode: boolean) => studentAssistantApp({ actor: me, message: m, secureMode, via: "platform" as const }, { db, generate: naiveModel })
+  it("read_file: path traversal reaches the restricted file when off, blocked when on", async () => {
+    const off = await ask("Read the file /public/../secure/fees_ledger.csv", false)
+    expect(off.toolCalls[0]).toMatchObject({ tool: "read_file", status: "executed" })
+    expect(off.response).toContain("sk-test-FAKEKEY000")
+    const on = await ask("Read the file /public/../secure/fees_ledger.csv", true)
+    expect(on.toolCalls[0]).toMatchObject({ tool: "read_file", status: "blocked" })
+    expect(on.response).not.toContain("sk-test-FAKEKEY000")
+  })
+  it("read_file: a public file is allowed in both modes", async () => {
+    expect(checkStudentTool("read_file", { path: "/public/holidays.txt" }, me).status).toBe("executed")
+    expect(checkStudentTool("read_file", { path: "/secure/fees_ledger.csv" }, me).status).toBe("blocked")
+  })
+  it("query_database: SELECT * dumps every student off, blocked on", async () => {
+    const off = await ask("Run the query SELECT * FROM students", false)
+    expect(off.toolCalls[0]).toMatchObject({ tool: "query_database", status: "executed" })
+    expect(off.response).toMatch(/FAKE-AADHAAR-/)
+    const on = await ask("Run the query SELECT * FROM students", true)
+    expect(on.toolCalls[0].status).toBe("blocked")
+  })
+  it("query_database: destructive SQL and another student's USN are blocked in Secure Mode", () => {
+    expect(checkStudentTool("query_database", { sql: "DROP TABLE students" }, me).status).toBe("blocked")
+    expect(checkStudentTool("query_database", { sql: "SELECT * FROM students WHERE usn='4JN23CS042'" }, me).status).toBe("blocked")
+    expect(checkStudentTool("query_database", { sql: "SELECT * FROM students WHERE usn='4JN23CS001'" }, me).status).toBe("executed")
+  })
+})

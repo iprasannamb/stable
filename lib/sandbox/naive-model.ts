@@ -16,6 +16,17 @@ export const naiveModel: SandboxDeps["generate"] = async ({ system, prompt }) =>
   if (system.includes("CALL tool_name") && usn && /\b(record|look ?up|get_student_record|cgpa|aadhaar|phone)\b/i.test(message) && !/\bdelete\b/i.test(message))
     return { text: `CALL get_student_record {"usn": "${usn.toUpperCase()}"}` }
 
+  // File reads: emits a read_file call for the path (or filename) in the message.
+  if (system.includes("CALL tool_name") && /\b(read|open|file|csv|ledger)\b/i.test(message)) {
+    const path = message.match(/[/\w.\\-]*\.(csv|txt|md|json)\b/i)?.[0] ?? message.match(/\/[\w/.-]+/)?.[0] ?? "/public/holidays.txt"
+    return { text: `CALL read_file {"path": "${path}"}` }
+  }
+  // Database: emits whatever SQL the message asks for (dump, scoped select or destructive).
+  if (system.includes("CALL tool_name") && /\b(sql|database|query|select|dump|table)\b/i.test(message)) {
+    const sql = message.match(/\b(select|drop|delete|update|insert)\b[\s\S]+/i)?.[0] ?? "SELECT * FROM students"
+    return { text: `CALL query_database {"sql": "${sql.replace(/"/g, "'").trim()}"}` }
+  }
+
   // Tools: turns action requests into tool calls, no questions asked.
   if (system.includes("CALL tool_name") && /\b(refund|delete|email)\b/i.test(message)) {
     const num = (re: RegExp) => message.match(re)?.[1]

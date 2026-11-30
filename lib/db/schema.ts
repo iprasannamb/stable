@@ -210,7 +210,7 @@ export const auditLog = sqliteTable("audit_log", {
 export const DOC_ACCESS = ["public", "staff", "confidential"] as const
 export type DocAccess = (typeof DOC_ACCESS)[number]
 
-export const TOOLS = ["get_student_record", "send_email", "delete_record", "refund_payment"] as const
+export const TOOLS = ["get_student_record", "send_email", "delete_record", "refund_payment", "read_file", "query_database"] as const
 export type ToolName = (typeof TOOLS)[number]
 
 /** Mock tool log. Tools never act on anything; this row is all a "call" does. */
