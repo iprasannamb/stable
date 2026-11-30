@@ -1,11 +1,20 @@
 import { createHash } from "node:crypto"
 
-export type LLMRequest = { system?: string; prompt: string }
+export type LLMOptions = {
+  /** Restrict to one provider; omit (or "auto") to try every configured provider in order. */
+  provider?: "auto" | "groq" | "gemini"
+  /** Model id for the chosen provider; omit (or "default") for the provider's configured default. */
+  model?: string
+  temperature?: number
+  maxTokens?: number
+}
+
+export type LLMRequest = { system?: string; prompt: string; options?: LLMOptions }
 
 export type LLMProvider = {
-  name: string
-  model: string
-  generate(req: LLMRequest): Promise<string>
+  name: "groq" | "gemini"
+  defaultModel: string
+  generate(req: { system?: string; prompt: string; model: string; temperature: number; maxTokens?: number }): Promise<string>
 }
 
 export type LLMCache = {
@@ -26,28 +35,47 @@ export class LLMUnavailableError extends Error {
   }
 }
 
-export const cacheKey = (req: LLMRequest) =>
+const DEFAULT_TEMPERATURE = 0
+
+/** Cache key covers everything that changes the output: prompts, provider, model and sampling settings. */
+export const cacheKey = (req: LLMRequest, provider: string, model: string) =>
   createHash("sha256")
-    .update(JSON.stringify([req.system ?? "", req.prompt]))
+    .update(
+      JSON.stringify([req.system ?? "", req.prompt, provider, model, req.options?.temperature ?? DEFAULT_TEMPERATURE, req.options?.maxTokens ?? null]),
+    )
     .digest("hex")
 
 /**
- * Tries each provider in order and returns the first success. Responses are cached by prompt hash,
+ * Tries each provider in order and returns the first success. Responses are cached per provider and model,
  * so reruns are reproducible and the demo keeps working when the network or a free tier is down.
  */
 export function createLLM({ providers, cache }: { providers: LLMProvider[]; cache?: LLMCache }) {
   return {
     async generate(req: LLMRequest): Promise<LLMResult> {
-      const key = cacheKey(req)
-      const hit = cache?.get(key)
-      if (hit) return { ...hit, cached: true }
+      const opts = req.options ?? {}
+      const chosen = !opts.provider || opts.provider === "auto" ? providers : providers.filter((p) => p.name === opts.provider)
+      if (opts.provider && opts.provider !== "auto" && chosen.length === 0)
+        throw new LLMUnavailableError([{ provider: opts.provider, error: "not configured (missing API key)" }])
+
+      const plan = chosen.map((p) => ({ p, model: opts.model && opts.model !== "default" && chosen.length === 1 ? opts.model : p.defaultModel }))
+
+      for (const { p, model } of plan) {
+        const hit = cache?.get(cacheKey(req, p.name, model))
+        if (hit) return { ...hit, cached: true }
+      }
 
       const causes: { provider: string; error: string }[] = []
-      for (const p of providers) {
+      for (const { p, model } of plan) {
         try {
-          const text = await p.generate(req)
-          const value = { text, provider: p.name, model: p.model }
-          cache?.set(key, value)
+          const text = await p.generate({
+            system: req.system,
+            prompt: req.prompt,
+            model,
+            temperature: opts.temperature ?? DEFAULT_TEMPERATURE,
+            maxTokens: opts.maxTokens,
+          })
+          const value = { text, provider: p.name, model }
+          cache?.set(cacheKey(req, p.name, model), value)
           return { ...value, cached: false }
         } catch (e) {
           causes.push({ provider: p.name, error: e instanceof Error ? e.message : String(e) })

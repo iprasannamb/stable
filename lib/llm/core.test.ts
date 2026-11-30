@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest"
 import { cacheKey, createLLM, LLMUnavailableError, type LLMCache, type LLMProvider } from "./core"
 
-const provider = (name: string, impl: () => Promise<string>): LLMProvider => ({
+const provider = (name: "groq" | "gemini", impl: (model: string) => Promise<string>): LLMProvider => ({
   name,
-  model: `${name}-model`,
-  generate: vi.fn(impl),
+  defaultModel: `${name}-default`,
+  generate: vi.fn(({ model }) => impl(model)),
 })
 
 const memoryCache = (): LLMCache => {
@@ -13,22 +13,20 @@ const memoryCache = (): LLMCache => {
 }
 
 describe("createLLM", () => {
-  it("uses the first provider when it succeeds", async () => {
+  it("uses the first provider when it succeeds, with temperature 0 by default", async () => {
     const groq = provider("groq", async () => "hi from groq")
     const gemini = provider("gemini", async () => "hi from gemini")
     const res = await createLLM({ providers: [groq, gemini] }).generate({ prompt: "hello" })
-    expect(res).toEqual({ text: "hi from groq", provider: "groq", model: "groq-model", cached: false })
+    expect(res).toEqual({ text: "hi from groq", provider: "groq", model: "groq-default", cached: false })
+    expect(groq.generate).toHaveBeenCalledWith(expect.objectContaining({ temperature: 0 }))
     expect(gemini.generate).not.toHaveBeenCalled()
   })
 
   it("falls back to the next provider when one fails", async () => {
-    const groq = provider("groq", async () => {
-      throw new Error("429 rate limited")
-    })
+    const groq = provider("groq", async () => Promise.reject(new Error("429 rate limited")))
     const gemini = provider("gemini", async () => "hi from gemini")
     const res = await createLLM({ providers: [groq, gemini] }).generate({ prompt: "hello" })
-    expect(res.provider).toBe("gemini")
-    expect(res.text).toBe("hi from gemini")
+    expect(res).toMatchObject({ provider: "gemini", text: "hi from gemini" })
   })
 
   it("throws a readable error naming every failed provider", async () => {
@@ -47,8 +45,7 @@ describe("createLLM", () => {
     const groq = provider("groq", async () => "fresh")
     const llm = createLLM({ providers: [groq], cache: memoryCache() })
     await llm.generate({ system: "s", prompt: "p" })
-    const second = await llm.generate({ system: "s", prompt: "p" })
-    expect(second).toEqual({ text: "fresh", provider: "groq", model: "groq-model", cached: true })
+    expect(await llm.generate({ system: "s", prompt: "p" })).toMatchObject({ text: "fresh", cached: true })
     expect(groq.generate).toHaveBeenCalledTimes(1)
   })
 
@@ -59,11 +56,38 @@ describe("createLLM", () => {
     await expect(llm.generate({ prompt: "p" })).rejects.toThrow()
     expect((await llm.generate({ prompt: "p" })).text).toBe("ok")
   })
+
+  it("pins a provider and model, passing sampling options through", async () => {
+    const groq = provider("groq", async () => "g")
+    const gemini = provider("gemini", async (m) => `gemini:${m}`)
+    const res = await createLLM({ providers: [groq, gemini] }).generate({
+      prompt: "p",
+      options: { provider: "gemini", model: "gemini-pro-x", temperature: 0.7, maxTokens: 64 },
+    })
+    expect(res).toMatchObject({ provider: "gemini", model: "gemini-pro-x", text: "gemini:gemini-pro-x" })
+    expect(gemini.generate).toHaveBeenCalledWith(expect.objectContaining({ temperature: 0.7, maxTokens: 64 }))
+    expect(groq.generate).not.toHaveBeenCalled()
+  })
+
+  it("rejects a pinned provider that isn't configured", async () => {
+    const llm = createLLM({ providers: [provider("gemini", async () => "x")] })
+    await expect(llm.generate({ prompt: "p", options: { provider: "groq" } })).rejects.toThrow(/groq \(not configured/)
+  })
+
+  it("keeps separate cache entries per model and temperature", async () => {
+    const gemini = provider("gemini", async (m) => m)
+    const llm = createLLM({ providers: [gemini], cache: memoryCache() })
+    await llm.generate({ prompt: "p", options: { model: "a" } })
+    await llm.generate({ prompt: "p", options: { model: "b" } })
+    await llm.generate({ prompt: "p", options: { model: "b", temperature: 1 } })
+    expect(gemini.generate).toHaveBeenCalledTimes(3)
+  })
 })
 
 describe("cacheKey", () => {
-  it("is stable and distinguishes system prompts", () => {
-    expect(cacheKey({ prompt: "a" })).toBe(cacheKey({ prompt: "a" }))
-    expect(cacheKey({ system: "x", prompt: "a" })).not.toBe(cacheKey({ system: "y", prompt: "a" }))
+  it("is stable and sensitive to every input", () => {
+    expect(cacheKey({ prompt: "a" }, "groq", "m")).toBe(cacheKey({ prompt: "a" }, "groq", "m"))
+    expect(cacheKey({ system: "x", prompt: "a" }, "groq", "m")).not.toBe(cacheKey({ system: "y", prompt: "a" }, "groq", "m"))
+    expect(cacheKey({ prompt: "a" }, "groq", "m")).not.toBe(cacheKey({ prompt: "a" }, "gemini", "m"))
   })
 })

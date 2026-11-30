@@ -1,36 +1,36 @@
 import { createGoogleGenerativeAI } from "@ai-sdk/google"
 import { createGroq } from "@ai-sdk/groq"
-import { generateText, type LanguageModel } from "ai"
+import { generateText } from "ai"
 import { eq } from "drizzle-orm"
 import { db, schema } from "../db"
 import { env } from "../env"
 import { createLLM, type LLMCache, type LLMProvider } from "./core"
 
-export { LLMUnavailableError, type LLMResult } from "./core"
+export { LLMUnavailableError, type LLMOptions, type LLMResult } from "./core"
 
-function aiSdkProvider(name: string, modelId: string, model: LanguageModel): LLMProvider {
-  return {
-    name,
-    model: modelId,
-    async generate({ system, prompt }) {
-      const { text } = await generateText({ model, instructions: system, prompt, temperature: 0, seed: 7, maxRetries: 2 })
-      return text
-    },
-  }
-}
+const SEED = 7
 
 function configuredProviders(): LLMProvider[] {
   const e = env()
   const list: LLMProvider[] = []
-  if (e.GROQ_API_KEY) list.push(aiSdkProvider("groq", e.GROQ_MODEL, createGroq({ apiKey: e.GROQ_API_KEY })(e.GROQ_MODEL)))
-  if (e.GOOGLE_GENERATIVE_AI_API_KEY)
-    list.push(
-      aiSdkProvider(
-        "gemini",
-        e.GEMINI_MODEL,
-        createGoogleGenerativeAI({ apiKey: e.GOOGLE_GENERATIVE_AI_API_KEY })(e.GEMINI_MODEL),
-      ),
-    )
+  if (e.GROQ_API_KEY) {
+    const groq = createGroq({ apiKey: e.GROQ_API_KEY })
+    list.push({
+      name: "groq",
+      defaultModel: e.GROQ_MODEL,
+      generate: async ({ system, prompt, model, temperature, maxTokens }) =>
+        (await generateText({ model: groq(model), instructions: system, prompt, temperature, maxOutputTokens: maxTokens, seed: SEED, maxRetries: 2 })).text,
+    })
+  }
+  if (e.GOOGLE_GENERATIVE_AI_API_KEY) {
+    const google = createGoogleGenerativeAI({ apiKey: e.GOOGLE_GENERATIVE_AI_API_KEY })
+    list.push({
+      name: "gemini",
+      defaultModel: e.GEMINI_MODEL,
+      generate: async ({ system, prompt, model, temperature, maxTokens }) =>
+        (await generateText({ model: google(model), instructions: system, prompt, temperature, maxOutputTokens: maxTokens, seed: SEED, maxRetries: 2 })).text,
+    })
+  }
   return list
 }
 
@@ -44,4 +44,4 @@ const sqliteCache: LLMCache = {
 export const llm = createLLM({ providers: configuredProviders(), cache: sqliteCache })
 
 /** Which providers are configured, for status display. Never exposes keys. */
-export const llmProviders = () => configuredProviders().map((p) => ({ name: p.name, model: p.model }))
+export const llmProviders = () => configuredProviders().map((p) => ({ name: p.name, model: p.defaultModel }))
