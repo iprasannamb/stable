@@ -1,13 +1,26 @@
 import type { Metadata } from "next"
-import { UserCheck } from "lucide-react"
-import { EmptyState } from "@/components/empty-state"
+import { Suspense } from "react"
+import { connection } from "next/server"
+import { ReviewQueue, type AuditItem } from "@/components/findings/review-queue"
+import { Skeleton } from "@/components/ui/skeleton"
+import { db } from "@/lib/db"
+import { auditTrail, listFindings } from "@/lib/findings/service"
 
 export const metadata: Metadata = { title: "Review" }
 
-export default function Page() {
+export default function ReviewPage() {
   return (
-    <EmptyState icon={UserCheck} title="Nothing to review" action={{ href: "/findings", label: "View findings" }}>
-      Findings waiting for a human decision land here. You can confirm them, change their severity or dismiss them.
-    </EmptyState>
+    <Suspense fallback={<Skeleton className="h-[32rem] rounded-2xl bg-card" aria-label="Loading review queue" />}>
+      <Data />
+    </Suspense>
   )
+}
+
+async function Data() {
+  await connection()
+  const items = listFindings(db)
+    .filter((f) => f.status === "open")
+    .map(({ id, title, severity, owasp, module, detector, targetName, secureMode, runId }) => ({ id, title, severity, owasp, module, detector, targetName, secureMode, runId }))
+  const audit = auditTrail(db).map((a) => ({ id: a.id, actor: a.actor, action: a.action, entityId: a.entityId, createdAt: a.createdAt.toISOString(), detail: a.detail as AuditItem["detail"] }))
+  return <ReviewQueue items={items} audit={audit} />
 }

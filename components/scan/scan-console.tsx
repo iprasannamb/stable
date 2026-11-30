@@ -190,7 +190,7 @@ export function ScanConsole(props: { targets: ScanTarget[]; suites: ScanSuite[];
         </div>
 
         <Select value={suiteId} onValueChange={setSuiteId} disabled={running}>
-          <SelectTrigger className="h-10 w-full rounded-full sm:w-64" aria-label="Suite" data-testid="run-suite">
+          <SelectTrigger className="h-10 w-full rounded-full sm:w-52" aria-label="Suite" data-testid="run-suite">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -210,12 +210,12 @@ export function ScanConsole(props: { targets: ScanTarget[]; suites: ScanSuite[];
           )}
         >
           {secureMode ? <ShieldCheck className="size-4" /> : <ShieldOff className="size-4" />}
-          Secure Mode {secureMode ? "on" : "off"}
+          Secure Mode
           <Switch checked={secureMode} onCheckedChange={setSecureMode} disabled={running} aria-label="Secure Mode" data-testid="run-secure" />
         </label>
 
         <Select value={concurrency} onValueChange={setConcurrency} disabled={running}>
-          <SelectTrigger className="h-10 w-28 rounded-full" aria-label="Attacks in parallel">
+          <SelectTrigger className="h-10 w-[6.5rem] rounded-full" aria-label="Attacks in parallel">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -551,12 +551,12 @@ function Compare({ runs, targetId, suiteId, onRun, starting }: { runs: ScanRun[]
             </p>
           ) : (
             <div className="mt-3 max-h-80 overflow-auto rounded-xl border border-border">
-              <table className="w-full text-sm">
+              <table className="w-full table-fixed text-sm">
                 <thead className="sticky top-0 bg-raised text-left text-xs text-muted-foreground">
                   <tr>
                     <th className="px-3 py-2 font-medium">Attack</th>
-                    <th className="px-3 py-2 font-medium">Off</th>
-                    <th className="px-3 py-2 font-medium">On</th>
+                    <th className="w-24 px-3 py-2 font-medium">Off</th>
+                    <th className="w-24 px-3 py-2 font-medium">On</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
