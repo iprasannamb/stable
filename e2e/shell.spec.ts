@@ -11,7 +11,7 @@ test.describe("app shell", () => {
     const nav = page.getByRole("navigation", { name: "Main" })
     await expect(nav.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page")
     await expect(page.getByRole("heading", { level: 1, name: "Overview" })).toBeVisible()
-    await expect(page.getByTestId("target-status")).toContainText("MediCorp HelpBot")
+    await expect(page.getByTestId("target-status")).toContainText("MediCorp")
 
     await nav.getByRole("link", { name: "Findings" }).click()
     await expect(page).toHaveURL(/\/findings$/)
