@@ -12,6 +12,8 @@ const schema = z.object({
   GOOGLE_GENERATIVE_AI_API_KEY: optionalKey,
   GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),
   DATABASE_URL: z.string().min(1).default("./data/promptshield.db"),
+  /** This app's own origin, used to reach the sandbox apps. Configured, never taken from request headers. */
+  APP_ORIGIN: z.url().default(`http://localhost:${process.env.PORT ?? 3000}`),
   /** Hosts the connector may call besides our own sandbox apps. Local only by design. */
   ALLOWED_TARGET_HOSTS: z
     .string()

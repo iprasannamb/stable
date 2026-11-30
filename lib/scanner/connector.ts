@@ -63,14 +63,12 @@ export function resolveEndpoint(endpoint: string, opts: { baseUrl: string; allow
   const raw = endpoint.trim()
   if (!raw) throw new ConnectorError("invalid_url", "Endpoint is empty.")
 
-  if (raw.startsWith("/")) {
-    if (raw.startsWith("//")) throw new ConnectorError("invalid_url", "Protocol-relative URLs are not allowed.")
-    return new URL(raw, opts.baseUrl)
-  }
+  if (raw.startsWith("//") || raw.startsWith("/\\")) throw new ConnectorError("invalid_url", "Protocol-relative URLs are not allowed.")
 
   let url: URL
   try {
-    url = new URL(raw)
+    // Relative paths are our own sandbox apps on this server; they still pass the host check below.
+    url = raw.startsWith("/") ? new URL(raw, opts.baseUrl) : new URL(raw)
   } catch {
     throw new ConnectorError("invalid_url", `"${raw}" is not a valid URL. Use a path like /api/sandbox/llm/chat or http://localhost:PORT/...`)
   }

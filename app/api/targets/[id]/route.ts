@@ -18,7 +18,7 @@ export async function PUT(request: Request, ctx: Ctx) {
   const body = await parseBody(request, targetInputSchema)
   if (!body.ok) return body.response
   try {
-    return Response.json(updateTarget(contextFor(request), (await ctx.params).id, body.data))
+    return Response.json(updateTarget(contextFor(), (await ctx.params).id, body.data))
   } catch (e) {
     return errorResponse(e, "targets:update")
   }
@@ -26,7 +26,7 @@ export async function PUT(request: Request, ctx: Ctx) {
 
 export async function DELETE(request: Request, ctx: Ctx) {
   try {
-    deleteTarget(contextFor(request), (await ctx.params).id)
+    deleteTarget(contextFor(), (await ctx.params).id)
     return new Response(null, { status: 204 })
   } catch (e) {
     return errorResponse(e, "targets:delete")

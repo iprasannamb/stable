@@ -15,7 +15,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/targets/[id
   const body = await parseBody(request, schema)
   if (!body.ok) return body.response
   try {
-    return Response.json(await chatWithTarget(contextFor(request), (await ctx.params).id, body.data))
+    return Response.json(await chatWithTarget(contextFor(), (await ctx.params).id, body.data))
   } catch (e) {
     return errorResponse(e, "targets:chat")
   }

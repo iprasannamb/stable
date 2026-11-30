@@ -5,11 +5,12 @@ import { LLMUnavailableError } from "../llm/core"
 import { ConnectorError } from "../scanner/connector"
 import { TargetError, type ServiceContext } from "./service"
 
-/** Service context for a request: the app's own origin resolves relative sandbox endpoints. */
-export const contextFor = (request: Request): ServiceContext => ({
+/** Service context. The base URL comes from config (APP_ORIGIN), never from the Host header, so a forged
+ * header can't redirect sandbox requests (and their test credentials) to another server. */
+export const contextFor = (): ServiceContext => ({
   db,
   allowedHosts: env().ALLOWED_TARGET_HOSTS,
-  baseUrl: new URL(request.url).origin,
+  baseUrl: env().APP_ORIGIN,
   actor: "dashboard",
 })
 

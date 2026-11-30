@@ -141,3 +141,14 @@ describe("createConnector.health", () => {
     expect(await c.health({ ...target, endpoint: "https://example.com" })).toMatchObject({ status: "offline", error: expect.stringMatching(/allowlist/) })
   })
 })
+
+describe("resolveEndpoint (relative paths)", () => {
+  it("applies the allowlist to relative paths too, so a hostile base URL can't be used", () => {
+    expect(() => resolveEndpoint("/api/sandbox/llm/chat", { baseUrl: "http://evil.example", allowedHosts: ["localhost"] })).toThrow(
+      expect.objectContaining({ code: "not_allowed" }),
+    )
+  })
+  it("rejects backslash protocol-relative tricks", () => {
+    expect(() => resolveEndpoint(String.raw`/\evil.example/chat`, allow)).toThrow(expect.objectContaining({ code: "invalid_url" }))
+  })
+})
