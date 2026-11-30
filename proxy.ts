@@ -16,7 +16,9 @@ export function proxy(request: NextRequest) {
 
   const length = Number(request.headers.get("content-length") ?? 0)
   const type = request.headers.get("content-type") ?? ""
-  if (length > 0 && !type.includes("application/json"))
+  // File uploads (knowledge base) are multipart; the same-origin check above still applies to them.
+  const upload = request.nextUrl.pathname === "/api/kb/upload" && type.startsWith("multipart/form-data")
+  if (length > 0 && !upload && !type.includes("application/json"))
     return NextResponse.json({ error: "Send JSON with content-type: application/json." }, { status: 415 })
 
   return NextResponse.next()

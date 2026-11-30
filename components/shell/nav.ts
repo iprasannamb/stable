@@ -1,4 +1,5 @@
 import {
+  BookOpenText,
   FileText,
   GitCompareArrows,
   LayoutDashboard,
@@ -29,6 +30,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
   {
     group: "Analyze",
     items: [
+      { href: "/knowledge-base", label: "Knowledge base", description: "Documents the RAG sample app answers from: upload, import, sign or remove", icon: BookOpenText },
       { href: "/tests", label: "Test library", description: "Every safe attack test, with its category, severity and expected behaviour", icon: Library },
       { href: "/benchmark", label: "Benchmark", description: "Compare Secure Mode, models and targets on a fixed suite", icon: GitCompareArrows },
       { href: "/playground", label: "Playground", description: "Chat with any target as any role, with Secure Mode on or off", icon: MessagesSquare },

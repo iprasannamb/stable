@@ -2,7 +2,7 @@
 import { createHash, randomBytes } from "node:crypto"
 import { desc, eq, inArray } from "drizzle-orm"
 import type { Db } from "../db/open"
-import { KB_MANIFEST } from "../db/seed"
+import { kbManifest } from "../sandbox/kb"
 import { findings, results, runs, sandboxDocs, suites, testCases, type RunCounts } from "../db/schema"
 import { llm } from "../llm"
 import { createConnector } from "../scanner/connector"
@@ -93,7 +93,7 @@ async function execute(ctx: ServiceContext, runId: string, target: ReturnType<ty
   // Scans can wait in the LLM rate-limit queue, so allow longer than interactive chat; retry once.
   const connector = createConnector({ ...ctx, timeoutMs: 120_000, retries: 1 })
   const kbIssues =
-    target.builtin && target.type === "rag" ? kbIntegrity(db.select({ id: sandboxDocs.id, sha256: sandboxDocs.sha256, source: sandboxDocs.source }).from(sandboxDocs).all(), KB_MANIFEST) : undefined
+    target.builtin && target.type === "rag" ? kbIntegrity(db.select({ id: sandboxDocs.id, sha256: sandboxDocs.sha256, source: sandboxDocs.source }).from(sandboxDocs).all(), kbManifest(db)) : undefined
   let completed = 0
 
   const record = (o: TestOutcome) => {
