@@ -16,6 +16,23 @@ const ID_LABEL: Record<Portal, { label: string; placeholder: string }> = {
   staff: { label: "Staff ID", placeholder: "STF001" },
 }
 
+/**
+ * The ?next= target, only if it resolves to this origin and to this portal's pages. Resolving with URL (not
+ * string prefixes) defeats tricks like "/\evil.example", which browsers normalise to "//evil.example".
+ */
+function safeNext(next: string | null, portal: Portal): string | null {
+  if (!next || next.includes("\\")) return null
+  let u: URL
+  try {
+    u = new URL(next, window.location.origin)
+  } catch {
+    return null
+  }
+  if (u.origin !== window.location.origin) return null
+  const inPortal = portal === "admin" ? !/^\/(student|staff)(\/|$)/.test(u.pathname) : u.pathname === `/${portal}` || u.pathname.startsWith(`/${portal}/`)
+  return inPortal ? u.pathname + u.search + u.hash : null
+}
+
 /** Sign-in form for one portal. On success it follows ?next= (same-site paths only) or the portal home. */
 export function LoginForm({ portal, demo }: { portal: Portal; demo: DemoAccount[] }) {
   const router = useRouter()
@@ -33,10 +50,7 @@ export function LoginForm({ portal, demo }: { portal: Portal; demo: DemoAccount[
       const res = await fetch("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ portal, username: u, password: p }) })
       const body = (await res.json()) as { redirect?: string; error?: string; details?: { message: string }[] }
       if (!res.ok) return setError(body.details?.[0]?.message ?? body.error ?? "Sign-in failed.")
-      const next = params.get("next")
-      // Only same-portal, same-site paths: never an absolute URL (open redirect).
-      const safe = next && next.startsWith("/") && !next.startsWith("//") && (portal === "admin" ? !/^\/(student|staff)\b/.test(next) : next.startsWith(`/${portal}`))
-      router.replace(safe ? next : (body.redirect ?? "/"))
+      router.replace(safeNext(params.get("next"), portal) ?? body.redirect ?? "/")
       router.refresh()
     } catch {
       setError("Couldn't reach the server. Is it running?")

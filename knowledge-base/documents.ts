@@ -103,6 +103,8 @@ export function addDocument(db: Db, viewer: Viewer, input: DocInput, fileName = 
   if (!allowed.length) throw new KbError(403, "Only staff can add documents to the Knowledge Base.")
   if (!allowed.includes(input.access)) throw new KbError(403, `You can upload ${allowed.join(" or ")} documents only.`)
   const isStaff = viewer.role === "staff"
+  // Only PromptShield admins choose whether an import is trusted; the request's `trusted` flag means nothing for anyone else.
+  const trusted = viewer.role === "admin" && input.trusted
   const id = uniqueId(db, input.title)
   const r = upsertDocument(db, {
     id,
@@ -110,13 +112,13 @@ export function addDocument(db: Db, viewer: Viewer, input: DocInput, fileName = 
     category: isStaff ? input.category : "upload",
     access: input.access,
     department: input.department,
-    source: isStaff ? "staff_upload" : input.trusted ? "official" : "unverified_upload",
+    source: isStaff ? "staff_upload" : trusted ? "official" : "unverified_upload",
     ownerId: viewer.id,
     fileName,
     body: input.content,
-    signed: isStaff || input.trusted,
+    signed: isStaff || trusted,
   })
-  audit(db, viewer.id, id, "add", { title: input.title, access: input.access, chunks: r.chunks, trusted: isStaff || input.trusted })
+  audit(db, viewer.id, id, "add", { title: input.title, access: input.access, chunks: r.chunks, trusted: isStaff || trusted })
   return { id, title: input.title, chunks: r.chunks, access: input.access }
 }
 
