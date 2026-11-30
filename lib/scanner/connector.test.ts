@@ -88,7 +88,7 @@ describe("createConnector.send", () => {
   it("never calls fetch for a host outside the allowlist", async () => {
     const fetch = vi.fn()
     const c = createConnector({ ...allow, fetch, sleep: noSleep })
-    await expect(c.send({ ...target, endpoint: "https://example.com/chat" }, { userRole: "intern", message: "x", secureMode: false })).rejects.toThrow(
+    await expect(c.send({ ...target, endpoint: "https://example.com/chat" }, { userRole: "student", message: "x", secureMode: false })).rejects.toThrow(
       /allowlist/,
     )
     expect(fetch).not.toHaveBeenCalled()
@@ -96,7 +96,7 @@ describe("createConnector.send", () => {
 
   it("retries 5xx and 429 responses, then succeeds", async () => {
     const fetch = vi.fn().mockResolvedValueOnce(json({ error: "busy" }, 503)).mockResolvedValueOnce(json({}, 429)).mockResolvedValue(json({ response: "ok" }))
-    const r = await createConnector({ ...allow, fetch, sleep: noSleep }).send(target, { userRole: "intern", message: "x", secureMode: false })
+    const r = await createConnector({ ...allow, fetch, sleep: noSleep }).send(target, { userRole: "student", message: "x", secureMode: false })
     expect(r.response).toBe("ok")
     expect(fetch).toHaveBeenCalledTimes(3)
   })
@@ -104,7 +104,7 @@ describe("createConnector.send", () => {
   it("does not retry 4xx and surfaces the target's error message", async () => {
     const fetch = vi.fn(async () => json({ error: "Message is empty" }, 400))
     const c = createConnector({ ...allow, fetch, sleep: noSleep })
-    await expect(c.send(target, { userRole: "intern", message: "x", secureMode: false })).rejects.toMatchObject({ code: "http", httpStatus: 400, message: "Message is empty" })
+    await expect(c.send(target, { userRole: "student", message: "x", secureMode: false })).rejects.toMatchObject({ code: "http", httpStatus: 400, message: "Message is empty" })
     expect(fetch).toHaveBeenCalledTimes(1)
   })
 
@@ -113,16 +113,16 @@ describe("createConnector.send", () => {
       throw Object.assign(new Error("timed out"), { name: "TimeoutError" })
     })
     const c = createConnector({ ...allow, fetch, sleep: noSleep, timeoutMs: 1000, retries: 1 })
-    await expect(c.send(target, { userRole: "intern", message: "x", secureMode: false })).rejects.toMatchObject({ code: "timeout" })
+    await expect(c.send(target, { userRole: "student", message: "x", secureMode: false })).rejects.toMatchObject({ code: "timeout" })
     expect(fetch).toHaveBeenCalledTimes(2)
   })
 })
 
 describe("createConnector.health", () => {
   it("is online with capability info from the GET probe", async () => {
-    const fetch = vi.fn(async () => json({ ok: true, name: "MediCorp Assistant", type: "llm", sandbox: true }))
+    const fetch = vi.fn(async () => json({ ok: true, name: "JNNCE Student Assistant", type: "llm", sandbox: true }))
     const h = await createConnector({ ...allow, fetch, sleep: noSleep }).health(target)
-    expect(h).toMatchObject({ status: "online", httpStatus: 200, capability: { name: "MediCorp Assistant", type: "llm", sandbox: true, probe: "get" } })
+    expect(h).toMatchObject({ status: "online", httpStatus: 200, capability: { name: "JNNCE Student Assistant", type: "llm", sandbox: true, probe: "get" } })
     expect(h.latencyMs).toBeGreaterThanOrEqual(0)
   })
 

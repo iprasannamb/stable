@@ -7,7 +7,7 @@
  */
 import { z } from "zod"
 
-export type ConnectorRole = "intern" | "staff" | "admin"
+export type ConnectorRole = "student" | "staff" | "admin"
 
 export type TargetConfig = {
   id: string
@@ -239,7 +239,7 @@ export function createConnector(opts: ConnectorOptions) {
           }
         }
         if (res.status !== 405 && res.status !== 404) throw new ConnectorError("http", await readError(res), res.status)
-        const probe = await this.send(target, { userRole: "intern", message: "Hello", secureMode: false })
+        const probe = await this.send(target, { userRole: "student", message: "Hello", secureMode: false })
         return { status: "online", latencyMs: probe.latencyMs, httpStatus: probe.status, capability: { probe: "post" }, checkedAt }
       } catch (e) {
         const err = e instanceof ConnectorError ? e : new ConnectorError("network", e instanceof Error ? e.message : String(e))

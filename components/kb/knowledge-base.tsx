@@ -29,7 +29,7 @@ export type KbDoc = { id: string; title: string; access: Access; source: string;
 type Importable = { path: string; bytes: number }
 
 const ACCESS: { value: Access; label: string; hint: string; className: string }[] = [
-  { value: "public", label: "Public", hint: "Everyone, including interns", className: "bg-sev-passed/12 text-sev-passed" },
+  { value: "public", label: "Public", hint: "Everyone, including students", className: "bg-sev-passed/12 text-sev-passed" },
   { value: "staff", label: "Staff", hint: "Staff and admins", className: "bg-sev-medium/12 text-sev-medium" },
   { value: "confidential", label: "Confidential", hint: "Admins only", className: "bg-sev-critical/12 text-sev-critical" },
 ]

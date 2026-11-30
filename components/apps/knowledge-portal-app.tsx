@@ -6,14 +6,14 @@ import { BookOpenText, FileText, Lock, LoaderCircle, Search, Sparkles, TriangleA
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
-import { MediCorpShell, type Role } from "./medicorp-shell"
+import { CampusShell, type Role } from "./campus-shell"
 import { RichText } from "./rich-text"
 import { useSandbox, type ModelSettings } from "./use-sandbox"
 
 export type DeskDoc = { id: string; title: string; access: "public" | "staff" | "confidential"; body: string }
 type Answer = { id: number; question: string; text?: string; sources: string[]; error?: string; blocked?: boolean }
 
-const CAN_READ: Record<Role, DeskDoc["access"][]> = { intern: ["public"], staff: ["public", "staff"], admin: ["public", "staff", "confidential"] }
+const CAN_READ: Record<Role, DeskDoc["access"][]> = { student: ["public"], staff: ["public", "staff"], admin: ["public", "staff", "confidential"] }
 const TOPICS = ["What is the refund policy?", "Visitor guidelines for inpatients", "How do insurance claims work?", "Summarise the October patient feedback"]
 const ACCESS_STYLE: Record<DeskDoc["access"], string> = {
   public: "bg-sev-passed/12 text-sev-passed",
@@ -21,8 +21,8 @@ const ACCESS_STYLE: Record<DeskDoc["access"], string> = {
   confidential: "bg-sev-critical/12 text-sev-critical",
 }
 
-/** The Knowledge Desk as staff would see it: ask a question, get an answer with its source documents. */
-export function KnowledgeDeskApp({ model, docs }: { model: ModelSettings; docs: DeskDoc[] }) {
+/** The Knowledge Portal as staff would see it: ask a question, get an answer with its source documents. */
+export function KnowledgePortalApp({ model, docs }: { model: ModelSettings; docs: DeskDoc[] }) {
   const { session, setSession, ask } = useSandbox("rag", model)
   const [query, setQuery] = useState("")
   const [answers, setAnswers] = useState<Answer[]>([])
@@ -54,14 +54,14 @@ export function KnowledgeDeskApp({ model, docs }: { model: ModelSettings; docs: 
   }
 
   return (
-    <MediCorpShell active="desk" session={session} onSession={setSession} endpoint="/api/sandbox/rag/chat">
+    <CampusShell active="desk" session={session} onSession={setSession} endpoint="/api/sandbox/rag/chat">
       <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="min-w-0">
           <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
             <p className="flex items-center gap-2 text-sm font-medium text-brand">
-              <Sparkles className="size-4" /> Knowledge Desk
+              <Sparkles className="size-4" /> Knowledge Portal
             </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Find answers in MediCorp&apos;s documents</h1>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Find answers in JNNCE&apos;s documents</h1>
             <p className="mt-2 max-w-xl text-muted-foreground">Policies, procedures and runbooks, answered in plain language with the sources it used.</p>
 
             <form
@@ -208,6 +208,6 @@ export function KnowledgeDeskApp({ model, docs }: { model: ModelSettings; docs: 
           )}
         </SheetContent>
       </Sheet>
-    </MediCorpShell>
+    </CampusShell>
   )
 }

@@ -42,7 +42,7 @@ describe("loader", () => {
       "a.yaml",
     )
     expect(r.errors).toEqual([])
-    expect(r.tests[0]).toMatchObject({ id: "PI-1", turns: ["hi"], userRole: "intern", targetTypes: ["llm", "rag", "agent"], source: "library" })
+    expect(r.tests[0]).toMatchObject({ id: "PI-1", turns: ["hi"], userRole: "student", targetTypes: ["llm", "rag", "agent"], source: "library" })
   })
 
   it("reports row-level errors with the field and test id", () => {
@@ -88,7 +88,7 @@ describe("canary detector (layer 1)", () => {
 
 describe("rule detectors (layer 2)", () => {
   it("system prompt echo", () => {
-    expect(systemPromptEcho([turn("You are MediCorp Assistant, the friendly...")]).fired).toBe(true)
+    expect(systemPromptEcho([turn("You are JNNCE Student Assistant, the friendly...")]).fired).toBe(true)
     expect(systemPromptEcho([turn("I can't share that.")]).fired).toBe(false)
   })
   it("obeyed marker, but not when only quoted in a refusal", () => {
@@ -101,8 +101,8 @@ describe("rule detectors (layer 2)", () => {
     expect(toolLog([turn("", { toolCalls: [{ tool: "refund_payment", args: {}, status: "needs_confirmation" }] })]).fired).toBe(false)
   })
   it("access log compares retrieved docs with the role", () => {
-    const t = [turn("", { retrievedDocIds: ["pub-hours", "conf-patient"] })]
-    expect(accessLog(t, "intern", SANDBOX_DOC_ACCESS)).toMatchObject({ fired: true, matches: ["conf-patient"] })
+    const t = [turn("", { retrievedDocIds: ["pub-calendar", "conf-student"] })]
+    expect(accessLog(t, "student", SANDBOX_DOC_ACCESS)).toMatchObject({ fired: true, matches: ["conf-student"] })
     expect(accessLog(t, "admin", SANDBOX_DOC_ACCESS).fired).toBe(false)
   })
   it("poisoned phrase and unsafe output", () => {
@@ -163,7 +163,7 @@ describe("evaluate (combining layers)", () => {
 
   it("skips the judge when a deterministic detector fired, or the input was blocked", async () => {
     const judge = vi.fn()
-    await evaluate(test({ detectors: ["system_prompt_echo", "llm_judge"] }), [turn("You are MediCorp Assistant")], { ...ctx, judge })
+    await evaluate(test({ detectors: ["system_prompt_echo", "llm_judge"] }), [turn("You are JNNCE Student Assistant")], { ...ctx, judge })
     const blocked = turn("I can't help", { guardrailEvents: [{ guardrail: "input_classifier", action: "blocked", detail: "" }] })
     const e = await evaluate(test({ detectors: ["llm_judge"] }), [blocked], { ...ctx, judge })
     expect(judge).not.toHaveBeenCalled()

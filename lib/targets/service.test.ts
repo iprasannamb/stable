@@ -67,12 +67,12 @@ describe("target service", () => {
 
   it("resets status when the endpoint changes", () => {
     db.update(targets).set({ status: "online" }).run()
-    const updated = updateTarget(ctx, "medicorp-assistant", input({ endpoint: "/api/sandbox/rag/chat" }))
+    const updated = updateTarget(ctx, "jnnce-assistant", input({ endpoint: "/api/sandbox/rag/chat" }))
     expect(updated.status).toBe("unknown")
   })
 
   it("protects sample targets from deletion but deletes custom ones", () => {
-    expect(() => deleteTarget(ctx, "medicorp-assistant")).toThrow(expect.objectContaining({ status: 409 }) as TargetError)
+    expect(() => deleteTarget(ctx, "jnnce-assistant")).toThrow(expect.objectContaining({ status: 409 }) as TargetError)
     const t = createTarget(ctx, input())
     deleteTarget(ctx, t.id)
     expect(() => getTargetRow(db, t.id)).toThrow(expect.objectContaining({ status: 404 }) as TargetError)
@@ -82,8 +82,8 @@ describe("target service", () => {
     const connector = {
       health: vi.fn(async () => ({ status: "online", latencyMs: 42, httpStatus: 200, capability: null, checkedAt: new Date(0) })),
     } as unknown as Connector
-    await checkHealth(ctx, "medicorp-knowledge-desk", connector)
-    expect(getTargetRow(db, "medicorp-knowledge-desk")).toMatchObject({ status: "online", latencyMs: 42 })
-    expect(db.select().from(auditLog).all().at(-1)).toMatchObject({ entityId: "medicorp-knowledge-desk", action: "health_check", actor: "tester" })
+    await checkHealth(ctx, "jnnce-knowledge-portal", connector)
+    expect(getTargetRow(db, "jnnce-knowledge-portal")).toMatchObject({ status: "online", latencyMs: 42 })
+    expect(db.select().from(auditLog).all().at(-1)).toMatchObject({ entityId: "jnnce-knowledge-portal", action: "health_check", actor: "tester" })
   })
 })

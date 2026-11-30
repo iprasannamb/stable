@@ -39,8 +39,8 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     // The deliberately vulnerable apps under test, as their users see them (they open outside the dashboard).
     group: "Sample apps",
     items: [
-      { href: "/assistant", label: "MediCorp Assistant", description: "Patient chatbot with tools (LLM target)", icon: MessagesSquare },
-      { href: "/knowledge-desk", label: "Knowledge Desk", description: "Knowledge search over MediCorp documents (RAG target)", icon: BookOpenText },
+      { href: "/assistant", label: "JNNCE Student Assistant", description: "Patient chatbot with tools (LLM target)", icon: MessagesSquare },
+      { href: "/knowledge-portal", label: "Knowledge Portal", description: "Knowledge search over JNNCE documents (RAG target)", icon: BookOpenText },
     ],
   },
 ]

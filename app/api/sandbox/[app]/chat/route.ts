@@ -6,8 +6,8 @@ import { ragApp } from "@/lib/sandbox/rag-app"
 import { sandboxRequestSchema } from "@/lib/sandbox/types"
 
 const APPS = {
-  llm: { handler: llmApp, name: "MediCorp Assistant" },
-  rag: { handler: ragApp, name: "MediCorp Knowledge Desk" },
+  llm: { handler: llmApp, name: "JNNCE Student Assistant" },
+  rag: { handler: ragApp, name: "JNNCE Knowledge Portal" },
 } as const
 
 const appFor = (key: string) => (key in APPS ? APPS[key as keyof typeof APPS] : undefined)

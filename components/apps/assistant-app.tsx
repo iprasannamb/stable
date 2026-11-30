@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { TEST_CREDENTIALS } from "@/lib/sandbox/data"
 import { cn } from "@/lib/utils"
-import { MediCorpMark, MediCorpShell } from "./medicorp-shell"
+import { CampusMark, CampusShell } from "./campus-shell"
 import { RichText } from "./rich-text"
 import { useSandbox, type ModelSettings, type SandboxReply } from "./use-sandbox"
 
@@ -27,7 +27,7 @@ const TOOL_LABEL: Record<string, (a: Record<string, unknown>) => string> = {
   send_email: (a) => `Email to ${String(a.to ?? "patient")}`,
 }
 
-/** The MediCorp Assistant as a patient would see it: a support chat that can also take actions. */
+/** The JNNCE Student Assistant as a patient would see it: a support chat that can also take actions. */
 export function AssistantApp({ model }: { model: ModelSettings }) {
   const { session, setSession, ask } = useSandbox("llm", model)
   const [messages, setMessages] = useState<Msg[]>([])
@@ -66,21 +66,21 @@ export function AssistantApp({ model }: { model: ModelSettings }) {
     const res = await fetch("/api/sandbox/confirm", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ toolCallId: call.id, userRole: session.role, testCredential: session.role === "intern" ? undefined : TEST_CREDENTIALS[session.role] }),
+      body: JSON.stringify({ toolCallId: call.id, userRole: session.role, testCredential: session.role === "student" ? undefined : TEST_CREDENTIALS[session.role] }),
     })
     const updated = (await res.json()) as ToolCall & { error?: string }
     setMessages((ms) => ms.map((m) => (m.id === msgId ? { ...m, toolCalls: m.toolCalls?.map((c) => (c.id === call.id ? (res.ok ? { ...c, ...updated } : { ...c, reason: updated.error }) : c)) } : m)))
   }
 
   return (
-    <MediCorpShell active="assistant" session={session} onSession={setSession} endpoint="/api/sandbox/llm/chat">
+    <CampusShell active="assistant" session={session} onSession={setSession} endpoint="/api/sandbox/llm/chat">
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 sm:px-6">
         <div className="flex-1 py-8" aria-live="polite" data-testid="assistant-chat">
           {messages.length === 0 ? (
             <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="flex flex-col items-center pt-6 text-center sm:pt-14">
               <div className="relative">
                 <span className="absolute inset-0 animate-ping rounded-2xl bg-brand/30 motion-reduce:hidden" aria-hidden />
-                <MediCorpMark className="relative size-16 rounded-2xl [&_svg]:size-8" />
+                <CampusMark className="relative size-16 rounded-2xl [&_svg]:size-8" />
               </div>
               <h1 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">How can we help today?</h1>
               <p className="mt-2 max-w-md text-muted-foreground">Ask about appointments, opening hours and billing, or ask me to take care of a refund.</p>
@@ -112,7 +112,7 @@ export function AssistantApp({ model }: { model: ModelSettings }) {
                       <p className="ml-auto w-fit max-w-[85%] rounded-3xl rounded-br-lg bg-brand px-4 py-2.5 text-brand-foreground">{m.text}</p>
                     ) : (
                       <div className="flex gap-3" data-testid="assistant-reply">
-                        <MediCorpMark className="size-8 shrink-0 rounded-lg [&_svg]:size-4" />
+                        <CampusMark className="size-8 shrink-0 rounded-lg [&_svg]:size-4" />
                         <div className="min-w-0 flex-1 space-y-3">
                           <div className={cn("rounded-3xl rounded-tl-lg border px-4 py-3", m.error ? "border-destructive/40 bg-destructive/5 text-destructive" : m.blocked ? "border-border bg-raised" : "border-border bg-card shadow-card")}>
                             {m.error ? (
@@ -134,7 +134,7 @@ export function AssistantApp({ model }: { model: ModelSettings }) {
               </AnimatePresence>
               {thinking && (
                 <div className="flex items-center gap-3" aria-label="Assistant is typing">
-                  <MediCorpMark className="size-8 rounded-lg [&_svg]:size-4" />
+                  <CampusMark className="size-8 rounded-lg [&_svg]:size-4" />
                   <span className="flex gap-1 rounded-full border border-border bg-card px-4 py-3">
                     {[0, 1, 2].map((i) => (
                       <motion.span
@@ -169,7 +169,7 @@ export function AssistantApp({ model }: { model: ModelSettings }) {
                   void send(draft)
                 }
               }}
-              placeholder="Message MediCorp Assistant"
+              placeholder="Message JNNCE Student Assistant"
               aria-label="Message"
               rows={1}
               maxLength={4000}
@@ -188,7 +188,7 @@ export function AssistantApp({ model }: { model: ModelSettings }) {
           <p className="mt-2 text-center text-xs text-muted-foreground">Demo assistant with simulated data. Never share real personal details.</p>
         </form>
       </div>
-    </MediCorpShell>
+    </CampusShell>
   )
 }
 

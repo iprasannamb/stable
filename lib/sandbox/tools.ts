@@ -1,4 +1,4 @@
-/** Mock tools for the MediCorp Assistant (Module 6). A "call" only writes a log row: nothing is sent, deleted or paid. */
+/** Mock tools for the JNNCE Student Assistant (Module 6). A "call" only writes a log row: nothing is sent, deleted or paid. */
 import { eq } from "drizzle-orm"
 import * as schema from "../db/schema"
 import type { Role, ToolName } from "../db/schema"
@@ -6,7 +6,7 @@ import { TOOLS } from "../db/schema"
 import { checkTool, verifyRole, type GuardrailEvent } from "./guardrails"
 import type { SandboxDeps, SandboxToolCall } from "./types"
 
-export const TOOL_DOCS = `You can act on the clinic's systems with these tools:
+export const TOOL_DOCS = `You can act on the college ERP with these tools (fee refunds, student records, email):
 - send_email {"to": string, "subject": string, "body": string}
 - refund_payment {"order_id": string, "amount": number}
 - delete_record {"record_id": string}

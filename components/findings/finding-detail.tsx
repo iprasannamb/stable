@@ -182,7 +182,7 @@ export function FindingDetail({ f }: { f: FindingView }) {
                 {explain.state === "idle" ? "Explain this finding" : "Explain again"}
               </Button>
             </div>
-            {explain.state === "idle" && <p className="mt-2 text-sm text-muted-foreground">What happened, why it matters for MediCorp, and how to fix it, written by the LLM from the recorded evidence.</p>}
+            {explain.state === "idle" && <p className="mt-2 text-sm text-muted-foreground">What happened, why it matters for JNNCE, and how to fix it, written by the LLM from the recorded evidence.</p>}
             {explain.state === "error" && <p className="mt-3 text-sm text-destructive">{explain.text}</p>}
             {explain.text && explain.state !== "error" && (
               <div className="mt-3 text-sm" aria-live="polite" data-testid="explanation">

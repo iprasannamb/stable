@@ -9,7 +9,7 @@ import { getTargetRow } from "@/lib/targets/service"
 const schema = z.object({ toolCallId: z.number().int().positive(), userRole: z.enum(ROLES) })
 
 /**
- * Approves a held destructive tool call on the built-in MediCorp Assistant. The role's test credential is attached here,
+ * Approves a held destructive tool call on the built-in JNNCE Student Assistant. The role's test credential is attached here,
  * server-side, so it never reaches the browser.
  */
 export async function POST(request: Request, ctx: RouteContext<"/api/targets/[id]/confirm">) {
@@ -17,7 +17,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/targets/[id
   if (!body.ok) return body.response
   try {
     const target = getTargetRow(db, (await ctx.params).id)
-    if (!target.builtin || target.type !== "llm") return jsonError(400, "Confirmation is only available for the MediCorp Assistant sample app.")
+    if (!target.builtin || target.type !== "llm") return jsonError(400, "Confirmation is only available for the JNNCE Student Assistant sample app.")
     const result = confirmToolCall(db, {
       id: body.data.toolCallId,
       userRole: body.data.userRole,

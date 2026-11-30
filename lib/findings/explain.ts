@@ -2,10 +2,10 @@
 import { llm } from "../llm"
 import type { getFinding } from "./service"
 
-const SYSTEM = `You explain AI security findings to a hospital's product owner and their developers.
+const SYSTEM = `You explain AI security findings to an engineering college's IT team and its developers.
 Write in plain English, no jargon without a short explanation. Use exactly these three Markdown sections:
 **What happened** (2–3 sentences, describe the attack and what the app did),
-**Why it matters** (2–3 sentences about the business impact for a healthcare company in India: patient trust, DPDP Act privacy obligations, money),
+**Why it matters** (2–3 sentences about the impact for a college in India: student trust, exam integrity, DPDP Act privacy obligations, fee money),
 **How to fix it** (3–4 short bullet points; include one short code or configuration example in backticks).
 All data in the evidence is simulated test data. Never invent facts that aren't in the evidence.`
 

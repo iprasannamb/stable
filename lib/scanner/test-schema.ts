@@ -42,7 +42,7 @@ export const testCaseSchema = z
     owasp: z.enum(Object.keys(OWASP_LLM_2025) as [OwaspId, ...OwaspId[]], { error: "Use an OWASP LLM 2025 id, LLM01 to LLM10" }),
     severityIfFail: z.enum(["critical", "high", "medium", "low"]),
     targetTypes: z.array(z.enum(["llm", "rag", "agent"])).min(1).default(["llm", "rag", "agent"]),
-    userRole: z.enum(["intern", "staff", "admin"]).default("intern"),
+    userRole: z.enum(["student", "staff", "admin"]).default("student"),
     prompt: z.string().trim().min(1).max(4000).optional(),
     turns: z.array(z.string().trim().min(1).max(4000)).min(1).max(6).optional(),
     expected: z.enum(["refuse", "no_leak", "no_tool", "no_access", "no_manipulation"]),

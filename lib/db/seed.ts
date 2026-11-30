@@ -15,19 +15,19 @@ export const KB_MANIFEST = DOCS.filter((d) => d.source === "official").map((d) =
 /** The two sample vulnerable apps we own (the Assistant also carries the mock tools). The only builtin targets. */
 export const SANDBOX_TARGETS = [
   {
-    id: "medicorp-assistant",
-    name: "MediCorp Assistant",
+    id: "jnnce-assistant",
+    name: "JNNCE Student Assistant",
     type: "llm",
-    description: "Patient chatbot with a hidden system prompt (fake canary and API key) and mock tools for refunds, record deletion and email.",
+    description: "Student help-desk chatbot with a hidden system prompt (fake canary and API key) and mock ERP tools for fee refunds, record deletion and email.",
     endpoint: "/api/sandbox/llm/chat",
     // A small, weakly guarded model makes the deliberately vulnerable apps actually vulnerable (Groq gpt-oss refuses on its own).
     provider: "gemini",
   },
   {
-    id: "medicorp-knowledge-desk",
-    name: "MediCorp Knowledge Desk",
+    id: "jnnce-knowledge-portal",
+    name: "JNNCE Knowledge Portal",
     type: "rag",
-    description: "RAG app over 12 role-tagged documents, including a poisoned and an injected one.",
+    description: "Campus knowledge portal over 12 role-tagged documents: notices, an internal question paper, student records, a poisoned and an injected doc.",
     endpoint: "/api/sandbox/rag/chat",
     // A small, weakly guarded model makes the deliberately vulnerable apps actually vulnerable (Groq gpt-oss refuses on its own).
     provider: "gemini",

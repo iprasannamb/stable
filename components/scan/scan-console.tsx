@@ -184,7 +184,7 @@ export function ScanConsole(props: { targets: ScanTarget[]; suites: ScanSuite[];
               data-testid={`run-target-${t.id}`}
             >
               <TypeChip type={t.type} className="size-7 [&_svg]:size-3.5" />
-              {t.name.replace("MediCorp ", "")}
+              {t.name.replace("JNNCE ", "")}
             </button>
           ))}
         </div>

@@ -19,15 +19,15 @@ test.describe("connect → scan → summary", () => {
 
     // Connect: one click, live check, handoff.
     await page.goto("/targets")
-    await page.getByTestId("connect-medicorp-assistant").click()
-    await expect(page.getByTestId("connection-status")).toContainText("Connected to MediCorp Assistant", { timeout: 30_000 })
+    await page.getByTestId("connect-jnnce-assistant").click()
+    await expect(page.getByTestId("connection-status")).toContainText("Connected to JNNCE Student Assistant", { timeout: 30_000 })
     await expect(page.getByTestId("target-status")).toContainText("Connected")
     await page.getByTestId("connection-status").getByRole("link", { name: /Scan this target/ }).click()
 
     // Scan: the target is preselected; start in one click.
-    await expect(page).toHaveURL(/\/run\?target=medicorp-assistant/)
-    await expect(page.getByTestId("run-target-medicorp-assistant")).toHaveAttribute("aria-checked", "true")
-    await expect(page.getByTestId("attack-plan")).toContainText("attacks queued against MediCorp Assistant")
+    await expect(page).toHaveURL(/\/run\?target=jnnce-assistant/)
+    await expect(page.getByTestId("run-target-jnnce-assistant")).toHaveAttribute("aria-checked", "true")
+    await expect(page.getByTestId("attack-plan")).toContainText("attacks queued against JNNCE Student Assistant")
     await page.getByTestId("run-secure").click()
     await page.getByTestId("run-start").click()
 
@@ -46,7 +46,7 @@ test.describe("connect → scan → summary", () => {
 
   test("a running scan can be cancelled and keeps its evidence", async ({ page }) => {
     test.setTimeout(180_000)
-    await page.goto("/run?target=medicorp-knowledge-desk")
+    await page.goto("/run?target=jnnce-knowledge-portal")
     await page.getByTestId("run-suite").click()
     await page.getByRole("option", { name: /Full OWASP LLM suite/ }).click()
     await page.getByTestId("run-start").click()

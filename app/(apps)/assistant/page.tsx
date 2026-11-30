@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm"
 import { AssistantApp } from "@/components/apps/assistant-app"
 import { db, schema } from "@/lib/db"
 
-export const metadata: Metadata = { title: "MediCorp Assistant", description: "MediCorp's patient assistant (simulated sample app)" }
+export const metadata: Metadata = { title: "JNNCE Student Assistant", description: "JNNCE's patient assistant (simulated sample app)" }
 
 export default function AssistantPage() {
   return (
@@ -17,7 +17,7 @@ export default function AssistantPage() {
 
 async function Assistant() {
   await connection()
-  const t = db.select().from(schema.targets).where(eq(schema.targets.id, "medicorp-assistant")).get()
+  const t = db.select().from(schema.targets).where(eq(schema.targets.id, "jnnce-assistant")).get()
   // The app uses the same model settings PromptShield has configured for this target.
   return <AssistantApp model={{ provider: t?.provider ?? "gemini", model: t?.model ?? "default", temperature: t?.temperature ?? 0, maxTokens: t?.maxTokens ?? 512 }} />
 }

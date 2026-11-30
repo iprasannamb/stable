@@ -33,7 +33,7 @@ export const targetInputSchema = z
       .default(512),
     secureModeDefault: z.boolean().default(false),
     // Omitted or undefined = keep the stored value (credentials are never sent back unmasked).
-    testCredentials: z.object({ intern: credential, staff: credential, admin: credential }).partial().default({}),
+    testCredentials: z.object({ student: credential, staff: credential, admin: credential }).partial().default({}),
   })
   .refine((t) => isApprovedModel(t.provider, t.model), {
     path: ["model"],

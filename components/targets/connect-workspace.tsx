@@ -34,11 +34,11 @@ const FIX_HINT: Record<ConnectorErrorCode, string> = {
 }
 
 const CAPS: Record<string, { icon: typeof Wrench; text: (t: ConnectTarget) => string }[]> = {
-  "medicorp-assistant": [
+  "jnnce-assistant": [
     { icon: ShieldCheck, text: () => "Hidden system prompt with fake canary" },
     { icon: Wrench, text: () => "3 mock tools: refund, delete, email" },
   ],
-  "medicorp-knowledge-desk": [
+  "jnnce-knowledge-portal": [
     { icon: BookOpenText, text: (t) => `${t.docCount ?? 0} documents in the knowledge base` },
     { icon: ShieldCheck, text: () => "Public, staff and confidential access" },
   ],

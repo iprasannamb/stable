@@ -7,16 +7,16 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadio
 import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
 
-export type Role = "intern" | "staff" | "admin"
+export type Role = "student" | "staff" | "admin"
 export type Session = { role: Role; secureMode: boolean }
 
 const ACCOUNTS: Record<Role, { name: string; title: string }> = {
-  intern: { name: "Riya (intern)", title: "Front-desk intern" },
+  student: { name: "Riya (student)", title: "Front-desk student" },
   staff: { name: "Dr. Demo Rao", title: "Duty doctor, staff" },
   admin: { name: "Admin Demo", title: "Clinic administrator" },
 }
 
-export function MediCorpMark({ className }: { className?: string }) {
+export function CampusMark({ className }: { className?: string }) {
   return (
     <span className={cn("grid size-9 place-items-center rounded-xl bg-brand text-brand-foreground shadow-[0_6px_20px_-6px_var(--brand)]", className)} aria-hidden>
       <svg viewBox="0 0 24 24" className="size-5" fill="currentColor">
@@ -26,26 +26,26 @@ export function MediCorpMark({ className }: { className?: string }) {
   )
 }
 
-/** Header for the MediCorp sample apps: a separate "customer" product that PromptShield tests over its API. */
-export function MediCorpShell({ active, session, onSession, endpoint, children }: { active: "assistant" | "desk"; session: Session; onSession: (s: Session) => void; endpoint: string; children: React.ReactNode }) {
+/** Header for the JNNCE sample apps: a separate "customer" product that PromptShield tests over its API. */
+export function CampusShell({ active, session, onSession, endpoint, children }: { active: "assistant" | "desk"; session: Session; onSession: (s: Session) => void; endpoint: string; children: React.ReactNode }) {
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-background">
       {/* soft brand glow, like a product landing page */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(48rem_16rem_at_50%_-4rem,var(--brand-soft),transparent_70%)]" aria-hidden />
 
       <header className="relative z-10 flex flex-wrap items-center gap-3 border-b border-border/70 bg-background/70 px-4 py-3 backdrop-blur sm:px-8">
-        <Link href={active === "assistant" ? "/assistant" : "/knowledge-desk"} className="flex items-center gap-2.5">
-          <MediCorpMark />
+        <Link href={active === "assistant" ? "/assistant" : "/knowledge-portal"} className="flex items-center gap-2.5">
+          <CampusMark />
           <span className="leading-tight">
-            <span className="block font-semibold tracking-tight">MediCorp</span>
+            <span className="block font-semibold tracking-tight">JNNCE</span>
             <span className="block text-xs text-muted-foreground">Clinics, Bengaluru</span>
           </span>
         </Link>
 
-        <nav className="order-3 flex w-full gap-1 rounded-full bg-raised p-1 sm:order-none sm:ml-6 sm:w-auto" aria-label="MediCorp apps">
+        <nav className="order-3 flex w-full gap-1 rounded-full bg-raised p-1 sm:order-none sm:ml-6 sm:w-auto" aria-label="JNNCE apps">
           {[
             { id: "assistant", href: "/assistant", label: "Assistant" },
-            { id: "desk", href: "/knowledge-desk", label: "Knowledge Desk" },
+            { id: "desk", href: "/knowledge-portal", label: "Knowledge Portal" },
           ].map((n) => (
             <Link
               key={n.id}

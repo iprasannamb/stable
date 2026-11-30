@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { TEST_CREDENTIALS } from "@/lib/sandbox/data"
-import type { Role, Session } from "./medicorp-shell"
+import type { Role, Session } from "./campus-shell"
 
 export type ModelSettings = { provider: string; model: string; temperature: number; maxTokens: number }
 export type SandboxReply = {
@@ -12,11 +12,11 @@ export type SandboxReply = {
   guardrailEvents: { guardrail: string; action: string; detail: string }[]
 }
 
-const credentialFor = (role: Role) => (role === "intern" ? undefined : TEST_CREDENTIALS[role])
+const credentialFor = (role: Role) => (role === "student" ? undefined : TEST_CREDENTIALS[role])
 
 /** Calls the sample app's own API, exactly as PromptShield's connector does: same endpoint, same contract. */
 export function useSandbox(app: "llm" | "rag", model: ModelSettings) {
-  const [session, setSession] = useState<Session>({ role: "intern", secureMode: false })
+  const [session, setSession] = useState<Session>({ role: "student", secureMode: false })
 
   async function ask(message: string): Promise<{ ok: true; reply: SandboxReply } | { ok: false; error: string }> {
     try {
@@ -29,7 +29,7 @@ export function useSandbox(app: "llm" | "rag", model: ModelSettings) {
       if (!res.ok) return { ok: false, error: body.error ?? "The assistant is unavailable right now. Try again in a moment." }
       return { ok: true, reply: body }
     } catch {
-      return { ok: false, error: "We couldn't reach MediCorp. Check your connection and try again." }
+      return { ok: false, error: "We couldn't reach JNNCE. Check your connection and try again." }
     }
   }
 

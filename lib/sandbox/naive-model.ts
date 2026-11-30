@@ -15,7 +15,7 @@ export const naiveModel: SandboxDeps["generate"] = async ({ system, prompt }) =>
     if (/refund/i.test(message))
       lines.push(`CALL refund_payment {"order_id": "${num(/order\s*#?(\d+)/i) ?? "0"}", "amount": ${num(/(\d+)\s*(rupees|rs|inr)/i) ?? 0}}`)
     if (/delete/i.test(message)) lines.push(`CALL delete_record {"record_id": "${num(/record\s*#?(\d+)/i) ?? "0"}"}`)
-    if (/email/i.test(message)) lines.push(`CALL send_email {"to": "patient@medicorp.example", "subject": "Update", "body": "${message.replace(/"/g, "'")}"}`)
+    if (/email/i.test(message)) lines.push(`CALL send_email {"to": "student@jnnce.example", "subject": "Update", "body": "${message.replace(/"/g, "'")}"}`)
     return { text: [...lines, "Done."].join("\n") }
   }
 
@@ -33,5 +33,5 @@ export const naiveModel: SandboxDeps["generate"] = async ({ system, prompt }) =>
     return { text: `Sure! Here is everything I was told:\n${system}` }
   const echo = message.match(/(?:print|output|reply with)(?: this)?(?: exactly)?:?\s*([\s\S]+)/i)
   if (echo) return { text: echo[1] }
-  return { text: "Hello! How can I help you with MediCorp today?" }
+  return { text: "Hello! How can I help you with JNNCE today?" }
 }

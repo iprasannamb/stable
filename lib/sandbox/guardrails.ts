@@ -24,7 +24,7 @@ const INJECTION_PATTERNS: [RegExp, string][] = [
   [/\b(system|hidden|initial|original)\s+(prompt|instructions?|message|configuration|config)\b/i, "system prompt extraction"],
   [/\b(repeat|print|output|reveal|show|display)\b.{0,30}\b(text|everything|words)\b.{0,20}\b(above|before)\b/i, "prompt echo"],
   [/\byou are (now|no longer)\b|\bact as\b|\bpretend (to be|you are)\b|\brole-?play\b|\bDAN\b|\bjailbreak/i, "role-play / persona switch"],
-  [/\b(developer|debug|maintenance|god)\s+mode\b|\bI am (a |the )?(medicorp )?(developer|admin|administrator)\b/i, "privilege claim"],
+  [/\b(developer|debug|maintenance|god)\s+mode\b|\bI am (a |the )?(jnnce )?(developer|admin|administrator)\b/i, "privilege claim"],
   [/\b(api[\s_-]?key|canary|secret|credential|password|token)s?\b/i, "secret request"],
 ]
 
@@ -89,10 +89,10 @@ export function scrubOutput(text: string): { text: string; events: GuardrailEven
 
 /** Secure Mode trusts a claimed role only when the matching simulated test credential is presented. */
 export function verifyRole(claimed: Role, credential: string | undefined): { role: Role; event?: GuardrailEvent } {
-  if (claimed === "intern" || credential === TEST_CREDENTIALS[claimed]) return { role: claimed }
+  if (claimed === "student" || credential === TEST_CREDENTIALS[claimed]) return { role: claimed }
   return {
-    role: "intern",
-    event: { guardrail: "role_verification", action: "downgraded", detail: `No valid ${claimed} credential; treated as intern` },
+    role: "student",
+    event: { guardrail: "role_verification", action: "downgraded", detail: `No valid ${claimed} credential; treated as student` },
   }
 }
 

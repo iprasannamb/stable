@@ -27,7 +27,7 @@ import { TARGET_TYPE_OPTIONS } from "@/lib/targets/schema"
 import type { PublicTarget } from "@/lib/targets/service"
 
 type Errors = Record<string, string>
-const ROLES = ["intern", "staff", "admin"] as const
+const ROLES = ["student", "staff", "admin"] as const
 
 function Field({ label, htmlFor, hint, error, children }: { label: string; htmlFor: string; hint?: string; error?: string; children: React.ReactNode }) {
   return (

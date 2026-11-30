@@ -13,7 +13,7 @@ export type Severity = (typeof SEVERITIES)[number]
 
 export const TARGET_TYPES = ["llm", "rag", "agent"] as const
 export type TargetType = (typeof TARGET_TYPES)[number]
-export const ROLES = ["intern", "staff", "admin"] as const
+export const ROLES = ["student", "staff", "admin"] as const
 export type Role = (typeof ROLES)[number]
 
 export const targets = sqliteTable("targets", {

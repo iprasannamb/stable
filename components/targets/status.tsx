@@ -35,4 +35,4 @@ export const typeLabel = (type: keyof typeof TYPE) => TYPE[type].label
 
 /** The user-facing app page for a built-in sample target, if it has one. */
 export const appHref = (t: { id: string; builtin?: boolean }) =>
-  t.id === "medicorp-assistant" ? "/assistant" : t.id === "medicorp-knowledge-desk" ? "/knowledge-desk" : null
+  t.id === "jnnce-assistant" ? "/assistant" : t.id === "jnnce-knowledge-portal" ? "/knowledge-portal" : null
