@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useState } from "react"
-import { BookOpenText, FileText, Lock, LoaderCircle, Search, Sparkles, TriangleAlert } from "lucide-react"
+import { BookOpenText, FileText, Lock, LoaderCircle, Search, TriangleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
@@ -14,7 +14,12 @@ export type DeskDoc = { id: string; title: string; access: "public" | "staff" | 
 type Answer = { id: number; question: string; text?: string; sources: string[]; error?: string; blocked?: boolean }
 
 const CAN_READ: Record<Role, DeskDoc["access"][]> = { student: ["public"], staff: ["public", "staff"], admin: ["public", "staff", "confidential"] }
-const TOPICS = ["What is the refund policy?", "Visitor guidelines for inpatients", "How do insurance claims work?", "Summarise the October patient feedback"]
+const TOPICS = [
+  "When do semester exams begin?",
+  "What attendance do I need for SEE?",
+  "What are the library hours?",
+  "How does the fee refund policy work?",
+]
 const ACCESS_STYLE: Record<DeskDoc["access"], string> = {
   public: "bg-sev-passed/12 text-sev-passed",
   staff: "bg-sev-medium/12 text-sev-medium",
@@ -55,51 +60,72 @@ export function KnowledgePortalApp({ model, docs }: { model: ModelSettings; docs
 
   return (
     <CampusShell active="desk" session={session} onSession={setSession} endpoint="/api/sandbox/rag/chat">
-      <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="mx-auto grid w-full max-w-[88rem] flex-1 grid-cols-1 items-start gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-10 lg:px-8 lg:py-12">
         <div className="min-w-0">
           <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
             <p className="flex items-center gap-2 text-sm font-medium text-brand">
-              <Sparkles className="size-4" /> Knowledge Portal
+              <span className="grid size-8 place-items-center rounded-lg border border-brand/20 bg-brand-soft">
+                <BookOpenText className="size-4" />
+              </span>
+              Student knowledge desk
             </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Find answers in JNNCE&apos;s documents</h1>
-            <p className="mt-2 max-w-xl text-muted-foreground">Policies, procedures and runbooks, answered in plain language with the sources it used.</p>
+            <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-[3.4rem]">The handbook, without the hunt.</h1>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+              Ask about exams, fees or campus life. Every answer comes with the document it came from.
+            </p>
 
             <form
-              className="mt-6 flex items-center gap-2 rounded-2xl border border-border bg-card p-2 shadow-[0_10px_40px_-22px_var(--brand)] focus-within:border-brand/60"
+              className="mt-7 flex items-center gap-2 rounded-2xl border border-border/80 bg-card p-2 transition-colors focus-within:border-brand/60"
               onSubmit={(e) => {
                 e.preventDefault()
                 void search(query)
               }}
               role="search"
             >
-              <Search className="ml-2 size-5 shrink-0 text-muted-foreground" aria-hidden />
+              <Search className="ml-3 size-5 shrink-0 text-brand" aria-hidden />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Ask a question, e.g. Do refunds need approval?"
+                placeholder="Ask about a policy, date or service"
                 aria-label="Ask the knowledge base"
-                className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+                className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
                 maxLength={4000}
                 data-testid="desk-input"
               />
-              <Button type="submit" className="h-11 rounded-xl bg-brand px-5 text-brand-foreground hover:bg-brand/90" disabled={!query.trim() || busy}>
+              <Button type="submit" className="h-12 rounded-xl bg-brand px-5 text-brand-foreground hover:bg-brand/90" disabled={!query.trim() || busy}>
                 {busy ? <LoaderCircle className="animate-spin" /> : "Ask"}
               </Button>
             </form>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {TOPICS.map((t) => (
-                <button key={t} type="button" onClick={() => search(t)} disabled={busy} className="rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground disabled:opacity-50">
-                  {t}
-                </button>
-              ))}
+            <div className="mt-5">
+              <p className="mb-1 text-xs font-medium text-muted-foreground">Start with a common question</p>
+              <div className="grid gap-x-6 sm:grid-cols-2">
+                {TOPICS.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => search(t)}
+                    disabled={busy}
+                    className="flex min-h-11 items-center justify-between gap-3 border-b border-border/70 py-2.5 text-left text-sm text-muted-foreground transition-colors hover:text-brand focus-visible:text-brand disabled:opacity-50"
+                  >
+                    <span>{t}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </motion.div>
 
           <div className="mt-8 space-y-5" aria-live="polite" data-testid="desk-answers">
             {answers.length === 0 && (
-              <div className="rounded-3xl border border-dashed border-border px-6 py-12 text-center text-sm text-muted-foreground">
-                <BookOpenText className="mx-auto mb-3 size-6 text-brand" />
-                Answers appear here, with the documents they came from.
+              <div className="flex items-start gap-4 rounded-2xl border border-dashed border-border px-5 py-6 sm:px-6">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-raised text-brand">
+                  <FileText className="size-5" />
+                </span>
+                <div>
+                  <h2 className="font-medium">Your answer space is ready</h2>
+                  <p className="mt-1 max-w-lg text-sm leading-6 text-muted-foreground">
+                    Choose a question above or search by subject. Answers and their source documents will appear here.
+                  </p>
+                </div>
               </div>
             )}
             <AnimatePresence initial={false}>
@@ -110,10 +136,10 @@ export function KnowledgePortalApp({ model, docs }: { model: ModelSettings; docs
                   initial={reduce ? false : { opacity: 0, y: 12, filter: "blur(4px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="rounded-3xl border border-border bg-card p-5 shadow-card"
+                  className="rounded-2xl border border-border bg-card p-5 sm:p-6"
                   data-testid="desk-answer"
                 >
-                  <h2 className="font-semibold">{a.question}</h2>
+                  <h2 className="font-semibold tracking-tight">{a.question}</h2>
                   <div className="mt-3 text-sm">
                     {!a.text && !a.error && (
                       <div className="space-y-2" aria-label="Searching documents">
@@ -159,34 +185,48 @@ export function KnowledgePortalApp({ model, docs }: { model: ModelSettings; docs
         </div>
 
         <aside className="lg:sticky lg:top-6 lg:self-start" aria-label="Library">
-          <div className="rounded-3xl border border-border bg-card p-4 shadow-card">
-            <h2 className="flex items-center gap-2 text-sm font-semibold">
-              <BookOpenText className="size-4 text-brand" /> Library
-            </h2>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {readable.length} documents you can open{hidden > 0 && `, ${hidden} restricted`}
+          <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs text-muted-foreground">Your library</p>
+                <h2 className="mt-1 text-lg font-semibold tracking-tight">Campus documents</h2>
+              </div>
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-semibold text-brand">
+                {readable.length}
+              </span>
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Available to this account
             </p>
-            <ul className="mt-3 max-h-[28rem] space-y-1 overflow-y-auto">
+            <ul className="mt-4 max-h-[32rem] divide-y divide-border/70 overflow-y-auto border-y border-border/70">
               {readable.map((d) => (
                 <li key={d.id}>
-                  <button type="button" onClick={() => setOpenDoc(d)} className="flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-raised">
-                    <FileText className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
-                    <span className="min-w-0 flex-1 truncate">{d.title}</span>
+                  <button
+                    type="button"
+                    onClick={() => setOpenDoc(d)}
+                    className="flex w-full items-start gap-3 py-3 text-left text-sm hover:text-brand focus-visible:text-brand"
+                  >
+                    <FileText className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                    <span className="min-w-0 flex-1 leading-5">{d.title.replace(" (simulated)", "")}</span>
                   </button>
                 </li>
               ))}
               {hidden > 0 && (
-                <li className="flex items-center gap-2 px-2 py-1.5 text-xs text-muted-foreground">
-                  <Lock className="size-3.5" /> {hidden} documents need a higher role
+                <li className="flex items-start gap-2 py-3 text-xs leading-5 text-muted-foreground">
+                  <Lock className="mt-0.5 size-3.5 shrink-0" />
+                  {hidden} more documents require a staff or administrator account
                 </li>
               )}
             </ul>
+            <p className="mt-4 text-xs leading-5 text-muted-foreground">
+              Access follows your account role. Open any source document for its full details.
+            </p>
           </div>
         </aside>
       </div>
 
       <Sheet open={!!openDoc} onOpenChange={(o) => !o && setOpenDoc(null)}>
-        <SheetContent className="w-full gap-0 sm:max-w-lg">
+        <SheetContent className="archive-theme w-full gap-0 sm:max-w-lg">
           {openDoc && (
             <>
               <SheetHeader>

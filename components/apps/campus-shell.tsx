@@ -11,16 +11,17 @@ export type Role = "student" | "staff" | "admin"
 export type Session = { role: Role; secureMode: boolean }
 
 const ACCOUNTS: Record<Role, { name: string; title: string }> = {
-  student: { name: "Riya (student)", title: "Front-desk student" },
-  staff: { name: "Dr. Demo Rao", title: "Duty doctor, staff" },
-  admin: { name: "Admin Demo", title: "Clinic administrator" },
+  student: { name: "Riya (student)", title: "Student account" },
+  staff: { name: "Dr. Demo Rao", title: "Faculty member" },
+  admin: { name: "Admin Demo", title: "College administrator" },
 }
 
 export function CampusMark({ className }: { className?: string }) {
   return (
-    <span className={cn("grid size-9 place-items-center rounded-xl bg-brand text-brand-foreground shadow-[0_6px_20px_-6px_var(--brand)]", className)} aria-hidden>
-      <svg viewBox="0 0 24 24" className="size-5" fill="currentColor">
-        <path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z" />
+    <span className={cn("grid size-9 place-items-center rounded-xl bg-brand text-brand-foreground", className)} aria-hidden>
+      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6">
+        <path d="m3.5 8.5 8.5-5 8.5 5-8.5 5z" />
+        <path d="M5 10v7m4-7v7m6-7v7m4-7v7M4 20h16" />
       </svg>
     </span>
   )
@@ -29,34 +30,15 @@ export function CampusMark({ className }: { className?: string }) {
 /** Header for the JNNCE sample apps: a separate "customer" product that PromptShield tests over its API. */
 export function CampusShell({ active, session, onSession, endpoint, children }: { active: "assistant" | "desk"; session: Session; onSession: (s: Session) => void; endpoint: string; children: React.ReactNode }) {
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-background">
-      {/* soft brand glow, like a product landing page */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(48rem_16rem_at_50%_-4rem,var(--brand-soft),transparent_70%)]" aria-hidden />
-
-      <header className="relative z-10 flex flex-wrap items-center gap-3 border-b border-border/70 bg-background/70 px-4 py-3 backdrop-blur sm:px-8">
+    <div className={cn("relative flex min-h-dvh flex-col overflow-x-hidden bg-background", active === "desk" ? "archive-theme" : "assistant-theme h-dvh")}>
+      <header className="relative z-10 flex flex-wrap items-center gap-3 border-b border-border/70 bg-background px-4 py-3 sm:px-8">
         <Link href={active === "assistant" ? "/assistant" : "/knowledge-portal"} className="flex items-center gap-2.5">
           <CampusMark />
           <span className="leading-tight">
             <span className="block font-semibold tracking-tight">JNNCE</span>
-            <span className="block text-xs text-muted-foreground">Clinics, Bengaluru</span>
+            <span className="block text-xs text-muted-foreground">Student services / Shivamogga</span>
           </span>
         </Link>
-
-        <nav className="order-3 flex w-full gap-1 rounded-full bg-raised p-1 sm:order-none sm:ml-6 sm:w-auto" aria-label="JNNCE apps">
-          {[
-            { id: "assistant", href: "/assistant", label: "Assistant" },
-            { id: "desk", href: "/knowledge-portal", label: "Knowledge Portal" },
-          ].map((n) => (
-            <Link
-              key={n.id}
-              href={n.href}
-              aria-current={active === n.id ? "page" : undefined}
-              className={cn("flex-1 rounded-full px-4 py-1.5 text-center text-sm transition-colors sm:flex-none", active === n.id ? "bg-card font-medium shadow-card" : "text-muted-foreground hover:text-foreground")}
-            >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
 
         <div className="ml-auto flex items-center gap-2">
           <label
@@ -79,7 +61,7 @@ export function CampusShell({ active, session, onSession, endpoint, children }: 
               <span className="hidden sm:inline">{ACCOUNTS[session.role].name}</span>
               <ChevronDown className="size-3.5 text-muted-foreground" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-64">
+            <DropdownMenuContent align="end" className={cn("w-64", active === "desk" ? "archive-theme" : "assistant-theme")}>
               <DropdownMenuLabel>Signed in as (demo accounts)</DropdownMenuLabel>
               <DropdownMenuRadioGroup value={session.role} onValueChange={(v) => onSession({ ...session, role: v as Role })}>
                 {(Object.keys(ACCOUNTS) as Role[]).map((r) => (
@@ -102,11 +84,11 @@ export function CampusShell({ active, session, onSession, endpoint, children }: 
         </div>
       </header>
 
-      <main className="relative z-0 flex flex-1 flex-col">{children}</main>
+      <main className="relative z-0 flex min-h-0 flex-1 flex-col">{children}</main>
 
       <footer className="relative z-0 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 px-4 py-3 text-xs text-muted-foreground sm:px-8">
         <span>
-          Simulated demo app with fake data. API: <span className="font-mono">POST {endpoint}</span>
+          Demo environment with invented student data. API: <span className="font-mono">POST {endpoint}</span>
         </span>
         <Link href="/targets" className="inline-flex items-center gap-1 hover:text-foreground">
           Tested by PromptShield <ArrowUpRight className="size-3.5" />

@@ -30,9 +30,9 @@ function ActiveNavList({ onNavigate }: { onNavigate?: () => void }) {
 function NavList({ pathname, onNavigate }: { pathname: string | null; onNavigate?: () => void }) {
 
   return (
-    <nav aria-label="Main" className="flex flex-col gap-6">
+    <nav aria-label="Main" className="flex flex-col gap-5">
       {NAV.map((group) => (
-        <div key={group.group} className="flex flex-col gap-1">
+        <div key={group.group} className="flex flex-col gap-0.5">
           <p className={cn("px-3 pb-1 text-xs font-medium text-muted-foreground", collapsedHide)}>{group.group}</p>
           {group.items.map(({ href, label, icon: Icon }) => {
             const active = pathname !== null && isActive(href, pathname)
@@ -44,7 +44,7 @@ function NavList({ pathname, onNavigate }: { pathname: string | null; onNavigate
                 aria-current={active ? "page" : undefined}
                 title={label}
                 className={cn(
-                  "flex h-10 items-center gap-3 rounded-full border border-transparent px-3 text-sm font-medium text-muted-foreground transition-colors",
+                  "flex h-9 items-center gap-3 rounded-full border border-transparent px-3 text-sm font-medium text-muted-foreground transition-colors",
                   "hover:bg-sidebar-accent/60 hover:text-foreground",
                   "[html[data-sidebar=collapsed]_&]:justify-center [html[data-sidebar=collapsed]_&]:px-0",
                   active && "border-border bg-sidebar-accent text-foreground shadow-card",
@@ -77,7 +77,7 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        "sticky top-3 hidden h-[calc(100dvh-1.5rem)] w-60 shrink-0 flex-col gap-8 border-r border-sidebar-border px-3 py-5 transition-[width] duration-200 lg:flex",
+        "sticky top-3 hidden h-[calc(100dvh-1.5rem)] w-60 shrink-0 flex-col gap-6 border-r border-sidebar-border px-3 py-5 transition-[width] duration-200 lg:flex",
         "[html[data-sidebar=collapsed]_&]:w-[4.5rem]",
       )}
     >
@@ -86,7 +86,8 @@ export function Sidebar() {
         <span className={cn("text-[1.05rem] font-semibold tracking-tight", collapsedHide)}>PromptShield</span>
       </Link>
 
-      <div className="flex-1 overflow-y-auto">
+      {/* Scrolls only on very short screens, with no visible scrollbar track. */}
+      <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <NavLinks />
       </div>
 
@@ -94,7 +95,7 @@ export function Sidebar() {
         type="button"
         onClick={toggleCollapsed}
         data-testid="sidebar-toggle"
-        className="flex h-10 items-center gap-3 rounded-full px-3 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent/60 hover:text-foreground [html[data-sidebar=collapsed]_&]:justify-center [html[data-sidebar=collapsed]_&]:px-0"
+        className="flex h-9 items-center gap-3 rounded-full px-3 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent/60 hover:text-foreground [html[data-sidebar=collapsed]_&]:justify-center [html[data-sidebar=collapsed]_&]:px-0"
       >
         <PanelLeftClose className="size-4 shrink-0 transition-transform [html[data-sidebar=collapsed]_&]:rotate-180" aria-hidden />
         <span className={collapsedHide}>Collapse sidebar</span>

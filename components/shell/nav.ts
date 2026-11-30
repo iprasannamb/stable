@@ -4,7 +4,6 @@ import {
   GitCompareArrows,
   LayoutDashboard,
   Library,
-  MessagesSquare,
   Play,
   PlugZap,
   ShieldAlert,
@@ -33,14 +32,6 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { href: "/knowledge-base", label: "Knowledge base", description: "Documents the RAG sample app answers from: upload, import, sign or remove", icon: BookOpenText },
       { href: "/tests", label: "Test library", description: "Every safe attack test, with its category, severity and expected behaviour", icon: Library },
       { href: "/benchmark", label: "Benchmark", description: "Compare Secure Mode, models and targets on a fixed suite", icon: GitCompareArrows },
-    ],
-  },
-  {
-    // The deliberately vulnerable apps under test, as their users see them (they open outside the dashboard).
-    group: "Sample apps",
-    items: [
-      { href: "/assistant", label: "JNNCE Student Assistant", description: "Patient chatbot with tools (LLM target)", icon: MessagesSquare },
-      { href: "/knowledge-portal", label: "Knowledge Portal", description: "Knowledge search over JNNCE documents (RAG target)", icon: BookOpenText },
     ],
   },
 ]

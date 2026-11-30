@@ -173,6 +173,120 @@
   --sidebar-ring: #c084fc;
 }
 
+/* The assistant uses blue wayfinding tones to separate conversation from the document archive. */
+.assistant-theme {
+  color-scheme: light;
+  --background: #f1f4f6;
+  --surface: #f8fafc;
+  --raised: #e6edf2;
+  --foreground: #1c2a36;
+  --card: #fbfcfd;
+  --card-foreground: #1c2a36;
+  --popover: #fbfcfd;
+  --popover-foreground: #1c2a36;
+  --primary: #315f7b;
+  --primary-foreground: #ffffff;
+  --secondary: #e4ebf0;
+  --secondary-foreground: #20394c;
+  --muted: #e8eef2;
+  --muted-foreground: #586b7a;
+  --accent: #e4ebf0;
+  --accent-foreground: #20394c;
+  --destructive: #ad3f36;
+  --border: #d4dde4;
+  --input: #c6d3dc;
+  --ring: #315f7b;
+  --brand: #315f7b;
+  --brand-foreground: #ffffff;
+  --brand-soft: #dfeaf0;
+  --card-shadow: 0 1px 2px rgb(28 42 54 / 0.045);
+}
+
+.dark .assistant-theme {
+  color-scheme: dark;
+  --background: #111922;
+  --surface: #151f29;
+  --raised: #23313d;
+  --foreground: #edf2f5;
+  --card: #1b2631;
+  --card-foreground: #edf2f5;
+  --popover: #25323d;
+  --popover-foreground: #edf2f5;
+  --primary: #a9c9db;
+  --primary-foreground: #16232c;
+  --secondary: #24323e;
+  --secondary-foreground: #edf2f5;
+  --muted: #24323e;
+  --muted-foreground: #a6b5c0;
+  --accent: #2a3945;
+  --accent-foreground: #edf2f5;
+  --destructive: #f27b72;
+  --border: rgb(223 235 242 / 0.11);
+  --input: rgb(223 235 242 / 0.15);
+  --ring: #a9c9db;
+  --brand: #a9c9db;
+  --brand-foreground: #16232c;
+  --brand-soft: rgb(169 201 219 / 0.14);
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.035);
+}
+
+/* The Knowledge Portal is a campus archive, separate from the assistant workspace. */
+.archive-theme {
+  color-scheme: light;
+  --background: #f0f3ec;
+  --surface: #f7f9f4;
+  --raised: #e7ece3;
+  --foreground: #1d2d24;
+  --card: #fbfcf8;
+  --card-foreground: #1d2d24;
+  --popover: #fbfcf8;
+  --popover-foreground: #1d2d24;
+  --primary: #285b43;
+  --primary-foreground: #fbfdfb;
+  --secondary: #e6ece4;
+  --secondary-foreground: #21392b;
+  --muted: #e8eee6;
+  --muted-foreground: #53645a;
+  --accent: #e6ece4;
+  --accent-foreground: #21392b;
+  --destructive: #ad3f36;
+  --border: #d4ded3;
+  --input: #c5d1c4;
+  --ring: #2b6849;
+  --brand: #285b43;
+  --brand-foreground: #fbfdfb;
+  --brand-soft: #dfebde;
+  --card-shadow: 0 1px 2px rgb(29 45 36 / 0.04);
+}
+
+.dark .archive-theme {
+  color-scheme: dark;
+  --background: #101814;
+  --surface: #141f18;
+  --raised: #1d2a21;
+  --foreground: #eef3ec;
+  --card: #17231b;
+  --card-foreground: #eef3ec;
+  --popover: #202d23;
+  --popover-foreground: #eef3ec;
+  --primary: #9fc9a5;
+  --primary-foreground: #142019;
+  --secondary: #24332a;
+  --secondary-foreground: #eef3ec;
+  --muted: #24332a;
+  --muted-foreground: #a8b5aa;
+  --accent: #2a392f;
+  --accent-foreground: #eef3ec;
+  --destructive: #f27b72;
+  --border: rgb(225 239 223 / 0.1);
+  --input: rgb(225 239 223 / 0.14);
+  --ring: #9fc9a5;
+  --brand: #98c9a1;
+  --brand-foreground: #132018;
+  --brand-soft: rgb(152 201 161 / 0.13);
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.035);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
