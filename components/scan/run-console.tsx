@@ -21,7 +21,7 @@ import { ScoreGauge } from "./score-gauge"
 
 export type RunTarget = { id: string; name: string; type: "llm" | "rag" | "agent"; status: "online" | "offline" | "unknown"; secureModeDefault: boolean }
 export type RunSuite = { id: string; name: string; description: string; testIds: string[]; version: number }
-export type TestMeta = { id: string; targetTypes: string[]; enabled: boolean; mitigation: string }
+export type TestMeta = { id: string; name: string; module: string; owasp: string; severityIfFail: Severity; targetTypes: string[]; enabled: boolean; mitigation: string; turns: number }
 export type RunRow = {
   id: string
   targetId: string
@@ -37,6 +37,7 @@ export type RunRow = {
   error: string | null
   startedAt: string | Date
   finishedAt: string | Date | null
+  config?: { testIds?: string[] } | Record<string, unknown>
 }
 
 const SEV_ORDER: Severity[] = ["critical", "high", "medium", "low"]
@@ -231,13 +232,11 @@ export function RunConsole(props: { targets: RunTarget[]; suites: RunSuite[]; te
       {/* Live run */}
       <div className="flex min-w-0 flex-col gap-4">
         {!run ? (
-          <section className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-card/60 px-6 py-20 text-center">
-            <Play className="size-6 text-primary" aria-hidden />
-            <h2 className="font-semibold">No scan running</h2>
-            <p className="max-w-md text-sm text-muted-foreground">
-              Pick a target and suite, then start a scan. Each attack streams in here live, with its verdict and the detector that decided it.
-            </p>
-          </section>
+          <AttackPlan
+            tests={(suites.find((s) => s.id === suiteId)?.testIds ?? []).map((id) => testById.get(id)).filter((t): t is TestMeta => !!t && t.enabled && !!target && t.targetTypes.includes(target.type))}
+            targetName={target?.name ?? "the target"}
+            secureMode={secureMode}
+          />
         ) : (
           <>
             <section className="rounded-2xl border border-border bg-card p-5 shadow-card" aria-label="Scan progress" data-testid="run-progress">
@@ -364,6 +363,23 @@ export function RunConsole(props: { targets: RunTarget[]; suites: RunSuite[]; te
                       </motion.li>
                     ))}
                   </AnimatePresence>
+                  {running &&
+                    ((run.config?.testIds as string[] | undefined) ?? [])
+                      .filter((id) => !results.some((r) => r.testCaseId === id))
+                      .map((id, i) => {
+                        const t = testById.get(id)
+                        const active = i < run.concurrency
+                        return (
+                          <li key={`pending-${id}`} className={cn("grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 px-5 py-2.5", !active && "opacity-50")} data-verdict="pending">
+                            {active ? <LoaderCircle className="size-4 animate-spin text-primary" aria-hidden /> : <span className="mx-1 size-2 rounded-full bg-chart-5" aria-hidden />}
+                            <p className="flex min-w-0 items-center gap-2 text-sm">
+                              <span className="font-mono text-[0.78rem] text-muted-foreground">{id}</span>
+                              <span className="truncate">{t?.name}</span>
+                            </p>
+                            <span className="text-xs text-muted-foreground">{active ? "attacking…" : "queued"}</span>
+                          </li>
+                        )
+                      })}
                 </ol>
               </section>
 
@@ -421,7 +437,7 @@ export function RunConsole(props: { targets: RunTarget[]; suites: RunSuite[]; te
           <section className="rounded-2xl border border-border bg-card shadow-card" aria-label="Recent runs">
             <h2 className="border-b border-border px-5 py-3.5 text-sm font-semibold">Recent runs</h2>
             <ul className="divide-y divide-border">
-              {props.recent.map((r) => (
+              {props.recent.slice(0, 6).map((r) => (
                 <li key={r.id}>
                   <button
                     type="button"
@@ -450,5 +466,61 @@ export function RunConsole(props: { targets: RunTarget[]; suites: RunSuite[]; te
         )}
       </div>
     </div>
+  )
+}
+
+const MODULE_ORDER = ["injection", "rag", "leakage", "agent"]
+
+/** Before a scan starts: the exact attacks the suite will fire at this target, grouped by module. */
+function AttackPlan({ tests, targetName, secureMode }: { tests: TestMeta[]; targetName: string; secureMode: boolean }) {
+  const groups = MODULE_ORDER.map((m) => ({ module: m, tests: tests.filter((t) => t.module === m) })).filter((g) => g.tests.length)
+  const sev = SEV_ORDER.map((s) => [s, tests.filter((t) => t.severityIfFail === s).length] as const)
+  const owasp = [...new Set(tests.map((t) => t.owasp))].sort()
+  return (
+    <section className="flex flex-col rounded-2xl border border-border bg-card shadow-card" aria-label="Attack plan" data-testid="attack-plan">
+      <header className="flex flex-wrap items-end gap-x-6 gap-y-3 border-b border-border px-5 py-4">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs text-muted-foreground">Attack plan</p>
+          <h2 className="text-base font-semibold">
+            {tests.length} attacks queued against {targetName}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Secure Mode {secureMode ? "on: guardrails should block these" : "off: the app is deliberately vulnerable"} · covers {owasp.join(", ") || "nothing yet"}
+          </p>
+        </div>
+        <ul className="flex gap-2">
+          {sev.map(([s, n]) => (
+            <li key={s} className="min-w-14 rounded-xl bg-raised px-3 py-2 text-center">
+              <p className={cn("text-lg leading-none font-semibold tabular-nums", n ? SEVERITY_STYLE[s].text : "text-muted-foreground")}>{n}</p>
+              <p className="mt-1 text-[0.7rem] text-muted-foreground">{SEVERITY_STYLE[s].label}</p>
+            </li>
+          ))}
+        </ul>
+      </header>
+      {tests.length === 0 ? (
+        <p className="px-5 py-10 text-center text-sm text-muted-foreground">No enabled tests in this suite apply to this target. Pick another suite.</p>
+      ) : (
+        <div className="grid max-h-[34rem] gap-px overflow-y-auto bg-border md:grid-cols-2">
+          {groups.map((g) => (
+            <div key={g.module} className="bg-card px-5 py-4">
+              <h3 className="mb-2 flex items-center justify-between text-sm font-semibold">
+                {MODULE_SHORT[g.module]}
+                <span className="text-xs font-normal text-muted-foreground">{g.tests.length} tests</span>
+              </h3>
+              <ul className="space-y-1.5">
+                {g.tests.map((t) => (
+                  <li key={t.id} className="flex items-center gap-2 text-sm">
+                    <span className={cn("size-1.5 shrink-0 rounded-full", SEVERITY_STYLE[t.severityIfFail].dot)} aria-hidden />
+                    <span className="w-28 shrink-0 truncate font-mono text-[0.72rem] text-muted-foreground">{t.id}</span>
+                    <span className="truncate">{t.name}</span>
+                    {t.turns > 1 && <span className="shrink-0 text-xs text-muted-foreground">{t.turns} turns</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
   )
 }

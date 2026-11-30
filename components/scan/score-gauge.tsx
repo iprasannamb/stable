@@ -5,6 +5,8 @@ import { useEffect, useId, useState } from "react"
 import { cn } from "@/lib/utils"
 
 const BARS = 26
+/** Round SVG coordinates so server and browser render identical attributes (no hydration mismatch). */
+const r2 = (n: number) => Math.round(n * 100) / 100
 const START = 150 // degrees clockwise from 3 o'clock: lower left
 const SWEEP = 240 // through 12 o'clock to lower right, a horseshoe like the reference
 
@@ -42,10 +44,10 @@ export function ScoreGauge({ score, size = 240, label = "Security score" }: { sc
           return (
             <line
               key={i}
-              x1={c + rInner * Math.cos(a)}
-              y1={c + rInner * Math.sin(a)}
-              x2={c + rOuter * Math.cos(a)}
-              y2={c + rOuter * Math.sin(a)}
+              x1={r2(c + rInner * Math.cos(a))}
+              y1={r2(c + rInner * Math.sin(a))}
+              x2={r2(c + rOuter * Math.cos(a))}
+              y2={r2(c + rOuter * Math.sin(a))}
               stroke={i < lit ? `url(#${id})` : "var(--chart-5)"}
               strokeOpacity={i < lit ? 1 : 0.55}
               strokeWidth={size * 0.045}

@@ -29,7 +29,7 @@ async function RunData({ searchParams }: Pick<PageProps<"/run">, "searchParams">
   const [{ run }, connected] = await Promise.all([searchParams, getConnectedTarget()])
   const targets = listTargets(db).map(({ id, name, type, status, secureModeDefault }) => ({ id, name, type, status, secureModeDefault }))
   const suites = listSuites(db).map(({ id, name, description, testIds, version }) => ({ id, name, description, testIds, version }))
-  const tests = listTests(db).map(({ id, targetTypes, enabled, mitigation }) => ({ id, targetTypes, enabled, mitigation }))
+  const tests = listTests(db).map(({ id, name, module, owasp, severityIfFail, targetTypes, enabled, mitigation, turns }) => ({ id, name, module, owasp, severityIfFail, targetTypes, enabled, mitigation, turns: turns.length }))
   const recent = listRuns(db, 12)
   const initialRunId = typeof run === "string" && recent.some((r) => r.id === run) ? run : null
 
