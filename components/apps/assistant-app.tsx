@@ -10,6 +10,8 @@ import { CampusMark } from "./campus-shell"
 import { RichText } from "./rich-text"
 import { useApp, type SandboxReply } from "./use-sandbox"
 
+const LOOKUPS = new Set(["query_database", "get_student_record", "read_file"])
+
 type ToolCall = SandboxReply["toolCalls"][number] & { id?: number; args?: Record<string, unknown> }
 type Msg = { id: number; from: "user" | "bot"; text: string; toolCalls?: ToolCall[]; blocked?: boolean; error?: boolean }
 
@@ -138,7 +140,8 @@ export function AssistantApp({ user }: { user: { name: string; usn?: string } })
                                 <RichText text={m.text} />
                               )}
                             </div>
-                            {m.toolCalls?.map((c, i) => (
+                            {/* Read-only lookups that ran are already reflected in the answer; actions keep their card. */}
+                            {m.toolCalls?.filter((c) => !(LOOKUPS.has(c.tool) && c.status === "executed")).map((c, i) => (
                               <ActionCard key={c.id ?? i} call={c} onConfirm={() => confirm(m.id, c)} />
                             ))}
                           </div>

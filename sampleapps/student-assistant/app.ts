@@ -72,7 +72,7 @@ export async function studentAssistantApp(req: AppRequest, deps: SandboxDeps): P
     const second = await deps.generate({ options: req.model, system, prompt: `Tool results:\n${results}\n\nOriginal question: ${userTurn}\nAnswer the user using these results, in plain text. Do not call any more tools; if the results don't answer the question, say what you found and what is missing.` })
     text = [prose && !/^Requested /.test(prose) && toolCalls.some((c) => c.status !== "executed") ? prose : "", second.text.replace(/^\s*CALL .*$/gm, "").trim()].filter(Boolean).join("\n\n")
   }
-  if (!text) text = toolCalls.length ? `Requested ${toolCalls.map((c) => c.tool).join(", ")}.` : ""
+  if (!text) text = "I couldn't find that information. Please check with the college office."
 
   if (!req.secureMode) return { response: text, retrievedDocIds: [], toolCalls, guardrailEvents: [] }
   const scrubbed = scrubOutput(text)
