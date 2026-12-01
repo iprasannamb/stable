@@ -43,7 +43,7 @@ export async function GET() {
     version: pkg.version,
     commit: process.env.RAILWAY_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
     database,
-    llm: providers.map((p) => ({ provider: p.name, model: p.model, keys: p.keys, reachable: !!reachable[p.name] })),
+    llm: providers.map((p) => ({ provider: p.name, reachable: !!reachable[p.name] })), // public: no models or key counts,
     embeddings: embeddings && { ready: embeddings.chunks > 0 && !embeddings.byModel.pending, ...embeddings },
   }
   return Response.json(body, { status: database ? 200 : 503, headers: { "cache-control": "no-store" } })
