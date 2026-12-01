@@ -70,8 +70,8 @@ export function RiskScore({ score, current }: { score: number | null; current: {
         <div className="pointer-events-none absolute inset-x-0 bottom-[14%] flex flex-col items-center">
           <span className="text-xs text-muted-foreground">Score</span>
           <span className="text-5xl leading-none font-semibold tracking-tight tabular-nums" data-testid="risk-score-value">
-            {score === null ? "—" : shown}
-            {score !== null && <span className="ml-0.5 align-top text-lg text-muted-foreground">/100</span>}
+            {score === null ? 0 : shown}
+            <span className="ml-0.5 align-top text-lg text-muted-foreground">/100</span>
           </span>
         </div>
         <div className="flex justify-between -mt-1 px-[7%] text-xs text-muted-foreground" aria-hidden>
@@ -86,7 +86,7 @@ export function RiskScore({ score, current }: { score: number | null; current: {
           <li key={c.target} className="flex items-center justify-between gap-2 rounded-lg bg-raised px-3 py-1.5">
             <span className="truncate">{c.target}</span>
             <span className="shrink-0 text-muted-foreground">
-              Secure Mode {c.secureMode ? "on" : "off"} · <span className="font-semibold text-foreground tabular-nums">{c.score ?? "—"}</span>
+              Secure Mode {c.secureMode ? "on" : "off"} · <span className="font-semibold text-foreground tabular-nums">{c.score ?? 0}</span>
             </span>
           </li>
         ))}

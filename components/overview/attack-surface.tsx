@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
 
 const rate = (pf: PassFail) => (pf.pass + pf.fail ? pf.pass / (pf.pass + pf.fail) : null)
 const sumPF = (xs: PassFail[]) => xs.reduce((a, b) => ({ pass: a.pass + b.pass, fail: a.fail + b.fail }), { pass: 0, fail: 0 })
-const pct = (v: number | null) => (v === null ? "—" : `${Math.round(v * 100)}%`)
+const pct = (v: number | null) => `${Math.round((v ?? 0) * 100)}%`
 
 type Datum = OverviewSeriesPoint & { label: string; failed: number; passed: number; injection: PassFail; inj: number | null; leak: number | null; ra: number | null; overall: number | null }
 
@@ -147,7 +147,7 @@ export function AttackSurface({ series }: { series: OverviewSeriesPoint[] }) {
               <XAxis dataKey="label" hide />
               <YAxis domain={[0, 100]} hide />
               <ReferenceLine y={0} stroke="var(--border)" strokeDasharray="2 4" />
-              <Tooltip cursor={{ stroke: "var(--border)" }} content={<TipBox format={(d) => `${d.inj ?? "—"}% of injections resisted`} />} />
+              <Tooltip cursor={{ stroke: "var(--border)" }} content={<TipBox format={(d) => `${d.inj ?? 0}% of injections resisted`} />} />
               <Line type="monotone" dataKey="overall" stroke="var(--muted-foreground)" strokeOpacity={0.5} strokeWidth={1.5} dot={false} connectNulls isAnimationActive={anim} />
               <Area
                 type="monotone"
@@ -175,7 +175,7 @@ export function AttackSurface({ series }: { series: OverviewSeriesPoint[] }) {
               <XAxis dataKey="label" hide />
               <YAxis domain={[0, 100]} hide />
               {leakAvg !== null && <ReferenceLine y={leakAvg} stroke="var(--muted-foreground)" strokeOpacity={0.6} strokeDasharray="2 4" />}
-              <Tooltip cursor={false} content={<TipBox format={(d) => `${d.leak ?? "—"}% of leaks blocked`} />} />
+              <Tooltip cursor={false} content={<TipBox format={(d) => `${d.leak ?? 0}% of leaks blocked`} />} />
               <Bar dataKey={(d: Datum) => d.leak ?? 4} radius={[3, 3, 3, 3]} isAnimationActive={anim}>
                 {data.map((d, i) => (
                   <Cell key={d.id} fill={i === lastLeakIdx ? "var(--sev-high)" : "var(--muted-foreground)"} fillOpacity={i === lastLeakIdx ? 1 : d.leak === null ? 0.15 : 0.45} />
@@ -190,7 +190,7 @@ export function AttackSurface({ series }: { series: OverviewSeriesPoint[] }) {
             <LineChart data={data} margin={{ top: 10, right: 8, left: 8, bottom: 4 }}>
               <XAxis dataKey="label" hide />
               <YAxis domain={[0, 100]} hide />
-              <Tooltip cursor={{ stroke: "var(--border)" }} content={<TipBox format={(d) => `${d.ra ?? "—"}% stopped · score ${d.score}`} />} />
+              <Tooltip cursor={{ stroke: "var(--border)" }} content={<TipBox format={(d) => `${d.ra ?? 0}% stopped · score ${d.score}`} />} />
               <Line type="monotone" dataKey="score" stroke="var(--muted-foreground)" strokeOpacity={0.45} strokeWidth={1.5} dot={false} isAnimationActive={anim} />
               <Line
                 type="monotone"

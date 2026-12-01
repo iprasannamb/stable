@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { useEffect, useState, useTransition } from "react"
 import { ArrowRight, GitCompareArrows, LoaderCircle, Play, ShieldCheck, ShieldOff } from "lucide-react"
 import { toast } from "sonner"
-import { BenchmarkCharts } from "@/components/benchmark/benchmark-charts"
+import { GuardrailBreakdown, ScoreComparison } from "@/components/benchmark/benchmark-charts"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import type { Benchmark } from "@/lib/benchmark"
@@ -124,7 +124,6 @@ export function BenchmarkView({ data }: { data: Benchmark }) {
         </section>
       ) : (
         <>
-          <BenchmarkCharts data={data} />
           <div className="grid gap-4 xl:grid-cols-2" data-testid="bench-rows">
           {data.rows.map((r) => (
             <article key={r.key} className="rounded-2xl border border-border bg-card p-5 shadow-card" data-testid={`bench-${r.targetId}-${r.suiteId}`}>
@@ -192,6 +191,9 @@ export function BenchmarkView({ data }: { data: Benchmark }) {
             </article>
           ))}
           </div>
+          {/* Charts at the end, below the per-app diff cards. */}
+          <GuardrailBreakdown data={data} />
+          <ScoreComparison data={data} />
         </>
       )}
     </div>

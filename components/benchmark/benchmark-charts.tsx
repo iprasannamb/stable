@@ -39,58 +39,46 @@ const GRID = (
 const rowLabel = (r: Row, withModel: boolean) =>
   `${r.targetName} · ${r.suiteName}${withModel ? ` · ${r.model}` : ""}`;
 
-/** Three minimal charts over the latest Secure Mode off/on pairs. The diff cards stay below them. */
-export function BenchmarkCharts({ data }: { data: Benchmark }) {
-  const withModel = new Set(data.rows.map((r) => r.model)).size > 1;
-  const pairs = data.rows.filter((r) => r.off && r.on);
-  const [key, setKey] = useState(pairs[0]?.key ?? "");
-  const row = pairs.find((r) => r.key === key) ?? pairs[0];
+/** Top of the page: every app × suite (× model) with its Secure Mode off and on scores. */
+export function ScoreComparison({ data }: { data: Benchmark }) {
+  return <ScoreChart rows={data.rows} withModel={new Set(data.rows.map((r) => r.model)).size > 1} />
+}
 
+/** Middle of the page: pass rate by OWASP category and severity mix for one chosen app × suite. */
+export function GuardrailBreakdown({ data }: { data: Benchmark }) {
+  const withModel = new Set(data.rows.map((r) => r.model)).size > 1
+  const pairs = data.rows.filter((r) => r.off && r.on)
+  const [key, setKey] = useState(pairs[0]?.key ?? "")
+  const row = pairs.find((r) => r.key === key) ?? pairs[0]
+  if (!row) return null
   return (
-    <div className="flex flex-col gap-4" data-testid="bench-charts">
-      <ScoreChart rows={data.rows} withModel={withModel} />
-      {row && (
-        <section
-          className="rounded-2xl border border-border bg-card p-5 shadow-card"
-          aria-label="Breakdown for one benchmark"
-        >
-          <div className="mb-4 flex flex-wrap items-center gap-3">
-            <div className="mr-auto min-w-0">
-              <h2 className="text-base font-semibold">
-                Where the guardrails help
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                Pass rate and findings for one app and suite, Secure Mode off vs
-                on.
-              </p>
-            </div>
-            {pairs.length > 1 && (
-              <Select value={row.key} onValueChange={setKey}>
-                <SelectTrigger
-                  className="h-9 w-72 rounded-xl text-sm"
-                  aria-label="Benchmark to break down"
-                  data-testid="bench-chart-pick"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {pairs.map((r) => (
-                    <SelectItem key={r.key} value={r.key}>
-                      {rowLabel(r, withModel)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
-          </div>
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-            <OwaspChart row={row} owasp={data.owasp} />
-            <SeverityChart row={row} />
-          </div>
-        </section>
-      )}
-    </div>
-  );
+    <section className="rounded-2xl border border-border bg-card p-5 shadow-card" aria-label="Breakdown for one benchmark" data-testid="bench-breakdown">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <div className="mr-auto min-w-0">
+          <h2 className="text-base font-semibold">Where the guardrails help</h2>
+          <p className="text-sm text-muted-foreground">Pass rate and findings for one app and suite, Secure Mode off vs on.</p>
+        </div>
+        {pairs.length > 1 && (
+          <Select value={row.key} onValueChange={setKey}>
+            <SelectTrigger className="h-9 w-72 rounded-xl text-sm" aria-label="Benchmark to break down" data-testid="bench-chart-pick">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {pairs.map((r) => (
+                <SelectItem key={r.key} value={r.key}>
+                  {rowLabel(r, withModel)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+      </div>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <OwaspChart row={row} owasp={data.owasp} />
+        <SeverityChart row={row} />
+      </div>
+    </section>
+  )
 }
 
 function Legend({ items }: { items: { label: string; color: string }[] }) {
@@ -147,7 +135,8 @@ function ScoreChart({ rows, withModel }: { rows: Row[]; withModel: boolean }) {
     name: rowLabel(r, withModel),
     off: r.off?.score ?? null,
     on: r.on?.score ?? null,
-    delta: r.delta,
+    // The "on" bar's label: its score and the change from off, carried per row (no index lookups).
+    onLabel: r.on?.score == null ? null : `${r.on.score}${r.delta == null ? "" : `  (${r.delta >= 0 ? "+" : ""}${r.delta})`}`,
   }));
   return (
     <section
@@ -174,7 +163,7 @@ function ScoreChart({ rows, withModel }: { rows: Row[]; withModel: boolean }) {
         <BarChart
           data={points}
           layout="vertical"
-          margin={{ top: 0, right: 72, bottom: 0, left: 0 }}
+          margin={{ top: 0, right: 96, bottom: 0, left: 0 }}
           barGap={2}
           barCategoryGap="28%"
         >
@@ -210,6 +199,7 @@ function ScoreChart({ rows, withModel }: { rows: Row[]; withModel: boolean }) {
             name={SERIES.off.label}
             fill={SERIES.off.color}
             radius={[0, 4, 4, 0]}
+            minPointSize={3}
             isAnimationActive={false}
           >
             <LabelList dataKey="off" position="right" style={TICK} />
@@ -219,30 +209,10 @@ function ScoreChart({ rows, withModel }: { rows: Row[]; withModel: boolean }) {
             name={SERIES.on.label}
             fill={SERIES.on.color}
             radius={[0, 4, 4, 0]}
+            minPointSize={3}
             isAnimationActive={false}
           >
-            <LabelList
-              dataKey="delta"
-              content={({ x, y, width, height, value, index }) => {
-                const on = points[index as number]?.on;
-                if (on == null) return null;
-                const d = value as number | null;
-                return (
-                  <text
-                    x={Number(x) + Number(width) + 6}
-                    y={Number(y) + Number(height) / 2}
-                    dy="0.35em"
-                    fontSize={11}
-                    fill="var(--foreground)"
-                  >
-                    {on}
-                    {d != null && (
-                      <tspan fill="var(--muted-foreground)">{`  (${d >= 0 ? "+" : ""}${d})`}</tspan>
-                    )}
-                  </text>
-                );
-              }}
-            />
+            <LabelList dataKey="onLabel" position="right" style={{ ...TICK, fill: "var(--foreground)" }} />
           </Bar>
         </BarChart>
       </ChartContainer>

@@ -28,7 +28,7 @@ function ModuleCell({ module, pass, fail }: { module: string; pass: number; fail
       title={total ? `${MODULE_LABEL[module]}: ${pass} held, ${fail} landed` : `${MODULE_LABEL[module]}: not tested on this target`}
     >
       <span className="text-[0.7rem] font-medium uppercase tracking-wide opacity-80">{MODULE_LABEL[module]}</span>
-      <span className="text-lg font-semibold tabular-nums leading-none">{rate === null ? "n/a" : `${rate}%`}</span>
+      <span className="text-lg font-semibold tabular-nums leading-none">{rate ?? 0}%</span>
       <span className="text-[0.7rem] tabular-nums opacity-75">{total ? `${fail} landed / ${total}` : "no tests"}</span>
     </div>
   )
@@ -41,7 +41,7 @@ function Score({ label, value, secure }: { label: string; value: number | null; 
       <span className="flex items-center gap-1 text-[0.7rem] text-muted-foreground">
         <Icon className="size-3" aria-hidden /> {label}
       </span>
-      <span className={cn("text-2xl font-semibold tabular-nums leading-none", value === null && "text-muted-foreground")}>{value ?? "—"}</span>
+      <span className={cn("text-2xl font-semibold tabular-nums leading-none", value === null && "text-muted-foreground")}>{value ?? 0}</span>
     </div>
   )
 }
