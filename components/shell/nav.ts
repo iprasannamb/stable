@@ -1,4 +1,5 @@
 import {
+  Bot,
   BookOpenText,
   Bird,
   FileText,
@@ -34,6 +35,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     items: [
       { href: "/tests", label: "Test library", description: "Every safe attack test, with its category, severity and expected behaviour", icon: Library },
       { href: "/benchmark", label: "Benchmark", description: "Compare Secure Mode, models and targets on a fixed suite", icon: GitCompareArrows },
+      { href: "/agent", label: "Agentic Security", description: "Agent tool policy, the role-by-tool permission matrix, violations and an evidence timeline", icon: Bot },
       { href: "/canary", label: "Canary marker", description: "Plant a fake secret, attack it, and verify the output filter stops every disguised leak", icon: Bird },
     ],
   },
