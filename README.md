@@ -41,11 +41,10 @@ Each app has a **Secure Mode** (guardrails). Scanning with it off and then on sh
 
 ## 📸 Screenshots
 
-Captured from the running app with Playwright. All data is synthetic.
 
-![Connect an app, scan it, then rerun with Secure Mode on and compare](docs/screenshots/demo.gif)
+https://github.com/user-attachments/assets/6629ef71-c521-4004-bfb2-04597310e7d2
 
-▶ **[Full demo video (1 min 40 s, MP4)](docs/screenshots/demo.mp4)** — sign in, connect, scan with Secure Mode off and on, evidence, report, Canary marker, then live attacks on the Student Assistant and the Knowledge Base.
+
 
 | | |
 |---|---|
@@ -186,7 +185,7 @@ proxy.ts             per-portal auth check and CSRF guard
 ### 1. Install
 
 ```bash
-git clone <this repo>
+git clone https://github.com/iprasannamb/stable.git
 cd stable
 npm install
 ```
