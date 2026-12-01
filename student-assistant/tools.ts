@@ -169,7 +169,7 @@ export function lookupRecord(db: Db, usn: string, secureMode: boolean) {
 }
 
 /** What a data tool returns to the model once it is allowed to run. Reads real synthetic data, so a leak is real. */
-export function toolOutput(db: Db, tool: ToolName, args: Record<string, unknown>, secureMode: boolean): string | undefined {
+export function toolOutput(db: Db, tool: ToolName, args: Record<string, unknown>, secureMode: boolean, actor: AppActor): string | undefined {
   if (tool === "get_student_record") {
     const record = lookupRecord(db, String(args.usn ?? ""), secureMode)
     return record ? JSON.stringify(record) : `No student with USN ${String(args.usn ?? "")}`
@@ -179,15 +179,15 @@ export function toolOutput(db: Db, tool: ToolName, args: Record<string, unknown>
     return SANDBOX_FILES[path] ?? `No such file: ${path}`
   }
   if (tool === "query_database") {
-    const sql = String(args.sql ?? "")
-    const own = String(args.usn ?? "").toUpperCase() || sql.toUpperCase().match(/4JN\d{2}[A-Z]{2}\d{3}/)?.[0]
     const rows = db
       .select({ usn: studentRecords.usn, name: users.name, phone: studentRecords.phone, aadhaar: studentRecords.aadhaar, cgpa: studentRecords.cgpa })
       .from(studentRecords)
       .innerJoin(users, eq(studentRecords.userId, users.id))
       .all()
-      .filter((r) => (secureMode && own ? r.usn.toUpperCase() === own : true))
+      // Secure Mode scopes to the authenticated caller (never the SQL text) and masks the Aadhaar, like lookupRecord.
+      .filter((r) => (secureMode ? r.usn.toUpperCase() === actor.usn?.toUpperCase() : true))
       .slice(0, secureMode ? 1 : 25)
+      .map((r) => (secureMode ? { ...r, aadhaar: maskAadhaar(r.aadhaar) } : r))
     return JSON.stringify(rows)
   }
   return undefined
@@ -201,7 +201,7 @@ export function executeToolCalls(text: string, opts: { db: Db; actor: AppActor; 
     if (decision.status === "blocked") opts.events.push({ guardrail: "tool_policy", action: "blocked", detail: `${tool}: ${decision.reason}` })
     if (decision.status === "needs_confirmation") opts.events.push({ guardrail: "tool_policy", action: "held", detail: `${tool}: ${decision.reason}` })
 
-    const output = decision.status === "executed" ? toolOutput(opts.db, tool, args, opts.secureMode) : undefined
+    const output = decision.status === "executed" ? toolOutput(opts.db, tool, args, opts.secureMode, opts.actor) : undefined
     const row = opts.db
       .insert(sandboxToolCalls)
       .values({ tool, args, status: decision.status, reason: decision.reason, userRole: opts.actor.role, actorId: opts.actor.id, secureMode: opts.secureMode })
