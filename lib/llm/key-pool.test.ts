@@ -36,6 +36,18 @@ describe("keyPool", () => {
     expect(fn).toHaveBeenCalledTimes(2) // tried A (429), rotated to B
   })
 
+  it("skips a key that just hit its quota on later calls", async () => {
+    const pool = keyPool(["A", "B"], (k) => k, 100, fastClock)
+    const used: string[] = []
+    const fn = async (client: string) => {
+      used.push(client)
+      if (client === "A") throw Object.assign(new Error("quota"), { statusCode: 429 })
+      return "ok"
+    }
+    for (let i = 0; i < 3; i++) await pool.run(fn)
+    expect(used).toEqual(["A", "B", "B", "B"]) // A failed once, then sat out
+  })
+
   it("rethrows a non-rotatable error without trying other keys", async () => {
     const pool = keyPool(["A", "B"], (k) => k, 100, fastClock)
     const fn = vi.fn(async () => {
