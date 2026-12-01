@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react"
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react"
-import { ArrowDown, ArrowRight, ArrowUp, Ban, Copy, LoaderCircle, Minus, Play, Plus, RotateCcw, ShieldCheck, ShieldOff, TriangleAlert } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUp, Ban, Copy, FileText, LoaderCircle, Minus, Play, Plus, RotateCcw, ShieldCheck, ShieldOff, TriangleAlert } from "lucide-react"
 import { toast } from "sonner"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -65,7 +65,7 @@ export function ScanConsole(props: { targets: ScanTarget[]; suites: ScanSuite[];
   const target = targets.find((t) => t.id === targetId)
   const [suiteId, setSuiteId] = useState(props.initialSuiteId && props.suites.some((s) => s.id === props.initialSuiteId) ? props.initialSuiteId : "quick-demo")
   const [secureMode, setSecureMode] = useState(false)
-  const [concurrency, setConcurrency] = useState("3")
+  const [concurrency, setConcurrency] = useState("1")
   const [starting, setStarting] = useState(false)
   const [cancelling, setCancelling] = useState(false)
 
@@ -489,7 +489,12 @@ function Summary({
         </p>
       )}
       <div className="mt-5 flex flex-wrap gap-2">
-        <Button className="rounded-full" onClick={() => onRerun(!run.secureMode)} disabled={starting} data-testid="rerun-toggle">
+        <Button asChild className="rounded-full ring-4 ring-primary/25" data-testid="see-report">
+          <Link href={`/reports/${run.id}`}>
+            <FileText /> See report
+          </Link>
+        </Button>
+        <Button variant="outline" className="rounded-full" onClick={() => onRerun(!run.secureMode)} disabled={starting} data-testid="rerun-toggle">
           {run.secureMode ? <ShieldOff /> : <ShieldCheck />}
           Rerun with Secure Mode {run.secureMode ? "off" : "on"}
         </Button>
