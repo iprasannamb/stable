@@ -52,3 +52,6 @@ next-env.d.ts
 /.cache/
 # Playwright login state
 /e2e/.auth/
+
+# Submission pack (kept local)
+/submission/
