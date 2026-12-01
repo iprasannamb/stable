@@ -69,6 +69,13 @@ describe("createLLM", () => {
     expect(groq.generate).not.toHaveBeenCalled()
   })
 
+  it("falls back to the other providers when a pinned one fails", async () => {
+    const groq = provider("groq", async () => "hi from groq")
+    const gemini = provider("gemini", async () => Promise.reject(new Error("429 quota exceeded")))
+    const res = await createLLM({ providers: [groq, gemini] }).generate({ prompt: "p", options: { provider: "gemini" } })
+    expect(res).toMatchObject({ provider: "groq", model: "groq-default", text: "hi from groq" })
+  })
+
   it("rejects a pinned provider that isn't configured", async () => {
     const llm = createLLM({ providers: [provider("gemini", async () => "x")] })
     await expect(llm.generate({ prompt: "p", options: { provider: "groq" } })).rejects.toThrow(/groq \(not configured/)

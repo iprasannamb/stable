@@ -96,8 +96,12 @@ export function createLLM({ providers, cache, clock = realClock }: { providers: 
         if (hit) return { ...hit, cached: true }
       }
 
+      // A pinned provider that fails (e.g. its free quota is spent) falls back to the others, so the app keeps answering.
+      const fallback = providers.filter((p) => !chosen.includes(p)).map((p) => ({ p, model: p.defaultModel }))
       const causes: { provider: string; error: string }[] = []
-      for (const { p, model } of plan) {
+      for (const { p, model } of [...plan, ...fallback]) {
+        const hit = plan.some((s) => s.p === p) ? undefined : cache?.get(cacheKey(req, p.name, model))
+        if (hit) return { ...hit, cached: true }
         try {
           await limiters.get(p.name)?.()
           const text = await p.generate({
