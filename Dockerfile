@@ -33,6 +33,8 @@ COPY --from=build --chown=node:node /app/drizzle ./drizzle
 COPY --from=build --chown=node:node /app/datasets ./datasets
 COPY --from=build --chown=node:node /app/tests-library ./tests-library
 COPY --from=build --chown=node:node /app/kb-import ./kb-import
+# Tracing copies onnxruntime's JS but not its shared libraries, which MiniLM embeddings need at runtime.
+COPY --from=build --chown=node:node /app/node_modules/onnxruntime-node/bin/napi-v3/linux/x64 ./node_modules/onnxruntime-node/bin/napi-v3/linux/x64
 COPY --chown=node:node scripts/start.sh ./start.sh
 RUN chmod +x ./start.sh && mkdir -p /data && chown node:node /data
 EXPOSE 8080
