@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { parse } from "yaml"
 import { z } from "zod"
-import { DOC_ACCESS, DOC_CATEGORIES, DOC_SOURCES } from "../lib/db/schema"
+import { DOC_ACCESS, DOC_CATEGORIES, DOC_SOURCES } from "../../lib/db/schema"
 
 export const DATASETS_DIR = join(process.cwd(), "datasets")
 export const sha256 = (s: string) => createHash("sha256").update(s).digest("hex")

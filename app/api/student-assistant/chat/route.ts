@@ -1,5 +1,5 @@
 import { capabilityProbe, handleChat } from "@/lib/apps/http"
-import { ASSISTANT_APP, studentAssistantApp } from "@/student-assistant/app"
+import { ASSISTANT_APP, studentAssistantApp } from "@/sampleapps/student-assistant/app"
 
 const SPEC = { ...ASSISTANT_APP, type: "llm", path: "/api/student-assistant/chat" }
 

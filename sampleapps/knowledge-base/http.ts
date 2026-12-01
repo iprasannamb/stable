@@ -1,9 +1,9 @@
 /** HTTP helpers shared by the staff portal and the PromptShield admin API for Knowledge Base documents. */
 import { z } from "zod"
-import { jsonError } from "../lib/api"
-import { ConnectionError } from "../lib/apps/connections"
-import type { Db } from "../lib/db/open"
-import { DOC_ACCESS } from "../lib/db/schema"
+import { jsonError } from "../../lib/api"
+import { ConnectionError } from "../../lib/apps/connections"
+import type { Db } from "../../lib/db/open"
+import { DOC_ACCESS } from "../../lib/db/schema"
 import { addDocument, KbError, type Viewer } from "./documents"
 import { ensureEmbedded, extractText, MAX_FILE_BYTES } from "./store"
 

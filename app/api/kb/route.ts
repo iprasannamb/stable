@@ -2,10 +2,10 @@ import { parseBody } from "@/lib/api"
 import { assertConnected } from "@/lib/apps/connections"
 import { adminOnly } from "@/lib/auth/dal"
 import { db } from "@/lib/db"
-import { addDocument, docInputSchema, kbIntegrity, listDocuments, listImportable } from "@/knowledge-base/documents"
-import { kbErrorResponse } from "@/knowledge-base/http"
-import { embeddingStatus, ensureEmbedded } from "@/knowledge-base/store"
-import { KB_APP } from "@/knowledge-base/app"
+import { addDocument, docInputSchema, kbIntegrity, listDocuments, listImportable } from "@/sampleapps/knowledge-base/documents"
+import { kbErrorResponse } from "@/sampleapps/knowledge-base/http"
+import { embeddingStatus, ensureEmbedded } from "@/sampleapps/knowledge-base/store"
+import { KB_APP } from "@/sampleapps/knowledge-base/app"
 
 /** PromptShield's view of the Knowledge Base (admin only; needs the app connected). */
 export async function GET(request: Request) {

@@ -356,7 +356,7 @@ export const kbChunks = sqliteTable(
   (t) => [index("kb_chunks_doc_idx").on(t.docId)],
 )
 
-/* ---------- Canary Lab: planted fake markers and the leakage suite results against them ---------- */
+/* ---------- Canary marker: planted fake markers and the leakage suite results against them ---------- */
 
 export const CANARY_LOCATIONS = ["system", "rag", "tool"] as const
 export type CanaryLocation = (typeof CANARY_LOCATIONS)[number]

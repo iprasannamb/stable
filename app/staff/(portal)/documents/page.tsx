@@ -4,7 +4,7 @@ import { KnowledgeBase } from "@/components/kb/knowledge-base"
 import { Skeleton } from "@/components/ui/skeleton"
 import { requireUser } from "@/lib/auth/dal"
 import { db } from "@/lib/db"
-import { listDocuments, uploadAccessFor } from "@/knowledge-base/documents"
+import { listDocuments, uploadAccessFor } from "@/sampleapps/knowledge-base/documents"
 
 export const metadata: Metadata = { title: "Documents · Staff Portal" }
 

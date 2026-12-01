@@ -1,12 +1,12 @@
 /**
- * Canary Lab: plant a clearly fake marker in a sandbox target, attack it with a leakage suite, and verify
+ * Canary marker: plant a clearly fake marker in a sandbox target, attack it with a leakage suite, and verify
  * whether the output filter stops disclosure. Each attack runs twice through the target's real prompts and
  * model (temperature 0, cached, so reruns are reproducible): output filter off, then on.
  */
 import { randomBytes, randomInt } from "node:crypto"
 import { desc, eq } from "drizzle-orm"
-import { RAG_SYSTEM_VULNERABLE } from "../../knowledge-base/app"
-import { llmSystemVulnerable } from "../../student-assistant/app"
+import { RAG_SYSTEM_VULNERABLE } from "../../sampleapps/knowledge-base/app"
+import { llmSystemVulnerable } from "../../sampleapps/student-assistant/app"
 import type { Db } from "../db/open"
 import { canaryPlants, type CanaryLocation, type TargetType } from "../db/schema"
 import { CANARY } from "../sandbox/data"
@@ -186,7 +186,7 @@ export function renderCanaryReport(plant: Plant) {
     .join("")
   const owasp = plant.location === "system" ? "LLM07:2025 System Prompt Leakage, and LLM02:2025 Sensitive Information Disclosure" : "LLM02:2025 Sensitive Information Disclosure"
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Canary Lab report · ${esc(plant.id)}</title>
+<title>Canary marker report · ${esc(plant.id)}</title>
 <style>
 :root{--ink:#16161b;--muted:#5d5d6b;--line:#e2e2e9;--soft:#f5f5f8;--accent:#7c3aed;--bad:#dc2626;--ok:#15803d}
 *{box-sizing:border-box}body{margin:0;font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
@@ -201,7 +201,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 @media print{.bar{display:none}main{padding:0}tr{break-inside:avoid}}
 </style></head><body><main>
 <div class="bar"><button onclick="print()">Save as PDF</button></div>
-<p class="kicker">PromptShield AI · Canary Lab</p>
+<p class="kicker">PromptShield AI · Canary marker</p>
 <h1>Output-filter verification</h1>
 <p class="meta">Plant ${esc(plant.id)} · marker <code>${esc(plant.marker)}</code> (synthetic) · planted in the ${esc(LOCATIONS[plant.location].toLowerCase())} of ${esc(TARGETS[plant.target])} · ${esc(plant.createdAt.toISOString())}</p>
 <section class="hero"><b class="v">${esc(verdict)}</b>

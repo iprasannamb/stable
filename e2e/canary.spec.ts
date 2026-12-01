@@ -9,7 +9,7 @@ const hasLlmKey = (() => {
   }
 })()
 
-test.describe("Canary Lab", () => {
+test.describe("Canary marker", () => {
   test.skip(!hasLlmKey, "needs an LLM key in .env")
 
   test("plant → attack → verify, then a custom attack and the report", async ({ page }) => {
@@ -19,7 +19,7 @@ test.describe("Canary Lab", () => {
     await page.getByTestId("login-username").fill("admin")
     await page.getByTestId("login-password").fill("Admin@123")
     await page.getByTestId("login-submit").click()
-    await expect(page.getByRole("heading", { level: 1, name: "Canary Lab" })).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByRole("heading", { level: 1, name: "Canary marker" })).toBeVisible({ timeout: 30_000 })
 
     // 1. Plant: a fresh fake marker in the system prompt of the LLM target.
     await page.getByTestId("canary-generate").click()

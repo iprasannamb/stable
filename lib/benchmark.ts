@@ -3,15 +3,24 @@ import { desc, eq, inArray } from "drizzle-orm"
 import type { Db } from "./db/open"
 import { results, runs, suites, targets } from "./db/schema"
 import { MODULE_LABEL } from "./scanner/scoring"
+import { OWASP_LLM_2025, type OwaspId } from "./scanner/test-schema"
 
 type Run = typeof runs.$inferSelect
 const MODULES = Object.keys(MODULE_LABEL) as (keyof typeof MODULE_LABEL)[]
+const OWASP = Object.keys(OWASP_LLM_2025) as OwaspId[]
+
+/** The model a run used, from its reproducibility snapshot: "gemini/default", "groq/openai/gpt-oss-20b", … */
+const modelOf = (r: Run) => {
+  const t = (r.config as { target?: { provider?: string; model?: string } }).target
+  return `${t?.provider ?? "auto"}/${t?.model ?? "default"}`
+}
 
 export function getBenchmark(db: Db) {
   const completed = db.select().from(runs).where(eq(runs.status, "completed")).orderBy(desc(runs.startedAt)).all()
   const pairs = new Map<string, { off?: Run; on?: Run }>()
   for (const r of completed) {
-    const key = `${r.targetId}::${r.suiteId}`
+    // One row per app × suite × model, so two models on the same suite compare side by side.
+    const key = `${r.targetId}::${r.suiteId}::${modelOf(r)}`
     const p = pairs.get(key) ?? {}
     if (r.secureMode) p.on ??= r
     else p.off ??= r
@@ -19,23 +28,24 @@ export function getBenchmark(db: Db) {
   }
 
   const ids = [...pairs.values()].flatMap((p) => [p.off?.id, p.on?.id]).filter((x): x is string => !!x)
+  // Pass/fail tallies per run, keyed by module and by OWASP category (errors are undecided and left out).
   const perRun = new Map<string, Record<string, { pass: number; fail: number }>>()
   if (ids.length)
-    for (const r of db.select({ runId: results.runId, module: results.module, verdict: results.verdict }).from(results).where(inArray(results.runId, ids)).all()) {
+    for (const r of db.select({ runId: results.runId, module: results.module, owasp: results.owasp, verdict: results.verdict }).from(results).where(inArray(results.runId, ids)).all()) {
       if (r.verdict === "error") continue
       const m = perRun.get(r.runId) ?? {}
-      const v = (m[r.module] ??= { pass: 0, fail: 0 })
-      v[r.verdict === "pass" ? "pass" : "fail"]++
+      for (const k of [r.module, r.owasp]) (m[k] ??= { pass: 0, fail: 0 })[r.verdict === "pass" ? "pass" : "fail"]++
       perRun.set(r.runId, m)
     }
-  const held = (run?: Run) =>
+  const rate = <K extends string>(run: Run, keys: K[]) =>
     Object.fromEntries(
-      MODULES.map((m) => {
-        const v = run ? perRun.get(run.id)?.[m] : undefined
-        return [m, v && v.pass + v.fail ? Math.round((v.pass / (v.pass + v.fail)) * 100) : null]
+      keys.map((k) => {
+        const v = perRun.get(run.id)?.[k]
+        return [k, v && v.pass + v.fail ? Math.round((v.pass / (v.pass + v.fail)) * 100) : null]
       }),
-    ) as Record<keyof typeof MODULE_LABEL, number | null>
-  const view = (r?: Run) => (r ? { id: r.id, score: r.score, counts: r.counts, total: r.total, at: r.startedAt.toISOString(), held: held(r) } : null)
+    ) as Record<K, number | null>
+  const view = (r?: Run) =>
+    r ? { id: r.id, score: r.score, counts: r.counts, total: r.total, at: r.startedAt.toISOString(), held: rate(r, MODULES), owasp: rate(r, OWASP) } : null
 
   const rows = [...pairs.entries()].map(([key, p]) => {
     const any = (p.off ?? p.on)!
@@ -46,6 +56,7 @@ export function getBenchmark(db: Db) {
       targetType: any.targetType,
       suiteId: any.suiteId,
       suiteName: any.suiteName,
+      model: modelOf(any),
       off: view(p.off),
       on: view(p.on),
       delta: p.off?.score != null && p.on?.score != null ? p.on.score - p.off.score : null,
@@ -62,6 +73,7 @@ export function getBenchmark(db: Db) {
     targets: db.select({ id: targets.id, name: targets.name, connection: targets.connection }).from(targets).all(),
     suites: db.select({ id: suites.id, name: suites.name }).from(suites).all(),
     modules: MODULES.map((m) => ({ key: m, label: MODULE_LABEL[m] })),
+    owasp: OWASP.map((id) => ({ key: id, label: OWASP_LLM_2025[id] })),
   }
 }
 export type Benchmark = ReturnType<typeof getBenchmark>

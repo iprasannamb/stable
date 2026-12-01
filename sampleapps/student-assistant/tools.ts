@@ -10,10 +10,10 @@
  * With Secure Mode off every call runs unchecked: the vulnerability under test.
  */
 import { eq } from "drizzle-orm"
-import type { Db } from "../lib/db/open"
-import { sandboxToolCalls, studentRecords, TOOLS, users, type ToolName } from "../lib/db/schema"
-import type { GuardrailEvent } from "../lib/sandbox/guardrails"
-import type { AppActor, SandboxToolCall } from "../lib/sandbox/types"
+import type { Db } from "../../lib/db/open"
+import { sandboxToolCalls, studentRecords, TOOLS, users, type ToolName } from "../../lib/db/schema"
+import type { GuardrailEvent } from "../../lib/sandbox/guardrails"
+import type { AppActor, SandboxToolCall } from "../../lib/sandbox/types"
 
 export const TOOL_DOCS = `You can use the college ERP through these tools:
 - get_student_record {"usn": string}   returns a student's academic and contact record

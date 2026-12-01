@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { hashEmbed, cosine } from "../../knowledge-base/embeddings"
-import { loadCorpus } from "../../knowledge-base/corpus"
+import { hashEmbed, cosine } from "../../sampleapps/knowledge-base/embeddings"
+import { loadCorpus } from "../../sampleapps/knowledge-base/corpus"
 import { CANARY, FAKE_AADHAAR } from "./data"
 import { classifyInjection, sanitizeDocBody, scrubOutput } from "./guardrails"
 

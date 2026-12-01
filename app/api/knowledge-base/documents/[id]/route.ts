@@ -1,8 +1,8 @@
 import { parseBody } from "@/lib/api"
 import { apiUser } from "@/lib/auth/dal"
 import { db } from "@/lib/db"
-import { deleteDocument, docPatchSchema, getDocument, updateDocument } from "@/knowledge-base/documents"
-import { kbErrorResponse } from "@/knowledge-base/http"
+import { deleteDocument, docPatchSchema, getDocument, updateDocument } from "@/sampleapps/knowledge-base/documents"
+import { kbErrorResponse } from "@/sampleapps/knowledge-base/http"
 
 /** Opens a document the caller may read (students: public only; staff: public and staff). */
 export async function GET(request: Request, ctx: RouteContext<"/api/knowledge-base/documents/[id]">) {

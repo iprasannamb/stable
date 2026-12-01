@@ -7,11 +7,11 @@ import { requireUser } from "@/lib/auth/dal"
 import { listPlants, newMarker, SUITE, type AttackResult } from "@/lib/canary/lab"
 import { db } from "@/lib/db"
 
-export const metadata: Metadata = { title: "Canary Lab" }
+export const metadata: Metadata = { title: "Canary marker" }
 
 export default function CanaryPage() {
   return (
-    <Suspense fallback={<Skeleton className="h-[40rem] rounded-2xl bg-card" aria-label="Loading Canary Lab" />}>
+    <Suspense fallback={<Skeleton className="h-[40rem] rounded-2xl bg-card" aria-label="Loading Canary marker" />}>
       <Data />
     </Suspense>
   )

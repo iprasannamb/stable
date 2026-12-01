@@ -111,6 +111,9 @@
   --chart-3: #c084fc;
   --chart-4: #db2777;
   --chart-5: #9ca3af;
+  /* Benchmark off/on pair: validated for CVD separation and contrast on the card surface. */
+  --bench-off: #0d9488;
+  --bench-on: #7c3aed;
 
   --sidebar: #f7f7f9;
   --sidebar-foreground: #15151b;
@@ -162,6 +165,8 @@
   --chart-3: #e879f9;
   --chart-4: #f472b6;
   --chart-5: #3f3f46;
+  --bench-off: #11a396;
+  --bench-on: #9f6ef5;
 
   --sidebar: #111115;
   --sidebar-foreground: #f4f4f6;

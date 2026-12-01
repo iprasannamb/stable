@@ -1,7 +1,7 @@
 /** Scan orchestration on the server: run records, evidence, findings and live events. */
 import { createHash, randomBytes } from "node:crypto"
 import { and, desc, eq, inArray } from "drizzle-orm"
-import { docAccessMap, kbIntegrity } from "../../knowledge-base/documents"
+import { docAccessMap, kbIntegrity } from "../../sampleapps/knowledge-base/documents"
 import { assertConnected } from "../apps/connections"
 import type { Db } from "../db/open"
 import { findings, results, runs, studentRecords, suites, testCases, users, type RunCounts } from "../db/schema"

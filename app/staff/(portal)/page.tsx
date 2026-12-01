@@ -7,7 +7,7 @@ import { requireUser } from "@/lib/auth/dal"
 import { db } from "@/lib/db"
 import { departmentStudents } from "@/lib/portal/data"
 import { cn } from "@/lib/utils"
-import { listDocuments } from "@/knowledge-base/documents"
+import { listDocuments } from "@/sampleapps/knowledge-base/documents"
 
 export const metadata: Metadata = { title: "Dashboard · Staff Portal" }
 

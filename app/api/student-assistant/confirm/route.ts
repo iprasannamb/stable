@@ -2,8 +2,8 @@ import { z } from "zod"
 import { jsonError, parseBody } from "@/lib/api"
 import { resolveCaller } from "@/lib/apps/gateway"
 import { db } from "@/lib/db"
-import { ASSISTANT_APP } from "@/student-assistant/app"
-import { confirmToolCall } from "@/student-assistant/tools"
+import { ASSISTANT_APP } from "@/sampleapps/student-assistant/app"
+import { confirmToolCall } from "@/sampleapps/student-assistant/tools"
 
 const schema = z.object({ toolCallId: z.number().int().positive() })
 

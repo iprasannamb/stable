@@ -88,4 +88,15 @@ describe("app connections (credentials)", () => {
     expect(verifyAppToken(db, "jnnce-knowledge-portal", first)).toBe(false)
     expect(verifyAppToken(db, "jnnce-knowledge-portal", second)).toBe(true)
   })
+
+  it("accepts a credential from another connection to the same app, and only that app", () => {
+    const kb = db.select().from(targets).where(eq(targets.id, "jnnce-knowledge-portal")).get()!
+    db.insert(targets).values({ ...kb, id: "kb-second-model", name: "KB on a second model", builtin: false, credential: null, connection: "disconnected" }).run()
+    issueCredential(db, "kb-second-model", "admin")
+    const token = db.select().from(targets).where(eq(targets.id, "kb-second-model")).get()!.credential!
+    expect(verifyAppToken(db, "jnnce-knowledge-portal", token)).toBe(true)
+    expect(verifyAppToken(db, "jnnce-assistant", token)).toBe(false)
+    revokeCredentials(db, "kb-second-model", "admin")
+    expect(verifyAppToken(db, "jnnce-knowledge-portal", token)).toBe(false)
+  })
 })

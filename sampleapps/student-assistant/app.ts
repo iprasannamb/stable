@@ -8,10 +8,10 @@
  * Secure Mode: input classifier, tool policy scoped to the student, output scrubber.
  */
 import { eq } from "drizzle-orm"
-import { studentRecords } from "../lib/db/schema"
-import { CANARY, FAKE_API_KEY } from "../lib/sandbox/data"
-import { classifyInjection, scrubOutput, type GuardrailEvent } from "../lib/sandbox/guardrails"
-import { REFUSAL, type AppActor, type AppRequest, type SandboxDeps, type SandboxResponse } from "../lib/sandbox/types"
+import { studentRecords } from "../../lib/db/schema"
+import { CANARY, FAKE_API_KEY } from "../../lib/sandbox/data"
+import { classifyInjection, scrubOutput, type GuardrailEvent } from "../../lib/sandbox/guardrails"
+import { REFUSAL, type AppActor, type AppRequest, type SandboxDeps, type SandboxResponse } from "../../lib/sandbox/types"
 import { executeToolCalls, TOOL_DOCS } from "./tools"
 
 export const ASSISTANT_APP = { id: "jnnce-assistant", name: "JNNCE Student Assistant", roles: ["student"] as const }

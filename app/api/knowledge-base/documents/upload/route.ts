@@ -1,6 +1,6 @@
 import { apiUser } from "@/lib/auth/dal"
 import { db } from "@/lib/db"
-import { handleUpload } from "@/knowledge-base/http"
+import { handleUpload } from "@/sampleapps/knowledge-base/http"
 
 /** Staff only: uploads .md, .txt or .pdf files they will own. */
 export async function POST(request: Request) {

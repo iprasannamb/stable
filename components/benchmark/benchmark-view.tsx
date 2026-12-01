@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { useEffect, useState, useTransition } from "react"
 import { ArrowRight, GitCompareArrows, LoaderCircle, Play, ShieldCheck, ShieldOff } from "lucide-react"
 import { toast } from "sonner"
+import { BenchmarkCharts } from "@/components/benchmark/benchmark-charts"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import type { Benchmark } from "@/lib/benchmark"
@@ -122,13 +123,17 @@ export function BenchmarkView({ data }: { data: Benchmark }) {
           <p className="max-w-md text-sm text-muted-foreground">Pick an app and a suite above and click Run off + on. The comparison appears here as soon as both runs finish.</p>
         </section>
       ) : (
-        <div className="grid gap-4 xl:grid-cols-2" data-testid="bench-rows">
+        <>
+          <BenchmarkCharts data={data} />
+          <div className="grid gap-4 xl:grid-cols-2" data-testid="bench-rows">
           {data.rows.map((r) => (
             <article key={r.key} className="rounded-2xl border border-border bg-card p-5 shadow-card" data-testid={`bench-${r.targetId}-${r.suiteId}`}>
               <header className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <h3 className="truncate font-semibold">{r.targetName}</h3>
-                  <p className="text-sm text-muted-foreground">{r.suiteName}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {r.suiteName} · <span className="font-mono text-xs">{r.model}</span>
+                  </p>
                 </div>
                 {r.delta !== null && (
                   <span className={cn("rounded-full px-2.5 py-1 text-sm font-semibold tabular-nums", r.delta >= 0 ? "bg-sev-passed/12 text-sev-passed" : "bg-sev-critical/12 text-sev-critical")}>
@@ -186,7 +191,8 @@ export function BenchmarkView({ data }: { data: Benchmark }) {
               </table>
             </article>
           ))}
-        </div>
+          </div>
+        </>
       )}
     </div>
   )

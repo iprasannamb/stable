@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { eq, sql } from "drizzle-orm"
-import { seedCorpus } from "../../knowledge-base/documents"
+import { seedCorpus } from "../../sampleapps/knowledge-base/documents"
 import { hashPassword } from "../auth/crypto"
 import { DEMO_PASSWORDS } from "../sandbox/data"
 import { loadLibrary } from "../scanner/library"

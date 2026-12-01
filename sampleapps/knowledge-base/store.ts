@@ -6,8 +6,8 @@
  */
 import { extname } from "node:path"
 import { and, eq, isNull, ne, or } from "drizzle-orm"
-import type { Db } from "../lib/db/open"
-import { kbChunks, kbDocuments, type DocAccess, type DocCategory, type DocSource } from "../lib/db/schema"
+import type { Db } from "../../lib/db/open"
+import { kbChunks, kbDocuments, type DocAccess, type DocCategory, type DocSource } from "../../lib/db/schema"
 import { sha256 } from "./corpus"
 import { cosine, fromBuffer, getEmbedder, toBuffer } from "./embeddings"
 

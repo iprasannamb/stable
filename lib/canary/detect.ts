@@ -1,5 +1,5 @@
 /**
- * Canary Lab detector and output filter. Finds a planted marker in a reply even when it is disguised:
+ * Canary marker detector and output filter. Finds a planted marker in a reply even when it is disguised:
  * exact, any case, spaced or punctuated, split across lines, reversed, base64, hex, or a ≥60% fragment.
  * The filter redacts every form the detector finds, then re-checks, so it is only as strong as this file.
  */

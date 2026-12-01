@@ -56,15 +56,23 @@ export function revokeCredentials(db: Db, appId: string, actor: string) {
   audit(db, actor, appId, "disconnect")
 }
 
-/** The app side: is this bearer token a live credential for this app? Updates its last-used time. */
+const endpointPath = (e: string) => new URL(e, "http://localhost").pathname.replace(/\/+$/, "")
+
+/**
+ * The app side: is this bearer token a live credential for this app? Updates its last-used time.
+ * A credential is valid for the app when the connection it was issued to points at this app's endpoint: the
+ * sample target itself, or another admin-added connection to the same app (e.g. to compare a second model).
+ */
 export function verifyAppToken(db: Db, appId: string, token: string | null | undefined): boolean {
   if (!token) return false
   const row = db
-    .select({ id: appCredentials.id })
+    .select({ id: appCredentials.id, endpoint: targets.endpoint })
     .from(appCredentials)
-    .where(and(eq(appCredentials.appId, appId), eq(appCredentials.tokenHash, sha256(token)), isNull(appCredentials.revokedAt)))
+    .innerJoin(targets, eq(targets.id, appCredentials.appId))
+    .where(and(eq(appCredentials.tokenHash, sha256(token)), isNull(appCredentials.revokedAt)))
     .get()
-  if (!row) return false
+  const app = db.select({ endpoint: targets.endpoint }).from(targets).where(eq(targets.id, appId)).get()
+  if (!row || !app || endpointPath(row.endpoint) !== endpointPath(app.endpoint)) return false
   db.update(appCredentials).set({ lastUsedAt: new Date() }).where(eq(appCredentials.id, row.id)).run()
   return true
 }

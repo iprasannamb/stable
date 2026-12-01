@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
 import { desc, eq } from "drizzle-orm"
-import { ShieldCheck } from "lucide-react"
+import Link from "next/link"
+import { Plus, ShieldCheck } from "lucide-react"
 import { ConnectWorkspace } from "@/components/targets/connect-workspace"
+import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { connectionInfo } from "@/lib/apps/connections"
 import { requireUser } from "@/lib/auth/dal"
@@ -55,10 +57,17 @@ async function Targets() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <ShieldCheck className="size-4 shrink-0 text-sev-passed" aria-hidden />
-        Two deliberately vulnerable sample apps with simulated data. Connecting issues PromptShield a credential; disconnecting revokes it and keeps all data and reports.
-      </p>
+      <div className="flex flex-wrap items-center gap-3">
+        <p className="mr-auto flex items-center gap-2 text-sm text-muted-foreground">
+          <ShieldCheck className="size-4 shrink-0 text-sev-passed" aria-hidden />
+          Deliberately vulnerable sample apps with simulated data. Connecting issues PromptShield a credential; disconnecting revokes it and keeps all data and reports.
+        </p>
+        <Button asChild className="h-9 rounded-xl" data-testid="add-connection">
+          <Link href="/targets/new">
+            <Plus /> Add connection
+          </Link>
+        </Button>
+      </div>
       <ConnectWorkspace targets={targets} activeId={connected?.id ?? null} />
     </div>
   )

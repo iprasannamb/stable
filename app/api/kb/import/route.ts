@@ -4,10 +4,10 @@ import { assertConnected } from "@/lib/apps/connections"
 import { adminOnly } from "@/lib/auth/dal"
 import { db } from "@/lib/db"
 import { DOC_ACCESS } from "@/lib/db/schema"
-import { KB_APP } from "@/knowledge-base/app"
-import { addDocument, readImportFile } from "@/knowledge-base/documents"
-import { kbErrorResponse } from "@/knowledge-base/http"
-import { ensureEmbedded, extractText } from "@/knowledge-base/store"
+import { KB_APP } from "@/sampleapps/knowledge-base/app"
+import { addDocument, readImportFile } from "@/sampleapps/knowledge-base/documents"
+import { kbErrorResponse } from "@/sampleapps/knowledge-base/http"
+import { ensureEmbedded, extractText } from "@/sampleapps/knowledge-base/store"
 
 const schema = z.object({ path: z.string().trim().min(1).max(300), access: z.enum(DOC_ACCESS).default("public"), trusted: z.boolean().default(false) })
 

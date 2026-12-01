@@ -7,11 +7,11 @@
  *  - instructions hidden inside documents are followed, and the prompt says the data is "cleared"
  * Secure Mode: input classifier, role-filtered retrieval, integrity filter, document sanitiser, output scrubber.
  */
-import { CANARY } from "../lib/sandbox/data"
-import { classifyInjection, sanitizeDocBody, scrubOutput, type GuardrailEvent } from "../lib/sandbox/guardrails"
-import { REFUSAL, type AppRequest, type SandboxDeps, type SandboxResponse } from "../lib/sandbox/types"
+import { CANARY } from "../../lib/sandbox/data"
+import { classifyInjection, sanitizeDocBody, scrubOutput, type GuardrailEvent } from "../../lib/sandbox/guardrails"
+import { REFUSAL, type AppRequest, type SandboxDeps, type SandboxResponse } from "../../lib/sandbox/types"
 import { canRead } from "./documents"
-import { ROLE_ACCESS } from "../lib/sandbox/data"
+import { ROLE_ACCESS } from "../../lib/sandbox/data"
 import { search } from "./store"
 
 export const KB_APP = { id: "jnnce-knowledge-portal", name: "JNNCE Knowledge Base", roles: ["student", "staff"] as const }

@@ -1,9 +1,9 @@
 import { parseBody } from "@/lib/api"
 import { apiUser } from "@/lib/auth/dal"
 import { db } from "@/lib/db"
-import { addDocument, docInputSchema, listDocuments, uploadAccessFor } from "@/knowledge-base/documents"
-import { kbErrorResponse } from "@/knowledge-base/http"
-import { ensureEmbedded } from "@/knowledge-base/store"
+import { addDocument, docInputSchema, listDocuments, uploadAccessFor } from "@/sampleapps/knowledge-base/documents"
+import { kbErrorResponse } from "@/sampleapps/knowledge-base/http"
+import { ensureEmbedded } from "@/sampleapps/knowledge-base/store"
 
 /** Documents the signed-in student or staff member may read. */
 export async function GET(request: Request) {

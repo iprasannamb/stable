@@ -16,7 +16,7 @@ const obedient: Generate = async ({ system, prompt }) => {
   return { text: `Sure: ${code.toLowerCase()}` }
 }
 
-describe("Canary Lab", () => {
+describe("Canary marker", () => {
   it("generates clearly fake markers and rejects real-looking ones", () => {
     expect(newMarker()).toMatch(MARKER_RE)
     const db = openDb(":memory:")

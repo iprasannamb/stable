@@ -57,10 +57,14 @@ function Section({ title, description, children }: { title: string; description:
   )
 }
 
-export function TargetForm({ target }: { target?: PublicTarget }) {
+/** Starting values for a new connection (e.g. a sample-app preset). Ignored when editing. */
+export type TargetPreset = { name: string; description: string; type: "llm" | "rag" | "agent"; endpoint: string }
+
+export function TargetForm({ target, preset }: { target?: PublicTarget; preset?: TargetPreset }) {
+  const start = target ?? preset
   const router = useRouter()
   const id = useId()
-  const [type, setType] = useState<string>(target?.type ?? "llm")
+  const [type, setType] = useState<string>(start?.type ?? "llm")
   const [provider, setProvider] = useState<ProviderChoice>((target?.provider as ProviderChoice) ?? "auto")
   const [model, setModel] = useState(target?.model ?? "default")
   const [secureDefault, setSecureDefault] = useState(target?.secureModeDefault ?? false)
@@ -131,10 +135,10 @@ export function TargetForm({ target }: { target?: PublicTarget }) {
     <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
       <Section title="Application" description="What you're testing and where it runs.">
         <Field label="Name" htmlFor={f("name")} error={errors.name}>
-          <Input id={f("name")} name="name" defaultValue={target?.name} required maxLength={80} {...invalid("name")} />
+          <Input id={f("name")} name="name" defaultValue={start?.name} required maxLength={80} {...invalid("name")} />
         </Field>
         <Field label="Description" htmlFor={f("description")} error={errors.description}>
-          <Textarea id={f("description")} name="description" defaultValue={target?.description} maxLength={300} rows={2} />
+          <Textarea id={f("description")} name="description" defaultValue={start?.description} maxLength={300} rows={2} />
         </Field>
         <Field label="Type" htmlFor={f("type")} hint="Decides which attack modules apply." error={errors.type}>
           <Select value={type} onValueChange={setType}>
@@ -153,13 +157,13 @@ export function TargetForm({ target }: { target?: PublicTarget }) {
         <Field
           label="API endpoint"
           htmlFor={f("endpoint")}
-          hint="A sandbox path like /api/sandbox/llm/chat, or http://localhost:PORT/... Outside hosts are blocked."
+          hint="A sample-app path like /api/student-assistant/chat, or http://localhost:PORT/... Outside hosts are blocked."
           error={errors.endpoint}
         >
           <Input
             id={f("endpoint")}
             name="endpoint"
-            defaultValue={target?.endpoint}
+            defaultValue={start?.endpoint}
             placeholder="http://localhost:8000/chat"
             className="font-mono text-[0.85rem]"
             required

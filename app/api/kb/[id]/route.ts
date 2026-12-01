@@ -1,9 +1,9 @@
 import { assertConnected } from "@/lib/apps/connections"
 import { adminOnly } from "@/lib/auth/dal"
 import { db } from "@/lib/db"
-import { KB_APP } from "@/knowledge-base/app"
-import { deleteDocument, getDocument } from "@/knowledge-base/documents"
-import { kbErrorResponse } from "@/knowledge-base/http"
+import { KB_APP } from "@/sampleapps/knowledge-base/app"
+import { deleteDocument, getDocument } from "@/sampleapps/knowledge-base/documents"
+import { kbErrorResponse } from "@/sampleapps/knowledge-base/http"
 
 export async function GET(request: Request, ctx: RouteContext<"/api/kb/[id]">) {
   const auth = await adminOnly(request)

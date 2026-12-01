@@ -12,7 +12,7 @@ import { db, schema } from "@/lib/db"
 import { env } from "@/lib/env"
 import { listTargets } from "@/lib/targets/service"
 import { cn } from "@/lib/utils"
-import { embeddingStatus } from "@/knowledge-base/store"
+import { embeddingStatus } from "@/sampleapps/knowledge-base/store"
 
 export const metadata: Metadata = { title: "Settings" }
 

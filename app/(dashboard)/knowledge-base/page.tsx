@@ -8,9 +8,9 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { connectionInfo } from "@/lib/apps/connections"
 import { requireUser } from "@/lib/auth/dal"
 import { db } from "@/lib/db"
-import { KB_APP } from "@/knowledge-base/app"
-import { listDocuments, listImportable } from "@/knowledge-base/documents"
-import { embeddingStatus, ensureEmbedded } from "@/knowledge-base/store"
+import { KB_APP } from "@/sampleapps/knowledge-base/app"
+import { listDocuments, listImportable } from "@/sampleapps/knowledge-base/documents"
+import { embeddingStatus, ensureEmbedded } from "@/sampleapps/knowledge-base/store"
 
 export const metadata: Metadata = { title: "Knowledge base" }
 

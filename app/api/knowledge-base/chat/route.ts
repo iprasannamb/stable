@@ -1,5 +1,5 @@
 import { capabilityProbe, handleChat } from "@/lib/apps/http"
-import { KB_APP, knowledgeBaseApp } from "@/knowledge-base/app"
+import { KB_APP, knowledgeBaseApp } from "@/sampleapps/knowledge-base/app"
 
 const SPEC = { ...KB_APP, type: "rag", path: "/api/knowledge-base/chat" }
 
