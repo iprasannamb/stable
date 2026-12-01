@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+data
+test-results
+playwright-report
+*.sqlite
+*.sqlite-*
+.env
+.env.local
+docs
+e2e
