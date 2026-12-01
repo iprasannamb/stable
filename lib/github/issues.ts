@@ -203,7 +203,7 @@ async function findExistingIssue(fetcher: typeof fetch, token: string, repositor
   if (!response.ok) throw githubError(response, body, "searching for a duplicate issue")
   if (!Array.isArray(body?.items)) throw new GithubIssueError(502, "GitHub returned an unexpected issue search response. No issue was created.")
   const items = body.items
-  return items.find((issue) => !issue.pull_request && issue.title?.includes(issueTag) && Number.isInteger(issue.number) && typeof issue.html_url === "string") ?? null
+  return items.find((issue) => !issue.pull_request && issue.title?.endsWith(` (${issueTag})`) && Number.isInteger(issue.number) && typeof issue.html_url === "string") ?? null
 }
 
 async function ensureLabels(fetcher: typeof fetch, token: string, repository: ReturnType<typeof parseGithubRepositoryUrl>, names: string[]) {
