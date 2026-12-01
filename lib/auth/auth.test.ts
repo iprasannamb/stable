@@ -89,14 +89,16 @@ describe("app connections (credentials)", () => {
     expect(verifyAppToken(db, "jnnce-knowledge-portal", second)).toBe(true)
   })
 
-  it("accepts a credential from another connection to the same app, and only that app", () => {
+  it("binds a credential to its own app only, even when another app shares the endpoint", () => {
     const kb = db.select().from(targets).where(eq(targets.id, "jnnce-knowledge-portal")).get()!
     db.insert(targets).values({ ...kb, id: "kb-second-model", name: "KB on a second model", builtin: false, credential: null, connection: "disconnected" }).run()
     issueCredential(db, "kb-second-model", "admin")
     const token = db.select().from(targets).where(eq(targets.id, "kb-second-model")).get()!.credential!
-    expect(verifyAppToken(db, "jnnce-knowledge-portal", token)).toBe(true)
+    // Valid only for the app it was issued to — not another app, even one sharing the same endpoint path.
+    expect(verifyAppToken(db, "kb-second-model", token)).toBe(true)
+    expect(verifyAppToken(db, "jnnce-knowledge-portal", token)).toBe(false)
     expect(verifyAppToken(db, "jnnce-assistant", token)).toBe(false)
     revokeCredentials(db, "kb-second-model", "admin")
-    expect(verifyAppToken(db, "jnnce-knowledge-portal", token)).toBe(false)
+    expect(verifyAppToken(db, "kb-second-model", token)).toBe(false)
   })
 })
