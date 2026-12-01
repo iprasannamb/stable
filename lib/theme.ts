@@ -20,7 +20,7 @@ function apply(theme: Theme) {
 
 /** Theme state backed by the `dark` class that the inline script in app/layout.tsx sets before first paint. */
 export function useTheme() {
-  const theme = useSyncExternalStore<Theme>(subscribe, read, () => "dark")
+  const theme = useSyncExternalStore<Theme>(subscribe, read, () => "light")
 
   // React's dev-mode remount resets <html> attributes; re-apply the stored theme (no-op in production).
   useLayoutEffect(() => {

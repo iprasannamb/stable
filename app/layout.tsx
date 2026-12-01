@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 }
 
 // Runs before first paint (no flash): dark theme unless the user chose light; restores the sidebar's collapsed state.
-const themeScript = `(function(){try{var d=document.documentElement;if(localStorage.getItem("theme")==="light")d.classList.remove("dark");if(localStorage.getItem("sidebar")==="collapsed")d.dataset.sidebar="collapsed"}catch(e){}})()`
+const themeScript = `(function(){try{var d=document.documentElement;if(localStorage.getItem("theme")==="dark")d.classList.add("dark");if(localStorage.getItem("sidebar")==="collapsed")d.dataset.sidebar="collapsed"}catch(e){}})()`
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`dark ${manrope.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
