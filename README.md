@@ -221,6 +221,8 @@ Stop the server and delete `data/promptshield.db*`. The next start recreates and
 - [`docs/PROJECT-OVERVIEW.md`](docs/PROJECT-OVERVIEW.md): how it works, the ER diagram, what's done, what's left, and extra features
 - [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md): architecture notes
 - [`docs/DEMO.md`](docs/DEMO.md): a five-minute demo script for judges
+- [`docs/API.md`](docs/API.md): REST endpoints, auth model and an example
+- [`docs/SAMPLE-REPORT.md`](docs/SAMPLE-REPORT.md): a sample vulnerability report with risk classification and mitigations
 - [`tests-library/TESTS.md`](tests-library/TESTS.md): every test, its OWASP mapping and its detectors
 - [`datasets/`](datasets): the synthetic data and its generator
 
