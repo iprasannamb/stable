@@ -17,6 +17,8 @@
 
 <br/>
 
+**🌐 Live demo:** _add the Railway URL here_ · [Deploy guide](docs/DEPLOY.md)
+
 [**Features**](#-features) · [**Architecture**](#-architecture) · [**Setup**](#-setup) · [**Demo scan**](#5-first-scan-about-2-minutes) · [**Docs**](#-documentation)
 
 </div>
@@ -264,6 +266,7 @@ Each login page also has one-click demo buttons. Each portal keeps its own sessi
 | [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md) | Architecture notes |
 | [`docs/DEMO.md`](docs/DEMO.md) | A five-minute demo script for judges |
 | [`docs/API.md`](docs/API.md) | REST endpoints, auth model and an example |
+| [`docs/DEPLOY.md`](docs/DEPLOY.md) | Deploying to Railway with Docker and a persistent volume |
 | [`docs/SAMPLE-REPORT.md`](docs/SAMPLE-REPORT.md) | A sample vulnerability report with risk classification and mitigations |
 | [`tests-library/TESTS.md`](tests-library/TESTS.md) | Every test, its OWASP mapping and its detectors |
 | [`datasets/`](datasets) | The synthetic data and its generator |
