@@ -1,6 +1,7 @@
 /** Target configuration schema, shared by the API (validation) and the form (field errors). No server imports. */
 import { z } from "zod"
 import { isApprovedModel, MAX_TOKENS_LIMIT, PROVIDERS } from "../llm/models"
+import { githubRepositorySchema } from "../github/schema"
 
 export const TARGET_TYPE_OPTIONS = [
   { value: "llm", label: "LLM chatbot" },
@@ -34,6 +35,9 @@ export const targetInputSchema = z
     secureModeDefault: z.boolean().default(false),
     // Omitted or undefined = keep the stored value (credentials are never sent back unmasked).
     testCredentials: z.object({ student: credential, staff: credential, admin: credential }).partial().default({}),
+    githubRepository: githubRepositorySchema.optional(),
+    githubToken: z.string().trim().max(500, "GitHub access tokens must be 500 characters or fewer.").optional().transform((v) => (v ? v : undefined)),
+    clearGithubToken: z.boolean().default(false),
   })
   .refine((t) => isApprovedModel(t.provider, t.model), {
     path: ["model"],

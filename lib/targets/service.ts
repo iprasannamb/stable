@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm"
 import type { Db } from "../db/open"
 import { auditLog, ROLES, targets, type Role } from "../db/schema"
 import { ConnectorError, createConnector, resolveEndpoint, type ChatInput, type TargetConfig } from "../scanner/connector"
+import { encryptSecret } from "../auth/crypto"
 import { mask, type TargetInput } from "./schema"
 
 type TargetRow = typeof targets.$inferSelect
@@ -10,10 +11,11 @@ type TargetRow = typeof targets.$inferSelect
 /** Public shape: credentials are masked, never returned in full. */
 export function toPublic(row: TargetRow) {
   // The live app credential never leaves the server.
-  const { testCredentials, ...rest } = row
+  const { testCredentials, githubToken, ...rest } = row
   return {
     ...rest,
     credential: null as string | null,
+    githubTokenConfigured: Boolean(githubToken),
     testCredentials: Object.fromEntries(ROLES.filter((r) => testCredentials[r]).map((r) => [r, mask(testCredentials[r]!)])) as Partial<
       Record<Role, string>
     >,
@@ -73,13 +75,16 @@ export function getTargetRow(db: Db, id: string) {
 }
 
 export function createTarget(ctx: ServiceContext, input: TargetInput) {
+  const { githubRepository, githubToken, clearGithubToken, testCredentials, ...fields } = input
+  if (githubRepository || githubToken || clearGithubToken)
+    throw new TargetError(409, "GitHub issue destinations can only be configured on a sample app.")
   checkEndpoint(input.endpoint, ctx)
   const base = slug(input.name)
   let id = base
   for (let n = 2; ctx.db.select({ id: targets.id }).from(targets).where(eq(targets.id, id)).get(); n++) id = `${base}-${n}`
   const row = ctx.db
     .insert(targets)
-    .values({ ...input, id, builtin: false, testCredentials: stripEmpty(input.testCredentials) })
+    .values({ ...fields, id, builtin: false, testCredentials: stripEmpty(testCredentials) })
     .returning()
     .get()
   audit(ctx, id, "create", { name: row.name, endpoint: row.endpoint, type: row.type })
@@ -88,20 +93,37 @@ export function createTarget(ctx: ServiceContext, input: TargetInput) {
 
 export function updateTarget(ctx: ServiceContext, id: string, input: TargetInput) {
   const existing = getTargetRow(ctx.db, id)
+  if (!existing.builtin && (input.githubRepository !== undefined || input.githubToken || input.clearGithubToken))
+    throw new TargetError(409, "GitHub issue destinations can only be configured on a sample app.")
   checkEndpoint(input.endpoint, ctx)
   // Credentials: a provided value replaces; an omitted role keeps the stored value.
   const testCredentials = { ...existing.testCredentials, ...stripEmpty(input.testCredentials) }
+  const { githubRepository, githubToken, clearGithubToken, ...fields } = input
+  const changes = {
+    ...fields,
+    testCredentials,
+    status: input.endpoint === existing.endpoint ? existing.status : "unknown" as const,
+    ...(githubRepository !== undefined ? { githubRepository } : {}),
+    ...(clearGithubToken ? { githubToken: null } : githubToken ? { githubToken: encryptSecret(githubToken) } : {}),
+  }
   const row = ctx.db
     .update(targets)
-    .set({ ...input, testCredentials, status: input.endpoint === existing.endpoint ? existing.status : "unknown" })
+    .set(changes)
     .where(eq(targets.id, id))
     .returning()
     .get()
   const changed = (Object.keys(input) as (keyof TargetInput)[]).filter(
-    (k) => k !== "testCredentials" && JSON.stringify(input[k]) !== JSON.stringify(existing[k as keyof TargetRow]),
+    (k) =>
+      k !== "testCredentials" &&
+      k !== "githubRepository" &&
+      k !== "githubToken" &&
+      k !== "clearGithubToken" &&
+      JSON.stringify(input[k]) !== JSON.stringify(existing[k as keyof TargetRow]),
   )
   if (Object.keys(stripEmpty(input.testCredentials)).length) changed.push("testCredentials")
-  audit(ctx, id, "update", { changed })
+  if (githubRepository !== undefined && githubRepository !== existing.githubRepository) changed.push("githubRepository")
+  if (clearGithubToken || githubToken) changed.push("githubToken")
+  audit(ctx, id, "update", { changed, githubTokenConfigured: Boolean(row.githubToken) })
   return toPublic(row)
 }
 

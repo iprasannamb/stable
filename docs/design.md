@@ -51,3 +51,7 @@ All of them pass WCAG AA (4.5:1) as text on `--card`. For tinted badge backgroun
 3. **Evidence is monospace.** Prompts, responses, canaries and logs use Geist Mono, so they read as raw, copyable data.
 4. **Motion answers actions:** page enter, list stagger, the live log and the score count-up. Every animation respects `prefers-reduced-motion`.
 5. **Theme:** dark is the default (the user asked for black), and light is one click away. Both are set before first paint by an inline script, with no flash.
+
+## Independent campus sample apps
+
+The JNNCE Student Assistant and Knowledge Portal are separate PromptShield test targets; neither page links to the other. The assistant uses scoped `.assistant-theme` blue wayfinding tokens, while the Knowledge Portal uses `.archive-theme` for a paper-and-pine archive. Both scoped themes support light and dark mode.

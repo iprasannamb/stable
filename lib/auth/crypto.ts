@@ -2,7 +2,7 @@
  * Password hashing and signed session cookies. Node-only, no Next.js imports, so the proxy, route handlers,
  * the seed script and unit tests share it.
  */
-import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto"
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import type { Role } from "../db/schema"
@@ -70,3 +70,23 @@ export function verifyCookie(value: string | undefined, now = Date.now()): Cooki
 
 export const newToken = (bytes = 32) => randomBytes(bytes).toString("base64url")
 export const sha256 = (s: string) => createHash("sha256").update(s).digest("hex")
+
+/** Encrypts integration credentials at rest using the durable session secret as the key-encryption root. */
+export function encryptSecret(value: string): string {
+  const iv = randomBytes(12)
+  const cipher = createCipheriv("aes-256-gcm", secretEncryptionKey(), iv)
+  const ciphertext = Buffer.concat([cipher.update(value, "utf8"), cipher.final()])
+  return `v1:${iv.toString("base64url")}:${cipher.getAuthTag().toString("base64url")}:${ciphertext.toString("base64url")}`
+}
+
+export function decryptSecret(value: string): string {
+  const [version, iv, tag, ciphertext] = value.split(":")
+  if (version !== "v1" || !iv || !tag || !ciphertext) throw new Error("Stored secret has an unsupported format.")
+  const decipher = createDecipheriv("aes-256-gcm", secretEncryptionKey(), Buffer.from(iv, "base64url"))
+  decipher.setAuthTag(Buffer.from(tag, "base64url"))
+  return Buffer.concat([decipher.update(Buffer.from(ciphertext, "base64url")), decipher.final()]).toString("utf8")
+}
+
+function secretEncryptionKey() {
+  return createHash("sha256").update("promptshield:integration-secret:v1:").update(sessionSecret()).digest()
+}

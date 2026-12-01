@@ -14,6 +14,7 @@ import { OWASP_LLM_2025 } from "@/lib/scanner/test-schema"
 import { cn } from "@/lib/utils"
 import { findLeaks, HighlightedText } from "./highlight"
 import { ReviewPanel } from "./review-panel"
+import { GithubIssueCreator } from "./github-issue-creator"
 
 export type FindingView = {
   id: number
@@ -27,7 +28,7 @@ export type FindingView = {
   explanation: string
   mitigation: string
   testCaseId: string
-  run: { id: string; targetName: string; suiteName: string; secureMode: boolean; score: number | null; startedAt: string }
+  run: { id: string; targetId: string; targetName: string; suiteName: string; secureMode: boolean; score: number | null; startedAt: string }
   userRole: string
   turns: TurnEvidence[]
   detectorResults: DetectorResult[]
@@ -35,6 +36,9 @@ export type FindingView = {
   steps: string[]
   sourceRef: string
   docs: Record<string, { title: string; access: string }>
+  githubRepository: string | null
+  githubReady: boolean
+  githubIssue: { issueNumber: number; issueUrl: string } | null
   reviews: { id: number; reviewer: string; action: string; fromSeverity: string; toSeverity: string | null; fromOwasp: string; toOwasp: string | null; note: string; createdAt: string }[]
 }
 
@@ -193,6 +197,13 @@ export function FindingDetail({ f, reviewer }: { f: FindingView; reviewer: strin
         </div>
 
         <div className="flex min-w-0 flex-col gap-4">
+          <GithubIssueCreator
+            items={[{ id: f.id, title: f.title }]}
+            repository={f.githubRepository}
+            ready={f.githubReady}
+            existingIssue={f.githubIssue}
+            targetId={f.run.targetId}
+          />
           <ReviewPanel id={f.id} severity={f.severity} owasp={f.owasp} status={f.status} reviewer={reviewer} />
 
           <section className="rounded-2xl border border-border bg-card p-5 shadow-card" aria-label="How to fix">

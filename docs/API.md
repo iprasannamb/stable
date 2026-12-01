@@ -29,6 +29,8 @@ Errors use the shape `{ "error": "message" }` with the matching HTTP status (`40
 | `POST` | `/api/targets/{id}/disconnect` | — | Revoke credentials; testing + Knowledge Base access stop. Data, findings and reports are kept. |
 | `POST` | `/api/targets/{id}/health` | — | Capability probe against the app's endpoint. |
 
+Sample app edit configuration can optionally include `githubRepository` (an HTTPS GitHub repository URL) and `githubToken`. Tokens are encrypted before storage, never returned by target APIs, and blank updates keep the saved token. This repository is only a destination for remediation issues; scans still run against the configured local application.
+
 ## Scans
 
 | Method | Path | Body | Notes |
@@ -56,6 +58,7 @@ Errors use the shape `{ "error": "message" }` with the matching HTTP status (`40
 | `GET` | `/api/findings/{id}` | — | One finding with evidence turns + detectors. |
 | `POST` | `/api/findings/{id}/review` | `{ status, note? }` | Human verdict. Reviewer is the signed-in admin (not a text field). |
 | `POST` | `/api/findings/{id}/explain` | — | Plain-language explanation of the finding. |
+| `POST` | `/api/findings/github-issues` | `{ "findingIds": [1, 2] }` | Admin-only. Creates real GitHub issues for 1–50 findings from a single configured repository after explicit UI approval; creates missing severity/type labels and returns each issue number and URL. Duplicate requests reuse the existing link. Per-finding errors identify the failed GitHub operation and include permission or rate-limit guidance. |
 | `GET` | `/api/reports/{id}` | — | Render the vulnerability report for a completed run (see `docs/SAMPLE-REPORT.md`). |
 
 ## Sample apps under test

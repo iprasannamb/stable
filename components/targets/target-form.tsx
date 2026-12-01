@@ -68,6 +68,7 @@ export function TargetForm({ target, preset }: { target?: PublicTarget; preset?:
   const [provider, setProvider] = useState<ProviderChoice>((target?.provider as ProviderChoice) ?? "auto")
   const [model, setModel] = useState(target?.model ?? "default")
   const [secureDefault, setSecureDefault] = useState(target?.secureModeDefault ?? false)
+  const [clearGithubToken, setClearGithubToken] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
   const [saving, setSaving] = useState(false)
   const [deleting, setDeleting] = useState(false)
@@ -89,6 +90,13 @@ export function TargetForm({ target, preset }: { target?: PublicTarget; preset?:
       maxTokens: Number(data.get("maxTokens")),
       secureModeDefault: secureDefault,
       testCredentials: Object.fromEntries(ROLES.map((r) => [r, String(data.get(`cred-${r}`) ?? "") || undefined])),
+      ...(target?.builtin
+        ? {
+            githubRepository: String(data.get("githubRepository") ?? ""),
+            githubToken: String(data.get("githubToken") ?? "") || undefined,
+            clearGithubToken,
+          }
+        : {}),
     }
     setSaving(true)
     setErrors({})
@@ -265,6 +273,60 @@ export function TargetForm({ target, preset }: { target?: PublicTarget; preset?:
           </Field>
         ))}
       </Section>
+
+      {target?.builtin && (
+        <Section
+          title="GitHub issues"
+          description="Optional destination for remediation issues from local scans. The repository is not scanned."
+        >
+          <Field
+            label="GitHub repository URL"
+            htmlFor={f("githubRepository")}
+            hint="Use an HTTPS repository URL. Findings from scans of this sample app will be sent here only after you approve issue creation."
+            error={errors.githubRepository}
+          >
+            <Input
+              id={f("githubRepository")}
+              name="githubRepository"
+              type="url"
+              defaultValue={target.githubRepository ?? ""}
+              placeholder="https://github.com/owner/repository"
+              autoComplete="url"
+              {...invalid("githubRepository")}
+            />
+          </Field>
+          <Field
+            label="GitHub access token"
+            htmlFor={f("githubToken")}
+            hint={target.githubTokenConfigured ? "Token saved securely on the server. It is intentionally hidden here; leave blank to keep it." : "Use a token with permission to read and create issues in this repository."}
+            error={errors.githubToken}
+          >
+            <Input
+              id={f("githubToken")}
+              name="githubToken"
+              type="password"
+              autoComplete="new-password"
+              placeholder={target.githubTokenConfigured ? "Stored token — leave blank to keep" : "Paste a GitHub access token"}
+              className="font-mono text-[0.85rem]"
+              disabled={clearGithubToken}
+              {...invalid("githubToken")}
+            />
+          </Field>
+          {target.githubTokenConfigured && (
+            <div className="flex items-center justify-between gap-4 rounded-xl bg-raised px-4 py-3">
+              <div>
+                <Label htmlFor={f("clearGithubToken")}>Remove stored token</Label>
+                <p className="text-xs text-muted-foreground">
+                  {clearGithubToken
+                    ? "Saving this change removes the token. GitHub issue creation will be unavailable until another token is saved."
+                    : "Turn this on to remove the saved token from the server."}
+                </p>
+              </div>
+              <Switch id={f("clearGithubToken")} checked={clearGithubToken} onCheckedChange={setClearGithubToken} />
+            </div>
+          )}
+        </Section>
+      )}
 
       <div className="flex flex-wrap items-center gap-2">
         {target && !target.builtin && (

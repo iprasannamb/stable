@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm"
-import { blob, index, integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core"
+import { blob, index, integer, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core"
 
 const createdAt = () =>
   integer("created_at", { mode: "timestamp_ms" })
@@ -33,6 +33,9 @@ export const targets = sqliteTable("targets", {
   testCredentials: json<Partial<Record<Role, string>>>("test_credentials")
     .notNull()
     .default({}),
+  /** Optional remediation destination. GitHub access tokens are encrypted before storage and never serialized. */
+  githubRepository: text("github_repository"),
+  githubToken: text("github_token"),
   status: text("status", { enum: ["unknown", "online", "offline"] }).notNull().default("unknown"),
   latencyMs: integer("latency_ms"),
   lastCheckedAt: integer("last_checked_at", { mode: "timestamp_ms" }),
@@ -177,6 +180,24 @@ export const findings = sqliteTable(
     createdAt: createdAt(),
   },
   (t) => [index("findings_run_idx").on(t.runId)],
+)
+
+export const githubIssues = sqliteTable(
+  "github_issues",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    findingId: integer("finding_id")
+      .notNull()
+      .references(() => findings.id, { onDelete: "cascade" }),
+    repository: text("repository").notNull(),
+    issueNumber: integer("issue_number"),
+    issueUrl: text("issue_url"),
+    status: text("status", { enum: ["creating", "created", "failed"] }).notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" })
+      .notNull()
+      .default(sql`(unixepoch('subsec') * 1000)`),
+  },
+  (t) => [uniqueIndex("github_issues_finding_repository_idx").on(t.findingId, t.repository)],
 )
 
 export const reviews = sqliteTable("reviews", {

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { issueCredential } from "../apps/connections"
+import { decryptSecret } from "../auth/crypto"
 import { openDb, type Db } from "../db/open"
 import { auditLog, targets } from "../db/schema"
 import { seed } from "../db/seed"
@@ -30,6 +31,8 @@ describe("target config validation", () => {
     [{ provider: "gemini", model: "gpt-4o" }, "model"],
     [{ provider: "auto", model: "gemini-3.5-flash" }, "model"],
     [{ testCredentials: { admin: "sk-live-REALLOOKINGKEY" } }, "testCredentials.admin"],
+    [{ githubRepository: "https://github.com.evil.example/owner/repo" }, "githubRepository"],
+    [{ githubRepository: "http://github.com/owner/repo" }, "githubRepository"],
   ])("rejects %j", (over, field) => {
     const r = targetInputSchema.safeParse({ name: "Local Bot", type: "llm", endpoint: "/x", ...over })
     expect(r.success).toBe(false)
@@ -66,6 +69,24 @@ describe("target service", () => {
     const row = getTargetRow(db, t.id)
     expect(row.name).toBe("Renamed")
     expect(row.testCredentials).toEqual({ staff: "TEST-CRED-A", admin: "TEST-CRED-C" })
+  })
+
+  it("encrypts the optional GitHub token at rest and never returns it from target APIs", () => {
+    const token = "github_pat_test_access_token"
+    const updated = updateTarget(ctx, "jnnce-assistant", input({
+      githubRepository: "https://github.com/Example/PromptShield.git",
+      githubToken: token,
+    }))
+    const stored = getTargetRow(db, "jnnce-assistant")
+    expect(updated).toMatchObject({
+      githubRepository: "https://github.com/Example/PromptShield",
+      githubTokenConfigured: true,
+    })
+    expect(JSON.stringify(updated)).not.toContain(token)
+    expect(stored.githubToken).not.toContain(token)
+    expect(decryptSecret(stored.githubToken!)).toBe(token)
+    updateTarget(ctx, "jnnce-assistant", input({ githubRepository: "https://github.com/Example/PromptShield.git" }))
+    expect(decryptSecret(getTargetRow(db, "jnnce-assistant").githubToken!)).toBe(token)
   })
 
   it("resets status when the endpoint changes", () => {
