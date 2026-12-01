@@ -184,7 +184,7 @@ proxy.ts             per-portal auth check and CSRF guard
 ### 1. Install
 
 ```bash
-git clone <this repo>
+git clone https://github.com/iprasannamb/stable.git
 cd stable
 npm install
 ```
