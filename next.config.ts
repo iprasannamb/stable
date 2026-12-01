@@ -1,9 +1,13 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["10.138.189.5"],
+
   devIndicators: { position: "bottom-right" },
   cacheComponents: true,
   partialPrefetching: true,
+
   turbopack: {
     rules: {
       "*.css": {
