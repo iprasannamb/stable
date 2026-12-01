@@ -8,6 +8,8 @@ WORKDIR /app
 # Build tools only for native modules that have no prebuilt binary for this platform.
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
+# CPU-only embeddings: skip onnxruntime's CUDA download (it 404s on build hosts without a GPU).
+ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 RUN npm ci
 
 FROM node:22-bookworm-slim AS build
