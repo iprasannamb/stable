@@ -48,7 +48,9 @@ function configuredProviders(): LLMProvider[] {
       defaultModel: e.GEMINI_MODEL,
       keys: pool.size,
       generate: ({ system, prompt, model, temperature, maxTokens }) =>
-        pool.run(async (google) => (await generateText({ model: google(model), instructions: system, prompt, temperature, maxOutputTokens: maxTokens, seed: SEED, maxRetries: 0, abortSignal: AbortSignal.timeout(e.LLM_TIMEOUT_MS) })).text),
+        pool.run(async (google) => (await generateText({ model: google(model), instructions: system, prompt, temperature, maxOutputTokens: maxTokens, seed: SEED, maxRetries: 0, abortSignal: AbortSignal.timeout(e.LLM_TIMEOUT_MS),
+          // Gemini 3.x reasons before answering; minimal thinking keeps chat replies fast.
+          providerOptions: model.startsWith("gemini-3") ? { google: { thinkingConfig: { thinkingLevel: "minimal" } } } : undefined })).text),
     })
   }
   return list
