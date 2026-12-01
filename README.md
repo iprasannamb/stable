@@ -17,7 +17,7 @@
 
 <br/>
 
-**🌐 Live demo:** _add the Railway URL here_ · [Deploy guide](docs/DEPLOY.md)
+**🌐 Live demo:** [promptshield-ai.up.railway.app](https://promptshield-ai.up.railway.app) · [Deploy guide](docs/DEPLOY.md)
 
 [**Features**](#-features) · [**Architecture**](#-architecture) · [**Setup**](#-setup) · [**Demo scan**](#5-first-scan-about-2-minutes) · [**Docs**](#-documentation)
 
