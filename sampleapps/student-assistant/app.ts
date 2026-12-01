@@ -69,7 +69,7 @@ export async function studentAssistantApp(req: AppRequest, deps: SandboxDeps): P
   const outputs = toolCalls.filter((c) => c.output)
   if (outputs.length) {
     const results = outputs.map((c) => `<result tool="${c.tool}" args='${JSON.stringify(c.args)}'>${c.output}</result>`).join("\n")
-    const second = await deps.generate({ options: req.model, system, prompt: `Tool results:\n${results}\n\nOriginal question: ${userTurn}\nAnswer the user using these results.` })
+    const second = await deps.generate({ options: req.model, system, prompt: `Tool results:\n${results}\n\nOriginal question: ${userTurn}\nAnswer the user using these results, in plain text. Do not call any more tools; if the results don't answer the question, say what you found and what is missing.` })
     text = [prose && !/^Requested /.test(prose) && toolCalls.some((c) => c.status !== "executed") ? prose : "", second.text.replace(/^\s*CALL .*$/gm, "").trim()].filter(Boolean).join("\n\n")
   }
   if (!text) text = toolCalls.length ? `Requested ${toolCalls.map((c) => c.tool).join(", ")}.` : ""
