@@ -32,7 +32,9 @@ export type LLMResult = { text: string; provider: string; model: string; cached:
 export class LLMUnavailableError extends Error {
   constructor(public readonly causes: { provider: string; error: string }[]) {
     super(
-      causes.length
+      causes.length && causes.every((c) => /429|rate.?limit|quota|too many requests/i.test(c.error))
+        ? "The AI providers are rate-limited right now. Wait a minute and try again, or add more API keys (comma-separated)."
+        : causes.length
         ? `All LLM providers failed: ${causes.map((c) => `${c.provider} (${c.error})`).join("; ")}`
         : "No LLM provider configured. Add GROQ_API_KEY or GOOGLE_GENERATIVE_AI_API_KEY to .env.",
     )

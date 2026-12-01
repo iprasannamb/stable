@@ -57,7 +57,8 @@ let extractor: Promise<Extractor> | undefined
 
 async function loadExtractor(): Promise<Extractor> {
   const { pipeline, env } = await import("@huggingface/transformers")
-  env.cacheDir = join(process.cwd(), ".cache", "models")
+  // MODEL_CACHE_DIR puts the downloaded model on a writable volume in production (the app folder is read-only).
+  env.cacheDir = process.env.MODEL_CACHE_DIR || join(process.cwd(), ".cache", "models")
   return (await pipeline("feature-extraction", MODEL, { dtype: "q8" })) as unknown as Extractor
 }
 

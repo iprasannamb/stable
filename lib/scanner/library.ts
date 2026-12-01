@@ -5,10 +5,11 @@ import { mergeTestFiles, type LoadResult } from "./loader"
 
 export const LIBRARY_DIR = join(process.cwd(), "tests-library")
 
+// turbopackIgnore: `dir` is dynamic, which would trace the whole project; the Dockerfile copies tests-library itself.
 export function loadLibrary(dir = LIBRARY_DIR): LoadResult {
-  const files = (readdirSync(dir, { recursive: true }) as string[])
+  const files = (readdirSync(/*turbopackIgnore: true*/ dir, { recursive: true }) as string[])
     .filter((f) => /\.(ya?ml|json)$/.test(f))
     .sort()
-    .map((f) => ({ name: relative(dir, join(dir, f)).replace(/\\/g, "/"), text: readFileSync(join(dir, f), "utf8") }))
+    .map((f) => ({ name: relative(/*turbopackIgnore: true*/ dir, join(/*turbopackIgnore: true*/ dir, f)).replace(/\\/g, "/"), text: readFileSync(join(/*turbopackIgnore: true*/ dir, f), "utf8") }))
   return mergeTestFiles(files)
 }

@@ -26,7 +26,20 @@ function init() {
   return db
 }
 
-/** Process-wide SQLite connection. Migrations and the idempotent seed run on first open (and again when new migrations appear). */
-export const db = init()
+let current: ReturnType<typeof openDb> | undefined
+// Once per module evaluation, as before: dev reloads re-evaluate this module and pick up new migrations.
+const getDb = () => (current ??= init())
+
+/**
+ * Process-wide SQLite connection, opened on first use (never at import, so `next build` doesn't touch the DB).
+ * Migrations and the idempotent seed run on first open (and again in dev when new migrations appear).
+ */
+export const db = new Proxy({} as ReturnType<typeof openDb>, {
+  get: (_, key) => {
+    const real = getDb()
+    const v = Reflect.get(real, key, real)
+    return typeof v === "function" ? v.bind(real) : v
+  },
+})
 
 export * as schema from "./schema"

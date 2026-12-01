@@ -57,7 +57,7 @@ export function proxy(request: NextRequest) {
       if (length > 0 && !upload && !type.includes("application/json"))
         return NextResponse.json({ error: "Send JSON with content-type: application/json." }, { status: 415 })
     }
-    if (APP_APIS.some((p) => pathname.startsWith(p))) return NextResponse.next()
+    if (pathname === "/api/health" || APP_APIS.some((p) => pathname.startsWith(p))) return NextResponse.next()
     if (!signedIn(request, "admin")) return NextResponse.json({ error: "Sign in to the Admin Portal to use the PromptShield API." }, { status: 401 })
     return NextResponse.next()
   }

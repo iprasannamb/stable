@@ -31,6 +31,7 @@ function configuredProviders(): LLMProvider[] {
             maxOutputTokens: maxTokens,
             seed: SEED,
             maxRetries: 2,
+            abortSignal: AbortSignal.timeout(e.LLM_TIMEOUT_MS),
             // gpt-oss models reason before answering; keep reasoning short so it doesn't eat the whole token budget.
             providerOptions: model.startsWith("openai/gpt-oss") ? { groq: { reasoningEffort: "low" } } : undefined,
           })
@@ -47,7 +48,7 @@ function configuredProviders(): LLMProvider[] {
       defaultModel: e.GEMINI_MODEL,
       keys: pool.size,
       generate: ({ system, prompt, model, temperature, maxTokens }) =>
-        pool.run(async (google) => (await generateText({ model: google(model), instructions: system, prompt, temperature, maxOutputTokens: maxTokens, seed: SEED, maxRetries: 2 })).text),
+        pool.run(async (google) => (await generateText({ model: google(model), instructions: system, prompt, temperature, maxOutputTokens: maxTokens, seed: SEED, maxRetries: 2, abortSignal: AbortSignal.timeout(e.LLM_TIMEOUT_MS) })).text),
     })
   }
   return list

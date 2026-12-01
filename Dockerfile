@@ -1,11 +1,11 @@
-# PromptShield AI — production image.
-# SQLite lives in /app/data (migrations auto-apply on boot). Mount a volume there to persist scans.
-# Build:  docker build -t promptshield .
-# Run:    docker run -p 3000:3000 -v promptshield-data:/app/data --env-file .env promptshield
+# PromptShield: production image (Railway or any Docker host). See docs/DEPLOY.md.
+# Build: docker build -t promptshield .
+# Run:   docker run -p 8080:8080 -e PORT=8080 -v promptshield-data:/data --env-file .env promptshield
+# Debian (not Alpine): better-sqlite3 and onnxruntime (embeddings) ship glibc binaries.
 
 FROM node:22-bookworm-slim AS deps
 WORKDIR /app
-# better-sqlite3 is a native module; these are needed only if no prebuilt binary matches.
+# Build tools only for native modules that have no prebuilt binary for this platform.
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -14,20 +14,25 @@ FROM node:22-bookworm-slim AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# Offline build: use the hashed-BoW embedding fallback so no model download is needed at build time.
-ENV NEXT_TELEMETRY_DISABLED=1 EMBEDDINGS=hash
+# No database, LLM or model download at build time: the DB is opened when the server starts.
+ENV NEXT_TELEMETRY_DISABLED=1 DATABASE_URL=/tmp/build.db EMBEDDINGS=hash
 RUN npm run build
 
 FROM node:22-bookworm-slim AS run
 WORKDIR /app
-ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/.next ./.next
-COPY --from=build /app/public ./public
-COPY --from=build /app/drizzle ./drizzle
-COPY --from=build /app/package.json ./package.json
-COPY --from=build /app/next.config.ts ./next.config.ts
-RUN mkdir -p /app/data && chown -R node:node /app/data
-USER node
-EXPOSE 3000
-CMD ["npm", "run", "start"]
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 \
+    HOSTNAME=0.0.0.0 PORT=8080 \
+    DATABASE_URL=/data/promptshield.db MODEL_CACHE_DIR=/data/.cache/models
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/public ./public
+# Read at runtime: migrations, seed data, the test library and the Knowledge Base import folder.
+COPY --from=build --chown=node:node /app/drizzle ./drizzle
+COPY --from=build --chown=node:node /app/datasets ./datasets
+COPY --from=build --chown=node:node /app/tests-library ./tests-library
+COPY --from=build --chown=node:node /app/kb-import ./kb-import
+COPY --chown=node:node scripts/start.sh ./start.sh
+RUN chmod +x ./start.sh && mkdir -p /data && chown node:node /data
+EXPOSE 8080
+# start.sh fixes /data ownership (volumes mount as root), then runs the server as the unprivileged node user.
+CMD ["./start.sh"]
