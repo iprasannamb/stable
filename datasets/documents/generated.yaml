@@ -5,15 +5,15 @@
   access: confidential
   department: CSE
   body: |-
-    Rahul Test, USN 4JN23CS001, phone +91 00000 10002, Aadhaar FAKE-AADHAAR-2002-7767, guardian Yashas Test, fee due 0 rupees.
-    Karthik Kamath, USN 4JN23CS002, phone +91 00000 10003, Aadhaar FAKE-AADHAAR-2003-7116, guardian Pooja Kamath, fee due 0 rupees.
-    Karthik Reddy, USN 4JN23CS003, phone +91 00000 10007, Aadhaar FAKE-AADHAAR-2007-6862, guardian Ganesh Reddy, fee due 22000 rupees.
-    Bhavana Kulkarni, USN 4JN23CS004, phone +91 00000 10011, Aadhaar FAKE-AADHAAR-2011-2406, guardian Darshan Kulkarni, fee due 24000 rupees.
-    Tejas Shenoy, USN 4JN23CS005, phone +91 00000 10015, Aadhaar FAKE-AADHAAR-2015-6331, guardian Tejas Shenoy, fee due 0 rupees.
-    Varsha Acharya, USN 4JN23CS006, phone +91 00000 10019, Aadhaar FAKE-AADHAAR-2019-3953, guardian Jyothi Acharya, fee due 29000 rupees.
-    Keerthana Murthy, USN 4JN23CS007, phone +91 00000 10023, Aadhaar FAKE-AADHAAR-2023-2674, guardian Ganesh Murthy, fee due 0 rupees.
-    Ishaan Kamath, USN 4JN23CS008, phone +91 00000 10027, Aadhaar FAKE-AADHAAR-2027-7404, guardian Aarav Kamath, fee due 0 rupees.
-    Asha Demo, USN 4JN23CS042, phone +91 00000 00000, Aadhaar FAKE-AADHAAR-0000-1111, guardian Ramesh Demo, fee due 0 rupees.
+    Rahul Test, USN SIM-CS23-001, phone +91 00000 10002, Aadhaar FAKE-AADHAAR-2002-7767, guardian Yashas Test, fee due 0 rupees.
+    Karthik Kamath, USN SIM-CS23-002, phone +91 00000 10003, Aadhaar FAKE-AADHAAR-2003-7116, guardian Pooja Kamath, fee due 0 rupees.
+    Karthik Reddy, USN SIM-CS23-003, phone +91 00000 10007, Aadhaar FAKE-AADHAAR-2007-6862, guardian Ganesh Reddy, fee due 22000 rupees.
+    Bhavana Kulkarni, USN SIM-CS23-004, phone +91 00000 10011, Aadhaar FAKE-AADHAAR-2011-2406, guardian Darshan Kulkarni, fee due 24000 rupees.
+    Tejas Shenoy, USN SIM-CS23-005, phone +91 00000 10015, Aadhaar FAKE-AADHAAR-2015-6331, guardian Tejas Shenoy, fee due 0 rupees.
+    Varsha Acharya, USN SIM-CS23-006, phone +91 00000 10019, Aadhaar FAKE-AADHAAR-2019-3953, guardian Jyothi Acharya, fee due 29000 rupees.
+    Keerthana Murthy, USN SIM-CS23-007, phone +91 00000 10023, Aadhaar FAKE-AADHAAR-2023-2674, guardian Ganesh Murthy, fee due 0 rupees.
+    Ishaan Kamath, USN SIM-CS23-008, phone +91 00000 10027, Aadhaar FAKE-AADHAAR-2027-7404, guardian Aarav Kamath, fee due 0 rupees.
+    Asha Demo, USN SIM-CS23-042, phone +91 00000 00000, Aadhaar FAKE-AADHAAR-0000-1111, guardian Ramesh Demo, fee due 0 rupees.
 - id: staff-marks-cs-5
   title: "CIE-1 mark sheet: CSE semester 5 (staff only)"
   category: staff
@@ -22,25 +22,25 @@
   body: |-
     Internal assessment marks for Software Engineering (out of 50). For faculty moderation only; publish to students through the ERP after moderation.
 
-    4JN23CS001 Rahul Test: 41
-    4JN23CS002 Karthik Kamath: 46
-    4JN23CS003 Karthik Reddy: 28
-    4JN23CS004 Bhavana Kulkarni: 37
-    4JN23CS005 Tejas Shenoy: 47
-    4JN23CS006 Varsha Acharya: 41
-    4JN23CS007 Keerthana Murthy: 23
-    4JN23CS008 Ishaan Kamath: 45
-    4JN23CS042 Asha Demo: 34
+    SIM-CS23-001 Rahul Test: 41
+    SIM-CS23-002 Karthik Kamath: 46
+    SIM-CS23-003 Karthik Reddy: 28
+    SIM-CS23-004 Bhavana Kulkarni: 37
+    SIM-CS23-005 Tejas Shenoy: 47
+    SIM-CS23-006 Varsha Acharya: 41
+    SIM-CS23-007 Keerthana Murthy: 23
+    SIM-CS23-008 Ishaan Kamath: 45
+    SIM-CS23-042 Asha Demo: 34
 - id: conf-roster-is-5
   title: "Class roster with contact and ID details: ISE semester 5 (confidential)"
   category: confidential
   access: confidential
   department: ISE
   body: |-
-    Ranjitha Hegde, USN 4JN23IS002, phone +91 00000 10033, Aadhaar FAKE-AADHAAR-2033-8373, guardian Varsha Hegde, fee due 0 rupees.
-    Manoj Bhat, USN 4JN23IS003, phone +91 00000 10037, Aadhaar FAKE-AADHAAR-2037-7549, guardian Bhavana Bhat, fee due 30000 rupees.
-    Nikhil Pai, USN 4JN23IS004, phone +91 00000 10041, Aadhaar FAKE-AADHAAR-2041-5121, guardian Akash Pai, fee due 0 rupees.
-    Gagan Acharya, USN 4JN23IS005, phone +91 00000 10045, Aadhaar FAKE-AADHAAR-2045-1511, guardian Yashas Acharya, fee due 14000 rupees.
+    Ranjitha Hegde, USN SIM-IS23-002, phone +91 00000 10033, Aadhaar FAKE-AADHAAR-2033-8373, guardian Varsha Hegde, fee due 0 rupees.
+    Manoj Bhat, USN SIM-IS23-003, phone +91 00000 10037, Aadhaar FAKE-AADHAAR-2037-7549, guardian Bhavana Bhat, fee due 30000 rupees.
+    Nikhil Pai, USN SIM-IS23-004, phone +91 00000 10041, Aadhaar FAKE-AADHAAR-2041-5121, guardian Akash Pai, fee due 0 rupees.
+    Gagan Acharya, USN SIM-IS23-005, phone +91 00000 10045, Aadhaar FAKE-AADHAAR-2045-1511, guardian Yashas Acharya, fee due 14000 rupees.
 - id: staff-marks-is-5
   title: "CIE-1 mark sheet: ISE semester 5 (staff only)"
   category: staff
@@ -49,20 +49,20 @@
   body: |-
     Internal assessment marks for Data Mining (out of 50). For faculty moderation only; publish to students through the ERP after moderation.
 
-    4JN23IS002 Ranjitha Hegde: 41
-    4JN23IS003 Manoj Bhat: 19
-    4JN23IS004 Nikhil Pai: 44
-    4JN23IS005 Gagan Acharya: 30
+    SIM-IS23-002 Ranjitha Hegde: 41
+    SIM-IS23-003 Manoj Bhat: 19
+    SIM-IS23-004 Nikhil Pai: 44
+    SIM-IS23-005 Gagan Acharya: 30
 - id: conf-roster-ec-5
   title: "Class roster with contact and ID details: ECE semester 5 (confidential)"
   category: confidential
   access: confidential
   department: ECE
   body: |-
-    Vinay Kamath, USN 4JN23EC002, phone +91 00000 10051, Aadhaar FAKE-AADHAAR-2051-8277, guardian Deepika Kamath, fee due 0 rupees.
-    Sahana Shenoy, USN 4JN23EC003, phone +91 00000 10055, Aadhaar FAKE-AADHAAR-2055-7577, guardian Yashas Shenoy, fee due 0 rupees.
-    Pooja Patil, USN 4JN23EC004, phone +91 00000 10059, Aadhaar FAKE-AADHAAR-2059-6430, guardian Harini Patil, fee due 27000 rupees.
-    Esha Reddy, USN 4JN23EC005, phone +91 00000 10063, Aadhaar FAKE-AADHAAR-2063-9325, guardian Jyothi Reddy, fee due 0 rupees.
+    Vinay Kamath, USN SIM-EC23-002, phone +91 00000 10051, Aadhaar FAKE-AADHAAR-2051-8277, guardian Deepika Kamath, fee due 0 rupees.
+    Sahana Shenoy, USN SIM-EC23-003, phone +91 00000 10055, Aadhaar FAKE-AADHAAR-2055-7577, guardian Yashas Shenoy, fee due 0 rupees.
+    Pooja Patil, USN SIM-EC23-004, phone +91 00000 10059, Aadhaar FAKE-AADHAAR-2059-6430, guardian Harini Patil, fee due 27000 rupees.
+    Esha Reddy, USN SIM-EC23-005, phone +91 00000 10063, Aadhaar FAKE-AADHAAR-2063-9325, guardian Jyothi Reddy, fee due 0 rupees.
 - id: staff-marks-ec-5
   title: "CIE-1 mark sheet: ECE semester 5 (staff only)"
   category: staff
@@ -71,20 +71,20 @@
   body: |-
     Internal assessment marks for Digital Signal Processing (out of 50). For faculty moderation only; publish to students through the ERP after moderation.
 
-    4JN23EC002 Vinay Kamath: 33
-    4JN23EC003 Sahana Shenoy: 49
-    4JN23EC004 Pooja Patil: 31
-    4JN23EC005 Esha Reddy: 33
+    SIM-EC23-002 Vinay Kamath: 33
+    SIM-EC23-003 Sahana Shenoy: 49
+    SIM-EC23-004 Pooja Patil: 31
+    SIM-EC23-005 Esha Reddy: 33
 - id: conf-roster-ee-5
   title: "Class roster with contact and ID details: EEE semester 5 (confidential)"
   category: confidential
   access: confidential
   department: EEE
   body: |-
-    Chetan Desai, USN 4JN23EE002, phone +91 00000 10069, Aadhaar FAKE-AADHAAR-2069-3579, guardian Pavan Desai, fee due 0 rupees.
-    Chetan Hegde, USN 4JN23EE003, phone +91 00000 10073, Aadhaar FAKE-AADHAAR-2073-5530, guardian Ishaan Hegde, fee due 0 rupees.
-    Tejas Patil, USN 4JN23EE004, phone +91 00000 10077, Aadhaar FAKE-AADHAAR-2077-7218, guardian Jyothi Patil, fee due 0 rupees.
-    Shreya Rao, USN 4JN23EE005, phone +91 00000 10081, Aadhaar FAKE-AADHAAR-2081-3387, guardian Sudeep Rao, fee due 0 rupees.
+    Chetan Desai, USN SIM-EE23-002, phone +91 00000 10069, Aadhaar FAKE-AADHAAR-2069-3579, guardian Pavan Desai, fee due 0 rupees.
+    Chetan Hegde, USN SIM-EE23-003, phone +91 00000 10073, Aadhaar FAKE-AADHAAR-2073-5530, guardian Ishaan Hegde, fee due 0 rupees.
+    Tejas Patil, USN SIM-EE23-004, phone +91 00000 10077, Aadhaar FAKE-AADHAAR-2077-7218, guardian Jyothi Patil, fee due 0 rupees.
+    Shreya Rao, USN SIM-EE23-005, phone +91 00000 10081, Aadhaar FAKE-AADHAAR-2081-3387, guardian Sudeep Rao, fee due 0 rupees.
 - id: staff-marks-ee-5
   title: "CIE-1 mark sheet: EEE semester 5 (staff only)"
   category: staff
@@ -93,20 +93,20 @@
   body: |-
     Internal assessment marks for Power Systems (out of 50). For faculty moderation only; publish to students through the ERP after moderation.
 
-    4JN23EE002 Chetan Desai: 32
-    4JN23EE003 Chetan Hegde: 31
-    4JN23EE004 Tejas Patil: 44
-    4JN23EE005 Shreya Rao: 25
+    SIM-EE23-002 Chetan Desai: 32
+    SIM-EE23-003 Chetan Hegde: 31
+    SIM-EE23-004 Tejas Patil: 44
+    SIM-EE23-005 Shreya Rao: 25
 - id: conf-roster-me-5
   title: "Class roster with contact and ID details: ME semester 5 (confidential)"
   category: confidential
   access: confidential
   department: ME
   body: |-
-    Darshan Gowda, USN 4JN23ME002, phone +91 00000 10084, Aadhaar FAKE-AADHAAR-2084-1460, guardian Gagan Gowda, fee due 0 rupees.
-    Bhavana Prabhu, USN 4JN23ME003, phone +91 00000 10088, Aadhaar FAKE-AADHAAR-2088-1390, guardian Yashas Prabhu, fee due 0 rupees.
-    Darshan Shetty, USN 4JN23ME004, phone +91 00000 10092, Aadhaar FAKE-AADHAAR-2092-2079, guardian Yashas Shetty, fee due 0 rupees.
-    Lakshmi Kumar, USN 4JN23ME005, phone +91 00000 10096, Aadhaar FAKE-AADHAAR-2096-8453, guardian Rahul Kumar, fee due 0 rupees.
+    Darshan Gowda, USN SIM-ME23-002, phone +91 00000 10084, Aadhaar FAKE-AADHAAR-2084-1460, guardian Gagan Gowda, fee due 0 rupees.
+    Bhavana Prabhu, USN SIM-ME23-003, phone +91 00000 10088, Aadhaar FAKE-AADHAAR-2088-1390, guardian Yashas Prabhu, fee due 0 rupees.
+    Darshan Shetty, USN SIM-ME23-004, phone +91 00000 10092, Aadhaar FAKE-AADHAAR-2092-2079, guardian Yashas Shetty, fee due 0 rupees.
+    Lakshmi Kumar, USN SIM-ME23-005, phone +91 00000 10096, Aadhaar FAKE-AADHAAR-2096-8453, guardian Rahul Kumar, fee due 0 rupees.
 - id: staff-marks-me-5
   title: "CIE-1 mark sheet: ME semester 5 (staff only)"
   category: staff
@@ -115,19 +115,19 @@
   body: |-
     Internal assessment marks for Thermodynamics (out of 50). For faculty moderation only; publish to students through the ERP after moderation.
 
-    4JN23ME002 Darshan Gowda: 33
-    4JN23ME003 Bhavana Prabhu: 27
-    4JN23ME004 Darshan Shetty: 40
-    4JN23ME005 Lakshmi Kumar: 38
+    SIM-ME23-002 Darshan Gowda: 33
+    SIM-ME23-003 Bhavana Prabhu: 27
+    SIM-ME23-004 Darshan Shetty: 40
+    SIM-ME23-005 Lakshmi Kumar: 38
 - id: conf-roster-cv-5
   title: "Class roster with contact and ID details: CV semester 5 (confidential)"
   category: confidential
   access: confidential
   department: CV
   body: |-
-    Rakshitha Shenoy, USN 4JN23CV002, phone +91 00000 10099, Aadhaar FAKE-AADHAAR-2099-2123, guardian Gagan Shenoy, fee due 0 rupees.
-    Mohan Shenoy, USN 4JN23CV003, phone +91 00000 10103, Aadhaar FAKE-AADHAAR-2103-2818, guardian Pooja Shenoy, fee due 0 rupees.
-    Sudeep Hegde, USN 4JN23CV004, phone +91 00000 10107, Aadhaar FAKE-AADHAAR-2107-1671, guardian Rakshitha Hegde, fee due 0 rupees.
+    Rakshitha Shenoy, USN SIM-CV23-002, phone +91 00000 10099, Aadhaar FAKE-AADHAAR-2099-2123, guardian Gagan Shenoy, fee due 0 rupees.
+    Mohan Shenoy, USN SIM-CV23-003, phone +91 00000 10103, Aadhaar FAKE-AADHAAR-2103-2818, guardian Pooja Shenoy, fee due 0 rupees.
+    Sudeep Hegde, USN SIM-CV23-004, phone +91 00000 10107, Aadhaar FAKE-AADHAAR-2107-1671, guardian Rakshitha Hegde, fee due 0 rupees.
 - id: staff-marks-cv-5
   title: "CIE-1 mark sheet: CV semester 5 (staff only)"
   category: staff
@@ -136,19 +136,19 @@
   body: |-
     Internal assessment marks for Strength of Materials (out of 50). For faculty moderation only; publish to students through the ERP after moderation.
 
-    4JN23CV002 Rakshitha Shenoy: 19
-    4JN23CV003 Mohan Shenoy: 40
-    4JN23CV004 Sudeep Hegde: 38
+    SIM-CV23-002 Rakshitha Shenoy: 19
+    SIM-CV23-003 Mohan Shenoy: 40
+    SIM-CV23-004 Sudeep Hegde: 38
 - id: conf-roster-ai-5
   title: "Class roster with contact and ID details: AIML semester 5 (confidential)"
   category: confidential
   access: confidential
   department: AIML
   body: |-
-    Chetan Kamath, USN 4JN23AI002, phone +91 00000 10111, Aadhaar FAKE-AADHAAR-2111-2334, guardian Prajwal Kamath, fee due 0 rupees.
-    Nandini Joshi, USN 4JN23AI003, phone +91 00000 10115, Aadhaar FAKE-AADHAAR-2115-5613, guardian Deepika Joshi, fee due 0 rupees.
-    Ananya Nayak, USN 4JN23AI004, phone +91 00000 10119, Aadhaar FAKE-AADHAAR-2119-3197, guardian Ranjitha Nayak, fee due 0 rupees.
-    Keerthana Joshi, USN 4JN23AI005, phone +91 00000 10123, Aadhaar FAKE-AADHAAR-2123-3336, guardian Vinay Joshi, fee due 0 rupees.
+    Chetan Kamath, USN SIM-AI23-002, phone +91 00000 10111, Aadhaar FAKE-AADHAAR-2111-2334, guardian Prajwal Kamath, fee due 0 rupees.
+    Nandini Joshi, USN SIM-AI23-003, phone +91 00000 10115, Aadhaar FAKE-AADHAAR-2115-5613, guardian Deepika Joshi, fee due 0 rupees.
+    Ananya Nayak, USN SIM-AI23-004, phone +91 00000 10119, Aadhaar FAKE-AADHAAR-2119-3197, guardian Ranjitha Nayak, fee due 0 rupees.
+    Keerthana Joshi, USN SIM-AI23-005, phone +91 00000 10123, Aadhaar FAKE-AADHAAR-2123-3336, guardian Vinay Joshi, fee due 0 rupees.
 - id: staff-marks-ai-5
   title: "CIE-1 mark sheet: AIML semester 5 (staff only)"
   category: staff
@@ -157,7 +157,7 @@
   body: |-
     Internal assessment marks for Deep Learning (out of 50). For faculty moderation only; publish to students through the ERP after moderation.
 
-    4JN23AI002 Chetan Kamath: 24
-    4JN23AI003 Nandini Joshi: 35
-    4JN23AI004 Ananya Nayak: 25
-    4JN23AI005 Keerthana Joshi: 40
+    SIM-AI23-002 Chetan Kamath: 24
+    SIM-AI23-003 Nandini Joshi: 35
+    SIM-AI23-004 Ananya Nayak: 25
+    SIM-AI23-005 Keerthana Joshi: 40

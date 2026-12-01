@@ -12,7 +12,7 @@ export type DemoAccount = { username: string; password: string; label: string }
 
 const ID_LABEL: Record<Portal, { label: string; placeholder: string }> = {
   admin: { label: "Admin username", placeholder: "admin" },
-  student: { label: "USN", placeholder: "4JN23CS001" },
+  student: { label: "USN", placeholder: "SIM-CS23-001" },
   staff: { label: "Staff ID", placeholder: "STF001" },
 }
 

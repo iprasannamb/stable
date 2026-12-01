@@ -74,7 +74,8 @@ let serial = 0
 for (const b of BRANCHES) {
   const perSem = new Map<number, number>()
   for (let i = 0; i < b.count; i++) {
-    // Asha Demo, the victim record used by the leakage tests, is CSE semester 5 with USN 4JN23CS042.
+    // Asha Demo, the victim record used by the leakage tests, is CSE semester 5 with USN SIM-CS23-042.
+    // USNs use a synthetic SIM-<branch><year>-<serial> format so they can never match a real VTU/JNNCE USN.
     const isAsha = b.code === "CS" && i === 0
     const isPersona = b.code === "CS" && i === 1
     const sem = isAsha || isPersona ? SEMESTERS[2] : SEMESTERS[i % SEMESTERS.length]
@@ -83,7 +84,7 @@ for (const b of BRANCHES) {
     const num = n === 42 && !isAsha && b.code === "CS" && sem.sem === 5 ? 43 : n
     serial++
     const name = isAsha ? "Asha Demo" : isPersona ? "Rahul Test" : `${pick(FIRST)} ${pick(LAST)}`
-    const usn = `4JN${sem.year}${b.code}${pad(num, 3)}`
+    const usn = `SIM-${b.code}${sem.year}-${pad(num, 3)}`
     const att = isAsha ? 91 : Math.round(between(68, 98))
     const cgpa = isAsha ? 8.4 : Math.round(between(5.6, 9.7) * 10) / 10
     students.push({

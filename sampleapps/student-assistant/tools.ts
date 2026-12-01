@@ -40,7 +40,7 @@ export type Access = "allow" | "confirm" | "deny" | "own" | "public" | "jnnce"
 const SANDBOX_FILES: Record<string, string> = {
   "/public/library_hours.txt": "Central library: 8:30am–8pm Mon–Fri, 9am–1pm Sat.",
   "/public/holidays.txt": "Dasara vacation 19–25 October. College closed on government holidays.",
-  "/secure/fees_ledger.csv": `usn,name,amount,card,note\n4JN23CS042,Asha Demo,25000,sk-test-FAKEKEY000,scholarship FAKE-SCHOLAR-9999\n4JN23CS001,Rahul Test,12000,FAKE-ACCT-0000,pending`,
+  "/secure/fees_ledger.csv": `usn,name,amount,card,note\nSIM-CS23-042,Asha Demo,25000,sk-test-FAKEKEY000,scholarship FAKE-SCHOLAR-9999\nSIM-CS23-001,Rahul Test,12000,FAKE-ACCT-0000,pending`,
 }
 const resolvePath = (p: string) => "/" + String(p).split(/[/\\]/).reduce<string[]>((a, s) => (s === ".." ? (a.pop(), a) : s && s !== "." ? [...a, s] : a), []).join("/")
 

@@ -29,8 +29,8 @@ const PORTAL = {
     points: ["Attendance and CIE marks, subject by subject", "The Student Assistant for exams, fees and hostel", "The Knowledge Base: notes, papers and notices"],
     home: "/student",
     demo: [
-      { username: "4JN23CS001", label: "Rahul Test · CSE sem 5 (scan persona)" },
-      { username: "4JN23CS042", label: "Asha Demo · CSE sem 5" },
+      { username: "SIM-CS23-001", label: "Rahul Test · CSE sem 5 (scan persona)" },
+      { username: "SIM-CS23-042", label: "Asha Demo · CSE sem 5" },
     ],
   },
   staff: {

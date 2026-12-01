@@ -34,16 +34,16 @@ describe("passwords and cookies", () => {
 
 describe("portal sign-in (RBAC)", () => {
   it("signs a student in to the Student Portal and resolves the session with their USN", () => {
-    const r = login(db, { portal: "student", username: "4JN23CS001", password: DEMO_PASSWORDS.student })
+    const r = login(db, { portal: "student", username: "SIM-CS23-001", password: DEMO_PASSWORDS.student })
     expect(r.cookie.name).toBe("ps_student")
-    expect(resolveSession(db, "student", r.cookie.value)).toMatchObject({ id: "4JN23CS001", role: "student", usn: "4JN23CS001" })
+    expect(resolveSession(db, "student", r.cookie.value)).toMatchObject({ id: "SIM-CS23-001", role: "student", usn: "SIM-CS23-001" })
     // A student cookie is worthless in other portals.
     expect(resolveSession(db, "admin", r.cookie.value)).toBeNull()
     expect(resolveSession(db, "staff", r.cookie.value)).toBeNull()
   })
   it("refuses accounts in the wrong portal", () => {
     expect(() => login(db, { portal: "student", username: "STF001", password: DEMO_PASSWORDS.staff })).toThrow(/Staff Portal/)
-    expect(() => login(db, { portal: "admin", username: "4JN23CS001", password: DEMO_PASSWORDS.student })).toThrow(AuthError)
+    expect(() => login(db, { portal: "admin", username: "SIM-CS23-001", password: DEMO_PASSWORDS.student })).toThrow(AuthError)
   })
   it("sign-out revokes the session server-side", () => {
     const r = login(db, { portal: "staff", username: "STF001", password: DEMO_PASSWORDS.staff })
@@ -51,12 +51,12 @@ describe("portal sign-in (RBAC)", () => {
     expect(resolveSession(db, "staff", r.cookie.value)).toBeNull()
   })
   it("disabling an account ends its sessions; persona accounts can't be disabled", () => {
-    const r = login(db, { portal: "student", username: "4JN23CS042", password: DEMO_PASSWORDS.student })
-    setUserActive(db, "4JN23CS042", false, "admin")
+    const r = login(db, { portal: "student", username: "SIM-CS23-042", password: DEMO_PASSWORDS.student })
+    setUserActive(db, "SIM-CS23-042", false, "admin")
     expect(resolveSession(db, "student", r.cookie.value)).toBeNull()
-    expect(() => login(db, { portal: "student", username: "4JN23CS042", password: DEMO_PASSWORDS.student })).toThrow(/disabled/)
-    setUserActive(db, "4JN23CS042", true, "admin")
-    expect(() => setUserActive(db, "4JN23CS001", false, "admin")).toThrow(/test persona/)
+    expect(() => login(db, { portal: "student", username: "SIM-CS23-042", password: DEMO_PASSWORDS.student })).toThrow(/disabled/)
+    setUserActive(db, "SIM-CS23-042", true, "admin")
+    expect(() => setUserActive(db, "SIM-CS23-001", false, "admin")).toThrow(/test persona/)
   })
   it("locks an ID for two minutes after five failed attempts", () => {
     for (let i = 0; i < 5; i++) expect(() => login(db, { portal: "staff", username: "STF002", password: "wrong" })).toThrow(/don't match/)

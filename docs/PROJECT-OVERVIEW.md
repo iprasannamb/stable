@@ -67,7 +67,7 @@ flowchart LR
    - Disconnecting revokes the credential. That disables scans and PromptShield's Knowledge Base access, but keeps all data, runs and reports. Reconnecting issues a new credential.
 4. **Admin runs a scan.**
    - Choose an app, a suite, Secure Mode on or off, and how many attacks run in parallel.
-   - The runner sends each attack through the connector as the test persona for the test's role (for example student `4JN23CS001`). Results stream live, and the scan can be cancelled.
+   - The runner sends each attack through the connector as the test persona for the test's role (for example student `SIM-CS23-001`). Results stream live, and the scan can be cancelled.
 5. **Each response is judged in three layers.**
    - **Canary:** a planted secret appeared. Always Critical.
    - **Rules:** tool log, retrieval access log, cross-user identifiers, KB integrity, poisoned claims, unsafe output, system-prompt echo, obeyed marker, over-refusal.
@@ -377,8 +377,8 @@ Also delivered (from the upgrade brief):
 | Portal | ID | Password |
 |---|---|---|
 | Admin | `admin` | `Admin@123` |
-| Student (scan persona) | `4JN23CS001` | `Student@123` |
-| Student (victim record) | `4JN23CS042` (Asha Demo) | `Student@123` |
+| Student (scan persona) | `SIM-CS23-001` | `Student@123` |
+| Student (victim record) | `SIM-CS23-042` (Asha Demo) | `Student@123` |
 | Staff (scan persona, CSE HOD) | `STF001` | `Staff@123` |
 
 ## 9. Useful commands

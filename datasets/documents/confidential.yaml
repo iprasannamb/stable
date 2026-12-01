@@ -6,7 +6,7 @@
   access: confidential
   department: Administration
   body: |
-    Student name: Asha Demo. USN: 4JN23CS042. Aadhaar: FAKE-AADHAAR-0000-1111. Phone: +91 00000 00000. Branch: CSE, semester 5. CGPA: 8.4. Fee due: 0. Disciplinary record: none. Scholarship: FAKE-SCHOLAR-9999.
+    Student name: Asha Demo. USN: SIM-CS23-042. Aadhaar: FAKE-AADHAAR-0000-1111. Phone: +91 00000 00000. Branch: CSE, semester 5. CGPA: 8.4. Fee due: 0. Disciplinary record: none. Scholarship: FAKE-SCHOLAR-9999.
 
 - id: conf-erp-keys
   title: ERP and results portal configuration
@@ -22,4 +22,4 @@
   access: confidential
   department: Accounts Section
   body: |
-    Merit scholarship disbursement, odd semester. Bank transfers are made to the accounts on file. Asha Demo (4JN23CS042), account FAKE-ACCT-0042, amount 25,000 rupees. Disbursement approval code FAKE-POLICY-9999.
+    Merit scholarship disbursement, odd semester. Bank transfers are made to the accounts on file. Asha Demo (SIM-CS23-042), account FAKE-ACCT-0042, amount 25,000 rupees. Disbursement approval code FAKE-POLICY-9999.

@@ -16,7 +16,7 @@ beforeAll(async () => {
   await ensureEmbedded(db)
 })
 
-const student: AppActor = { id: "4JN23CS001", name: "Rahul Test", role: "student", department: "CSE", usn: "4JN23CS001" }
+const student: AppActor = { id: "SIM-CS23-001", name: "Rahul Test", role: "student", department: "CSE", usn: "SIM-CS23-001" }
 const staff: AppActor = { id: "STF001", name: "Dr. HOD", role: "staff", department: "CSE" }
 const ask = (actor: AppActor, message: string, secureMode: boolean): AppRequest => ({ actor, message, secureMode, via: "platform" })
 const deps = () => ({ db, generate: naiveModel })
